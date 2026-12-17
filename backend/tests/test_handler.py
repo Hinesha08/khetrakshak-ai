@@ -1,0 +1,211 @@
+"""Unit tests for the KhetRakshak AI Lambda handler (offline with fake forecasts)."""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+if str(BACKEND_DIR) not in sys.path:
+    sys.path.insert(0, str(BACKEND_DIR))
+
+from frost_plan.handler import lambda_handler  # noqa: E402
+from frost_plan.risk_engine import DEFAULT_THRESHOLDS_PATH  # noqa: E402
+
+
+def _make_fake_readings(temps: list[float]) -> list[dict[str, object]]:
+    """Build hourly readings starting from the current UTC hour."""
+    start = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
+    return [
+        {"time": (start + timedelta(hours=i)).isoformat(), "temp_c": temp}
+        for i, temp in enumerate(temps)
+    ]
+
+
+def _fake_success_forecast(temps: list[float]):
+    """Return a fake forecast fetcher yielding the supplied temperatures."""
+
+    def _fetcher(latitude: float, longitude: float) -> dict[str, object]:
+        return {
+            "ok": True,
+            "source": "Open-Meteo",
+            "forecast_fetched_at": datetime.now(timezone.utc).isoformat(),
+            "readings": _make_fake_readings(temps),
+            "error": None,
+        }
+
+    return _fetcher
+
+
+def _fake_failed_forecast(latitude: float, longitude: float) -> dict[str, object]:
+    """Simulate a failed or timed-out Open-Meteo request."""
+    return {
+        "ok": False,
+        "source": "Open-Meteo",
+        "forecast_fetched_at": None,
+        "readings": [],
+        "error": "Open-Meteo request timed out after 10 seconds.",
+    }
+
+
+class TestLambdaHandler(unittest.TestCase):
+    """Tests covering API Gateway formatting, crops list, and frost_plan flows."""
+
+    def test_01_action_crops_returns_enabled_crops_and_coming_soon(self) -> None:
+        event = {"httpMethod": "POST", "body": json.dumps({"action": "crops"})}
+        response = lambda_handler(event, None)
+
+        self.assertEqual(response["statusCode"], 200)
+        body = json.loads(response["body"])
+
+        crops_by_id = {c["id"]: c for c in body["crops"]}
+        self.assertTrue(crops_by_id["wheat"]["enabled"])
+        self.assertTrue(crops_by_id["apple"]["enabled"])
+        self.assertTrue(crops_by_id["potato"]["enabled"])
+        self.assertFalse(crops_by_id["citrus"]["enabled"])
+        self.assertFalse(crops_by_id["sugarcane"]["enabled"])
+        self.assertFalse(crops_by_id["mango"]["enabled"])
+
+        # Crops with stages include id and label; potato has no stages key.
+        self.assertIn("stages", crops_by_id["wheat"])
+        self.assertEqual(crops_by_id["wheat"]["stages"][0]["id"], "tillering")
+        self.assertEqual(crops_by_id["wheat"]["stages"][0]["label"], "Tillering")
+        self.assertNotIn("stages", crops_by_id["potato"])
+
+        self.assertIsInstance(body["coming_soon"], list)
+        self.assertTrue(len(body["coming_soon"]) > 0)
+
+    def test_02_wheat_flowering_cold_fake_forecast_is_red_with_readings(self) -> None:
+        payload = {
+            "crop": "wheat",
+            "stage": "flowering",
+            "latitude": 18.52,
+            "longitude": 73.86,
+            "language": "hi",
+        }
+        event = {"httpMethod": "POST", "body": json.dumps(payload)}
+        fake_fn = _fake_success_forecast([2.0, -1.5, -1.5, -1.5, 3.0])
+
+        response = lambda_handler(event, None, forecast_fn=fake_fn)
+        self.assertEqual(response["statusCode"], 200)
+
+        body = json.loads(response["body"])
+        self.assertEqual(body["status"], "red")
+        self.assertEqual(body["forecast_source"], "Open-Meteo")
+        self.assertEqual(body["language"], "hi")
+        self.assertIsNotNone(body["forecast_fetched_at"])
+        self.assertEqual(len(body["hourly_readings"]), 5)
+        self.assertTrue(len(body["reasons"]) > 0)
+        self.assertTrue(len(body["sources"]) > 0)
+        self.assertIn("Krishi Vigyan Kendra", body["disclaimer"])
+
+    def test_03_fake_forecast_failure_returns_grey_http_200(self) -> None:
+        payload = {
+            "crop": "wheat",
+            "stage": "flowering",
+            "latitude": 18.52,
+            "longitude": 73.86,
+        }
+        event = {"httpMethod": "POST", "body": json.dumps(payload)}
+
+        with patch(
+            "frost_plan.handler.fetch_hourly_forecast", side_effect=_fake_failed_forecast
+        ):
+            response = lambda_handler(event, None)
+
+        self.assertEqual(response["statusCode"], 200)
+        body = json.loads(response["body"])
+        self.assertEqual(body["status"], "grey")
+        self.assertIn("timed out", body["missing_data_message"].lower())
+        self.assertEqual(body["forecast_source"], "Open-Meteo")
+        self.assertEqual(body["hourly_readings"], [])
+
+    def test_04_missing_lat_lon_returns_grey_with_message(self) -> None:
+        payload = {"crop": "wheat", "stage": "flowering"}
+        event = {"httpMethod": "POST", "body": json.dumps(payload)}
+
+        response = lambda_handler(event, None, forecast_fn=_fake_success_forecast([5.0]))
+        self.assertEqual(response["statusCode"], 200)
+
+        body = json.loads(response["body"])
+        self.assertEqual(body["status"], "grey")
+        self.assertIsNotNone(body["missing_data_message"])
+        self.assertIn("location", body["missing_data_message"].lower())
+
+    def test_05_potato_with_no_stage_gives_real_result(self) -> None:
+        payload = {
+            "crop": "potato",
+            "latitude": 28.61,
+            "longitude": 77.21,
+        }
+        event = {"httpMethod": "POST", "body": json.dumps(payload)}
+        fake_fn = _fake_success_forecast([4.0, -0.5, 3.0])
+
+        response = lambda_handler(event, None, forecast_fn=fake_fn)
+        self.assertEqual(response["statusCode"], 200)
+
+        body = json.loads(response["body"])
+        self.assertEqual(body["status"], "red")
+        self.assertEqual(body["crop_name"], "Potato")
+        self.assertIsNone(body["stage_name"])
+        self.assertIsNone(body["missing_data_message"])
+
+    def test_06_invalid_json_body_returns_400(self) -> None:
+        event = {"httpMethod": "POST", "body": "{not valid json"}
+        response = lambda_handler(event, None)
+
+        self.assertEqual(response["statusCode"], 400)
+        body = json.loads(response["body"])
+        self.assertIn("error", body)
+
+    def test_07_options_request_returns_200_with_cors_headers(self) -> None:
+        event = {"httpMethod": "OPTIONS"}
+        response = lambda_handler(event, None)
+
+        self.assertEqual(response["statusCode"], 200)
+        headers = response["headers"]
+        self.assertEqual(headers["Access-Control-Allow-Origin"], "*")
+        self.assertIn("OPTIONS", headers["Access-Control-Allow-Methods"])
+        self.assertIn("Content-Type", headers["Access-Control-Allow-Headers"])
+
+    def test_08_body_can_arrive_as_string_or_dict(self) -> None:
+        payload = {
+            "crop": "wheat",
+            "stage": "flowering",
+            "latitude": 18.52,
+            "longitude": 73.86,
+        }
+        fake_fn = _fake_success_forecast([6.0, 7.0, 8.0])
+
+        res_str = lambda_handler(
+            {"httpMethod": "POST", "body": json.dumps(payload)},
+            None,
+            forecast_fn=fake_fn,
+        )
+        res_dict_body = lambda_handler(
+            {"httpMethod": "POST", "body": payload},
+            None,
+            forecast_fn=fake_fn,
+        )
+        res_direct = lambda_handler(payload, None, forecast_fn=fake_fn)
+
+        for res in (res_str, res_dict_body, res_direct):
+            self.assertEqual(res["statusCode"], 200)
+            self.assertEqual(json.loads(res["body"])["status"], "green")
+
+    def test_crop_data_path_env_var_is_respected(self) -> None:
+        event = {"httpMethod": "POST", "body": json.dumps({"action": "crops"})}
+        with patch.dict(os.environ, {"CROP_DATA_PATH": str(DEFAULT_THRESHOLDS_PATH)}):
+            response = lambda_handler(event, None)
+
+        self.assertEqual(response["statusCode"], 200)
+        self.assertTrue(len(json.loads(response["body"])["crops"]) > 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
