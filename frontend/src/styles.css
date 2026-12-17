@@ -1048,6 +1048,7 @@ summary:focus-visible,
 /* Light Frost Detail Panels */
 .advice-panel__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   color: var(--dusk-teal);
@@ -1056,6 +1057,36 @@ summary:focus-visible,
 .advice-panel__head .light-panel__title {
   margin: 0;
   color: var(--dusk-teal);
+}
+
+.explanation-badge {
+  margin-left: auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.explanation-badge--ai {
+  background: rgba(15, 61, 76, 0.14);
+  color: var(--dusk-teal);
+}
+
+.explanation-badge--std {
+  background: rgba(53, 71, 98, 0.14);
+  color: var(--ink-dark);
+}
+
+.explanation-badge--sample {
+  background: rgba(233, 185, 73, 0.28);
+  color: var(--ink-dark);
+}
+
+.advice-panel__text {
+  margin: 10px 0 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink-dark);
 }
 
 .advice-panel__placeholder {

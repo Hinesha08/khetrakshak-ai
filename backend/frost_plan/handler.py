@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 from typing import Any, Callable
 
+from frost_plan.explain import explain_frost_risk
 from frost_plan.forecast import (
     FORECAST_SOURCE_NAME,
     _validate_coordinates,
@@ -177,8 +178,9 @@ def _enrich_frost_plan_result(
     data: dict[str, Any],
     language: str,
     forecast_source: str = FORECAST_SOURCE_NAME,
+    explanation: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Add forecast metadata, hourly readings, disclaimer, and language to output."""
+    """Add forecast metadata, hourly readings, disclaimer, explanation, and language."""
     global_rules = data.get("global_rules", {})
     enriched = dict(engine_result)
     enriched["forecast_source"] = forecast_source
@@ -186,6 +188,8 @@ def _enrich_frost_plan_result(
     enriched["disclaimer"] = global_rules.get("disclaimer", "")
     enriched["forecast_note"] = global_rules.get("forecast_note", "")
     enriched["language"] = language
+    if explanation is not None:
+        enriched["explanation"] = explanation
     return enriched
 
 
@@ -218,6 +222,7 @@ def _grey_response(
         hourly_readings=[],
         data=data,
         language=language,
+        explanation={"text": message, "ai": False},
     )
 
 
@@ -226,6 +231,7 @@ def _handle_frost_plan(
     *,
     data: dict[str, Any],
     forecast_fn: Callable[..., dict[str, Any]],
+    bedrock_client: Any = None,
 ) -> dict[str, Any]:
     """Run the full frost_plan workflow: validate inputs -> fetch forecast -> engine."""
     crop_id = body.get("crop")
@@ -348,7 +354,7 @@ def _handle_frost_plan(
     fetched_at = forecast.get("forecast_fetched_at")
     forecast_source = str(forecast.get("source") or FORECAST_SOURCE_NAME)
 
-    # 4. Run the deterministic risk engine.
+    # 4. Run the deterministic risk engine (code decides the risk color).
     engine_result = assess_frost_risk(
         crop_id=crop_id,
         stage_id=stage_id,
@@ -357,12 +363,22 @@ def _handle_frost_plan(
         thresholds_data=data,
     )
 
+    # 5. Ask Bedrock (or template fallback) to explain the engine's facts only.
+    location_label = body.get("district") or body.get("location") or f"{latitude}, {longitude}"
+    explanation = explain_frost_risk(
+        engine_result,
+        language=language,
+        location=str(location_label),
+        client=bedrock_client,
+    )
+
     return _enrich_frost_plan_result(
         engine_result,
         hourly_readings=readings,
         data=data,
         language=language,
         forecast_source=forecast_source,
+        explanation=explanation,
     )
 
 
@@ -371,6 +387,7 @@ def lambda_handler(
     context: Any = None,
     *,
     forecast_fn: Callable[..., dict[str, Any]] | None = None,
+    bedrock_client: Any = None,
 ) -> dict[str, Any]:
     """Handle API Gateway requests for crop metadata and frost risk plans."""
     if isinstance(event, dict) and _get_http_method(event) == "OPTIONS":
@@ -387,5 +404,10 @@ def lambda_handler(
         return _api_response(200, _build_crops_response(data))
 
     active_forecast_fn = forecast_fn or fetch_hourly_forecast
-    result = _handle_frost_plan(body, data=data, forecast_fn=active_forecast_fn)
+    result = _handle_frost_plan(
+        body,
+        data=data,
+        forecast_fn=active_forecast_fn,
+        bedrock_client=bedrock_client,
+    )
     return _api_response(200, result)

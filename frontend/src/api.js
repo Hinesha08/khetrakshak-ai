@@ -28,7 +28,7 @@ export function fetchCropsCatalog() {
   return postAction({ action: "crops" });
 }
 
-export function fetchFrostPlan({ crop, stage, latitude, longitude, language }) {
+export function fetchFrostPlan({ crop, stage, latitude, longitude, language, district }) {
   return postAction({
     action: "frost_plan",
     crop,
@@ -36,5 +36,6 @@ export function fetchFrostPlan({ crop, stage, latitude, longitude, language }) {
     latitude,
     longitude,
     language,
+    district: district || undefined,
   });
 }

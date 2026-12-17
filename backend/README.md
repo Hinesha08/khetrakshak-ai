@@ -41,3 +41,5 @@ python backend/build_lambda.py
   - `ALLOWED_ORIGIN`: your website origin (for example your Amplify URL) when the handler sets CORS headers
   - `HANDLER_ADDS_CORS`: `"true"` (default) so the handler adds CORS headers; set to `"false"` if you enable CORS on the Lambda Function URL itself (avoid duplicate `Access-Control-Allow-Origin` headers)
   - `CROP_DATA_PATH`: optional override path; leave unset to use `data/crop_thresholds.json` inside the zip
+  - `BEDROCK_MODEL_ID`: Amazon Bedrock model ID (for example `apac.amazon.nova-lite-v1:0`). If unset, the handler returns a code template explanation (`"ai": false`)
+  - `AWS_REGION`: AWS region for Bedrock Runtime (defaults to `ap-south-1`; automatically provided inside Lambda)

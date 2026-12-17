@@ -13,6 +13,7 @@ import WhyBox from "../components/WhyBox";
 
 export default function FrostPlan({
   mode,
+  language = "en",
   isLoading,
   serverError,
   result,
@@ -157,10 +158,36 @@ export default function FrostPlan({
           <section className="light-frost-panel advice-panel">
             <div className="advice-panel__head">
               <IconSprout size={20} />
-              <h3 className="light-panel__title">{t.advice_heading}</h3>
+              <h3 className="light-panel__title">{t.explanation_heading}</h3>
+              <span
+                className={`explanation-badge ${
+                  mode === "demo"
+                    ? "explanation-badge--sample"
+                    : result.explanation?.ai
+                    ? "explanation-badge--ai"
+                    : "explanation-badge--std"
+                }`}
+              >
+                {mode === "demo"
+                  ? t.explanation_label_sample
+                  : result.explanation?.ai
+                  ? t.explanation_label_ai
+                  : t.explanation_label_standard}
+              </span>
             </div>
-            <p className="advice-panel__placeholder">{t.advice_placeholder}</p>
-            <p className="advice-panel__note">{t.advice_placeholder_note}</p>
+
+            {isLoading ? (
+              <p className="advice-panel__note">{t.explanation_loading}</p>
+            ) : (
+              <p className="advice-panel__text">
+                {mode === "demo"
+                  ? (language === "hi" && result.explanation?.text_hi) ||
+                    (language === "mr" && result.explanation?.text_mr) ||
+                    result.explanation?.text ||
+                    t.advice_placeholder
+                  : result.explanation?.text || t.advice_placeholder}
+              </p>
+            )}
           </section>
 
           <WhyBox result={result} t={t} />

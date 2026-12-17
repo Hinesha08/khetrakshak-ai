@@ -48,6 +48,12 @@
       "Temperature stays at or below -1.1°C for 3 hours in a row (2 hours required).",
       "Wheat (Flowering) risk: Floret sterility (severe)."
     ],
+    "explanation": {
+      "text": "High frost risk for Wheat (Flowering) tonight: minimum -1.8°C stays below the -1.1°C limit for 3 hours. 1) Give light evening irrigation if water is available to keep soil warm. 2) Cover young edges with dry straw. 3) Check low-lying corners before dawn.",
+      "text_hi": "गेहूं (फूल आना) के लिए आज रात पाले का ज़्यादा खतरा है: न्यूनतम तापमान -1.8°C है, जो -1.1°C सीमा से 3 घंटे नीचे रहेगा। 1) शाम को हल्की सिंचाई करें ताकि ज़मीन में गर्माहट रहे। 2) खेत के किनारों पर सूखी पुआल डालें। 3) भोर से पहले निचले हिस्से की जांच करें।",
+      "text_mr": "गहू (फुलोरा) साठी आज रात्री थंडीचा मोठा धोका आहे: किमान तापमान -1.8°C असून 3 तास -1.1°C मर्यादेखाली राहील. 1) संध्याकाळी हलके पाणी द्या म्हणजे जमिनीत उब राहील. 2) कडेच्या पिकांवर वाळलेला पेंढा टाका. 3) पहाटेपूर्वी सखल भागाची तपासणी करा.",
+      "ai": false
+    },
     "sources": [
       {
         "name": "UNL CropWatch, Wheat Freeze Damage",
@@ -107,6 +113,12 @@
       "Minimum temperature (-0.9°C) is within 2°C above the -2.2°C (10% bud-kill) threshold.",
       "Apple frost risk is mainly spring blossom time, not mid-winter."
     ],
+    "explanation": {
+      "text": "Watch closely for Apple (Bloom) tonight: minimum -0.9°C comes within 2°C of the -2.2°C limit. 1) Keep light soil moisture under trees. 2) Keep orchard covers or windbreaks ready for colder pockets. 3) Check temperatures again before sunrise.",
+      "text_hi": "सेब (फूल आना) के लिए आज रात सावधानी रखें: न्यूनतम तापमान -0.9°C है, जो -2.2°C सीमा के 2°C के अंदर है। 1) पेड़ों के नीचे हल्की नमी बनाए रखें। 2) ठंडे हिस्सों के लिए आवरण तैयार रखें। 3) सूरज उगने से पहले तापमान दोबारा जांचें।",
+      "text_mr": "सफरचंद (बहर) साठी आज रात्री लक्ष ठेवा: किमान तापमान -0.9°C असून -2.2°C मर्यादेच्या 2°C जवळ आहे. 1) झाडाखाली हलका ओलावा ठेवा. 2) थंड भागासाठी आच्छादन तयार ठेवा. 3) पहाटेपूर्वी तापमान पुन्हा तपासा.",
+      "ai": false
+    },
     "sources": [
       {
         "name": "MSU Extension, Critical Spring Temperatures",
@@ -165,6 +177,12 @@
       "Minimum forecast temperature is 11.4°C.",
       "Forecast stays comfortably above 1°C for Potato."
     ],
+    "explanation": {
+      "text": "Potato looks safe tonight: minimum 11.4°C stays comfortably above the 1°C limit. 1) No frost protection action is needed tonight. 2) Continue normal irrigation and care. 3) Check again tomorrow evening if cold winds start.",
+      "text_hi": "आलू आज रात सुरक्षित है: न्यूनतम तापमान 11.4°C है, जो 1°C सीमा से काफी ऊपर है। 1) आज रात पाले से बचाव की ज़रूरत नहीं है। 2) सामान्य देखभाल जारी रखें। 3) ठंडी हवा चले तो कल शाम फिर जांचें।",
+      "text_mr": "बटाटा आज रात्री सुरक्षित आहे: किमान तापमान 11.4°C असून 1°C मर्यादेपेक्षा खूप वर आहे. 1) आज रात्री खास उपायांची गरज नाही. 2) नेहमीची काळजी सुरू ठेवा. 3) गार वारे वाहिल्यास उद्या संध्याकाळी पुन्हा तपासा.",
+      "ai": false
+    },
     "sources": [
       {
         "name": "ICAR Potato Journal 49(2), 2022, Climate variability effect on potato yield",

@@ -201,6 +201,7 @@ export default function App() {
         latitude: currentSelection.latitude,
         longitude: currentSelection.longitude,
         language,
+        district: currentSelection.locationLabel,
       });
       setPlanResult({
         ...data,
@@ -324,6 +325,7 @@ export default function App() {
         {page === "plan" && (
           <FrostPlan
             mode={mode}
+            language={language}
             isLoading={isLoading}
             serverError={serverError}
             result={planResult}
