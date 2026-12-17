@@ -153,5 +153,20 @@
   "server_error_reason_http": "The backend server returned an error response (no valid assessment received).",
   "server_error_reason_unreachable": "Live weather forecast from the backend server could not be reached.",
   "retry_check": "Try again",
-  "switch_to_demo": "Switch to Demo mode"
+  "switch_to_demo": "Switch to Demo mode",
+  "cost_title": "Prevention cost estimate",
+  "cost_rough_banner": "Rough estimate - change the numbers to your local prices",
+  "cost_example_tag": "example value, not a real price",
+  "cost_acres_label": "Land size (acres)",
+  "cost_per_acre_label": "Local cost per acre (₹)",
+  "cost_per_acre_unit": "per acre",
+  "cost_acres_unit": "acre(s)",
+  "cost_formula_words": "cost per acre x acres",
+  "cost_assumption_prefix": "Assumption",
+  "cost_opt_irrigation": "Light irrigation in the evening",
+  "cost_opt_cover": "Crop cover (straw / cloth)",
+  "cost_opt_smoke": "Smoke / smudge fires",
+  "cost_loss_input_label": "Your expected crop value at risk (optional, ₹)",
+  "cost_loss_placeholder": "Leave blank or type your own ₹",
+  "cost_loss_no_action": "Loss if no action (your own estimate)"
 }

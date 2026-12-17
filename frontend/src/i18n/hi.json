@@ -154,5 +154,20 @@
   "server_error_reason_http": "बैकएंड सर्वर ने त्रुटि भेजी है (सही आकलन नहीं मिल सका)।",
   "server_error_reason_unreachable": "बैकएंड सर्वर से लाइव मौसम पूर्वानुमान नहीं मिल सका।",
   "retry_check": "फिर कोशिश करें",
-  "switch_to_demo": "डेमो मोड खोलें"
+  "switch_to_demo": "डेमो मोड खोलें",
+  "cost_title": "बचाव खर्च का मोटा अनुमान",
+  "cost_rough_banner": "अनुमानित खर्च - अपने इलाके के हिसाब से रकम बदलें",
+  "cost_example_tag": "उदाहरण मान, असली बाज़ार भाव नहीं",
+  "cost_acres_label": "जमीन का क्षेत्रफल (एकड़)",
+  "cost_per_acre_label": "प्रति एकड़ स्थानीय खर्च (₹)",
+  "cost_per_acre_unit": "प्रति एकड़",
+  "cost_acres_unit": "एकड़",
+  "cost_formula_words": "प्रति एकड़ खर्च x एकड़",
+  "cost_assumption_prefix": "गणना",
+  "cost_opt_irrigation": "शाम को हल्की सिंचाई",
+  "cost_opt_cover": "फसल ढकना (पुआल / चादर)",
+  "cost_opt_smoke": "धुआं / अंगीठी जलाना",
+  "cost_loss_input_label": "खतरे में आपकी अनुमानित फसल कीमत (वैकल्पिक, ₹)",
+  "cost_loss_placeholder": "खाली छोड़ें या अपनी रकम लिखें",
+  "cost_loss_no_action": "कोई उपाय न करने पर नुकसान (आपका अपना अनुमान)"
 }

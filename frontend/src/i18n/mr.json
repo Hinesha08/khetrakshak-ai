@@ -154,5 +154,20 @@
   "server_error_reason_http": "बॅकएंड सर्व्हरकडून त्रुटी आली आहे (योग्य अंदाज मिळाला नाही).",
   "server_error_reason_unreachable": "बॅकएंड सर्व्हरवरून थेट हवामान अंदाज मिळू शकला नाही.",
   "retry_check": "पुन्हा प्रयत्न करा",
-  "switch_to_demo": "डेमो मोड उघडा"
+  "switch_to_demo": "डेमो मोड उघडा",
+  "cost_title": "बचाव खर्चाचा ढोबळ अंदाज",
+  "cost_rough_banner": "ढोबळ अंदाज - तुमच्या भागातील दरांनुसार आकडे बदला",
+  "cost_example_tag": "उदाहरण किंमत, खरी बाजार किंमत नाही",
+  "cost_acres_label": "शेत क्षेत्र (एकर)",
+  "cost_per_acre_label": "प्रति एकर स्थानिक खर्च (₹)",
+  "cost_per_acre_unit": "प्रति एकर",
+  "cost_acres_unit": "एकर",
+  "cost_formula_words": "प्रति एकर खर्च x एकर",
+  "cost_assumption_prefix": "हिशोब",
+  "cost_opt_irrigation": "संध्याकाळी हलके पाणी देणे",
+  "cost_opt_cover": "पीक झाकणे (पेंढा / कापड)",
+  "cost_opt_smoke": "धूर करणे",
+  "cost_loss_input_label": "धोक्यातील पिकाची तुमची अंदाजे किंमत (ऐच्छिक, ₹)",
+  "cost_loss_placeholder": "रिकामे ठेवा किंवा तुमची रक्कम लिहा",
+  "cost_loss_no_action": "उपाय न केल्यास नुकसान (तुमचा स्वतःचा अंदाज)"
 }

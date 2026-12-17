@@ -1,4 +1,5 @@
 import React from "react";
+import CostEstimateBox from "../components/CostEstimateBox";
 import DemoSheet from "../components/DemoSheet";
 import {
   FrostedWindowIcon,
@@ -10,6 +11,7 @@ import {
 import NightDial from "../components/NightDial";
 import RiskBadge from "../components/RiskBadge";
 import WhyBox from "../components/WhyBox";
+import { shouldShowCostEstimate } from "../costEstimate";
 
 export default function FrostPlan({
   mode,
@@ -196,6 +198,8 @@ export default function FrostPlan({
           </section>
 
           <WhyBox result={result} t={t} />
+
+          {shouldShowCostEstimate(status) && <CostEstimateBox t={t} />}
         </>
       )}
 
