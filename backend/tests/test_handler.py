@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import os
 import sys
+import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -14,8 +16,15 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
+from frost_plan.forecast import (  # noqa: E402
+    DEFAULT_TIMEOUT_SECONDS,
+    fetch_hourly_forecast,
+)
 from frost_plan.handler import lambda_handler  # noqa: E402
-from frost_plan.risk_engine import DEFAULT_THRESHOLDS_PATH  # noqa: E402
+from frost_plan.risk_engine import (  # noqa: E402
+    DEFAULT_THRESHOLDS_PATH,
+    resolve_default_thresholds_path,
+)
 
 
 def _make_fake_readings(temps: list[float]) -> list[dict[str, object]]:
@@ -205,6 +214,106 @@ class TestLambdaHandler(unittest.TestCase):
 
         self.assertEqual(response["statusCode"], 200)
         self.assertTrue(len(json.loads(response["body"])["crops"]) > 0)
+
+    def test_lambda_function_url_v2_post_and_base64_body(self) -> None:
+        payload = {
+            "action": "frost_plan",
+            "crop": "wheat",
+            "stage": "flowering",
+            "latitude": 18.52,
+            "longitude": 73.86,
+        }
+        encoded = base64.b64encode(json.dumps(payload).encode("utf-8")).decode("utf-8")
+        event_v2 = {
+            "version": "2.0",
+            "requestContext": {"http": {"method": "POST", "path": "/"}},
+            "isBase64Encoded": True,
+            "body": encoded,
+        }
+        response = lambda_handler(
+            event_v2, None, forecast_fn=_fake_success_forecast([4.0, 5.0, 6.0])
+        )
+        self.assertEqual(response["statusCode"], 200)
+        body = json.loads(response["body"])
+        self.assertEqual(body["status"], "green")
+
+    def test_lambda_function_url_v2_options_and_cors_env_vars(self) -> None:
+        options_v2 = {
+            "version": "2.0",
+            "requestContext": {"http": {"method": "OPTIONS", "path": "/"}},
+        }
+        with patch.dict(
+            os.environ,
+            {
+                "ALLOWED_ORIGIN": "https://main.example.amplifyapp.com",
+                "HANDLER_ADDS_CORS": "true",
+            },
+        ):
+            resp = lambda_handler(options_v2, None)
+
+        self.assertEqual(resp["statusCode"], 200)
+        self.assertEqual(
+            resp["headers"]["Access-Control-Allow-Origin"],
+            "https://main.example.amplifyapp.com",
+        )
+
+        # When Function URL handles CORS, HANDLER_ADDS_CORS=false avoids duplicate headers.
+        with patch.dict(
+            os.environ,
+            {
+                "ALLOWED_ORIGIN": "https://main.example.amplifyapp.com",
+                "HANDLER_ADDS_CORS": "false",
+            },
+        ):
+            resp_no_cors = lambda_handler(options_v2, None)
+
+        self.assertEqual(resp_no_cors["statusCode"], 200)
+        self.assertNotIn("Access-Control-Allow-Origin", resp_no_cors["headers"])
+        self.assertEqual(resp_no_cors["headers"]["Content-Type"], "application/json")
+
+    def test_resolve_thresholds_path_works_in_lambda_zip_layout(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            fake_module = root / "frost_plan" / "risk_engine.py"
+            fake_module.parent.mkdir(parents=True)
+            fake_module.write_text("# stub", encoding="utf-8")
+
+            bundled_data = root / "data" / "crop_thresholds.json"
+            bundled_data.parent.mkdir(parents=True)
+            bundled_data.write_text("{}", encoding="utf-8")
+
+            resolved = resolve_default_thresholds_path(fake_module)
+            self.assertEqual(resolved, bundled_data.resolve())
+
+    def test_forecast_timeout_is_8s_and_returns_grey_without_crashing(self) -> None:
+        self.assertEqual(DEFAULT_TIMEOUT_SECONDS, 8)
+        with patch("urllib.request.urlopen", side_effect=TimeoutError("timed out")) as mock_open:
+            forecast = fetch_hourly_forecast(18.52, 73.86)
+
+        self.assertFalse(forecast["ok"])
+        self.assertIn("timed out", forecast["error"].lower())
+        self.assertEqual(mock_open.call_args.kwargs.get("timeout"), 8)
+
+        with patch("urllib.request.urlopen", side_effect=TimeoutError("timed out")):
+            resp = lambda_handler(
+                {
+                    "httpMethod": "POST",
+                    "body": json.dumps(
+                        {
+                            "crop": "wheat",
+                            "stage": "flowering",
+                            "latitude": 18.52,
+                            "longitude": 73.86,
+                        }
+                    ),
+                },
+                None,
+            )
+
+        self.assertEqual(resp["statusCode"], 200)
+        body = json.loads(resp["body"])
+        self.assertEqual(body["status"], "grey")
+        self.assertIn("timed out", body["missing_data_message"].lower())
 
 
 if __name__ == "__main__":

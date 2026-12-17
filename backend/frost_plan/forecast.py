@@ -16,7 +16,7 @@ from typing import Any
 
 OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast"
 FORECAST_SOURCE_NAME = "Open-Meteo"
-DEFAULT_TIMEOUT_SECONDS = 10
+DEFAULT_TIMEOUT_SECONDS = 8
 HOURS_TO_RETURN = 24
 
 
@@ -124,7 +124,7 @@ def fetch_hourly_forecast(
     Args:
         latitude: Field latitude (-90 to 90).
         longitude: Field longitude (-180 to 180).
-        timeout: HTTP timeout in seconds (default 10).
+        timeout: HTTP timeout in seconds (default 8).
 
     Returns:
         Dictionary with ``ok`` (bool), ``source``, ``forecast_fetched_at``,

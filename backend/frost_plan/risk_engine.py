@@ -14,10 +14,22 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-# Default path to the sourced thresholds file in this repository.
-DEFAULT_THRESHOLDS_PATH = (
-    Path(__file__).resolve().parents[2] / "data" / "crop_thresholds.json"
-)
+def resolve_default_thresholds_path(module_file: str | Path | None = None) -> Path:
+    """Find crop_thresholds.json in either Lambda (/var/task/data) or local repo layout."""
+    here = Path(module_file).resolve() if module_file else Path(__file__).resolve()
+    candidates = [
+        here.parent / "data" / "crop_thresholds.json",
+        here.parents[1] / "data" / "crop_thresholds.json",
+        here.parents[2] / "data" / "crop_thresholds.json",
+    ]
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate
+    return candidates[-1]
+
+
+# Default path to the sourced thresholds file (works both locally and in Lambda zip).
+DEFAULT_THRESHOLDS_PATH = resolve_default_thresholds_path()
 
 # Forecasts older than 12 hours are treated as stale (Grey).
 MAX_FORECAST_AGE_HOURS = 12
@@ -30,7 +42,7 @@ def load_thresholds(
     thresholds_path: str | Path | None = None,
 ) -> dict[str, Any]:
     """Load crop threshold data from JSON."""
-    path = Path(thresholds_path) if thresholds_path else DEFAULT_THRESHOLDS_PATH
+    path = Path(thresholds_path) if thresholds_path else resolve_default_thresholds_path()
     with path.open("r", encoding="utf-8") as f:
         return json.load(f)
 

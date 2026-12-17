@@ -18,33 +18,57 @@ from frost_plan.forecast import (
     fetch_hourly_forecast,
 )
 from frost_plan.risk_engine import (
-    DEFAULT_THRESHOLDS_PATH,
     RULE_HANDLERS,
     _find_crop_entry,
     assess_frost_risk,
     load_thresholds,
+    resolve_default_thresholds_path,
 )
 
-CORS_HEADERS = {
+BASE_HEADERS = {
     "Content-Type": "application/json",
+}
+
+# Kept for backwards compatibility with any callers inspecting CORS_HEADERS.
+CORS_HEADERS = {
+    **BASE_HEADERS,
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Headers": "Content-Type,Authorization",
     "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
 }
 
 
+def _handler_adds_cors() -> bool:
+    """Return True unless HANDLER_ADDS_CORS is explicitly disabled (e.g. 'false')."""
+    raw = os.environ.get("HANDLER_ADDS_CORS", "true").strip().lower()
+    return raw not in {"false", "0", "no", "off"}
+
+
+def _build_response_headers() -> dict[str, str]:
+    """Build response headers without risking duplicate CORS headers on Lambda URLs."""
+    headers = dict(BASE_HEADERS)
+    if not _handler_adds_cors():
+        return headers
+
+    allowed_origin = os.environ.get("ALLOWED_ORIGIN", "").strip() or "*"
+    headers["Access-Control-Allow-Origin"] = allowed_origin
+    headers["Access-Control-Allow-Headers"] = "Content-Type,Authorization"
+    headers["Access-Control-Allow-Methods"] = "GET,POST,OPTIONS"
+    return headers
+
+
 def _get_thresholds_path() -> Path:
-    """Resolve the crop data file path from CROP_DATA_PATH or repo default."""
+    """Resolve the crop data file path from CROP_DATA_PATH or bundled default."""
     configured = os.environ.get("CROP_DATA_PATH", "").strip()
-    return Path(configured) if configured else DEFAULT_THRESHOLDS_PATH
+    return Path(configured) if configured else resolve_default_thresholds_path()
 
 
 def _api_response(status_code: int, payload: Any) -> dict[str, Any]:
-    """Build an API Gateway proxy response dictionary."""
+    """Build a Lambda Function URL / API Gateway proxy response dictionary."""
     body_text = "" if payload == "" else json.dumps(payload)
     return {
         "statusCode": status_code,
-        "headers": dict(CORS_HEADERS),
+        "headers": _build_response_headers(),
         "body": body_text,
     }
 
