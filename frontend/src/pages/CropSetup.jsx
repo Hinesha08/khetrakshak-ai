@@ -11,7 +11,11 @@ import {
   StageGrowthStrip,
 } from "../components/Icons";
 
-const ENABLED_CROP_IDS = new Set(["wheat", "apple", "potato"]);
+const ENABLED_CROP_IDS = new Set(["wheat", "apple", "potato", "citrus", "sugarcane"]);
+
+function getCropStages(crop) {
+  return crop?.stages || crop?.parts || [];
+}
 
 export default function CropSetup({
   thresholdsData,
@@ -36,11 +40,12 @@ export default function CropSetup({
   ];
 
   const selectedCrop = enabledCrops.find((c) => c.id === selection.cropId);
-  const stages = selectedCrop?.stages || [];
+  const stages = getCropStages(selectedCrop);
+  const unlockedStages = stages.filter((s) => !s.needs_expert_review);
   const needsStage = stages.length > 0;
   const activeStageIndex = Math.max(
     0,
-    stages.findIndex((s) => s.id === selection.stageId)
+    unlockedStages.findIndex((s) => s.id === selection.stageId)
   );
 
   const stepsMeta = [
@@ -87,10 +92,12 @@ export default function CropSetup({
   };
 
   const handlePickCrop = (crop) => {
-    const cropStages = crop.stages || [];
+    const cropStages = getCropStages(crop);
+    const selectableStages = cropStages.filter((s) => !s.needs_expert_review);
     const preferred =
-      cropStages.find((s) => s.id === "flowering" || s.id === "bloom") ||
-      cropStages[0];
+      selectableStages.find(
+        (s) => s.id === "flowering" || s.id === "bloom" || s.id === "new_flush"
+      ) || selectableStages[0];
     const nextStage = preferred ? preferred.id : "";
     const nextSelection = {
       ...selection,
@@ -100,7 +107,7 @@ export default function CropSetup({
     onChangeSelection(nextSelection);
 
     if (cropStages.length === 0) {
-      // Potato does not need a stage — skip step 3 straight to the Frost Plan.
+      // Crops without stages (Potato, Sugarcane) skip step 3 straight to the Frost Plan.
       onSubmit(nextSelection);
     } else {
       setStep(2);
@@ -225,6 +232,12 @@ export default function CropSetup({
               <div className="crop-tiles">
                 {enabledCrops.map((crop) => {
                   const active = selection.cropId === crop.id;
+                  const cropStages = getCropStages(crop);
+                  const unlockedCount = cropStages.filter(
+                    (s) => !s.needs_expert_review
+                  ).length;
+                  const cropLabel =
+                    t.crop_names?.[crop.id] || crop.name || crop.name_en;
                   return (
                     <button
                       key={crop.id}
@@ -236,12 +249,10 @@ export default function CropSetup({
                     >
                       <CropIcon cropId={crop.id} size={36} />
                       <div className="crop-tile__text">
-                        <span className="crop-tile__name">
-                          {crop.name || crop.name_en}
-                        </span>
+                        <span className="crop-tile__name">{cropLabel}</span>
                         <span className="crop-tile__hint">
-                          {crop.stages
-                            ? `${crop.stages.length} ${t.stages_word}`
+                          {cropStages.length > 0
+                            ? `${unlockedCount} ${t.stages_word}`
                             : t.setup_no_stage_needed}
                         </span>
                       </div>
@@ -265,7 +276,12 @@ export default function CropSetup({
                       disabled
                     >
                       <IconLock size={14} />
-                      <span>{crop.name || crop.name_en || crop.id}</span>
+                      <span>
+                        {t.crop_names?.[crop.id] ||
+                          crop.name ||
+                          crop.name_en ||
+                          crop.id}
+                      </span>
                       <span className="locked-chip__note">{t.status_soon}</span>
                     </button>
                   ))}
@@ -306,11 +322,34 @@ export default function CropSetup({
                 <>
                   <StageGrowthStrip
                     stageIndex={activeStageIndex}
-                    totalStages={stages.length}
+                    totalStages={unlockedStages.length}
                   />
                   <div className="stage-scroll" role="radiogroup" aria-label={t.setup_stage_label}>
                     {stages.map((stage) => {
                       const active = selection.stageId === stage.id;
+                      const isLocked = Boolean(stage.needs_expert_review);
+                      const stageLabel =
+                        t.stage_names?.[stage.id] ||
+                        stage.label ||
+                        stage.label_en;
+
+                      if (isLocked) {
+                        return (
+                          <button
+                            key={stage.id}
+                            type="button"
+                            disabled
+                            className="stage-chip stage-chip--locked"
+                          >
+                            <IconLock size={14} />
+                            <span>{stageLabel}</span>
+                            <span className="stage-chip__lock-note">
+                              {t.setup_needs_expert_review}
+                            </span>
+                          </button>
+                        );
+                      }
+
                       return (
                         <button
                           key={stage.id}
@@ -327,7 +366,7 @@ export default function CropSetup({
                             })
                           }
                         >
-                          {stage.label || stage.label_en}
+                          {stageLabel}
                         </button>
                       );
                     })}

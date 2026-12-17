@@ -235,7 +235,7 @@ def _resolve_stage(
     stage_id: str | None,
     forecast_fetched_at: datetime | str | None,
 ) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
-    """Find a stage in ``crop['stages']`` or return a Grey result if missing/invalid."""
+    """Find a stage/part in ``crop`` or return Grey if missing, invalid, or unreviewed."""
     crop_name = crop.get("name_en") or crop.get("name")
     sources = list(crop.get("sources", []))
 
@@ -248,10 +248,11 @@ def _resolve_stage(
         )
 
     target_stage = str(stage_id).strip().lower()
+    entries = crop.get("stages") or crop.get("parts") or []
     stage = next(
         (
             s
-            for s in crop.get("stages", [])
+            for s in entries
             if str(s.get("id", "")).strip().lower() == target_stage
         ),
         None,
@@ -262,6 +263,18 @@ def _resolve_stage(
                 f"Stage '{stage_id}' is not valid for crop '{crop_name}'."
             ),
             crop_name=crop_name,
+            sources=sources,
+            forecast_fetched_at=forecast_fetched_at,
+        )
+
+    if stage.get("needs_expert_review"):
+        stage_name = stage.get("label_en") or stage.get("id")
+        return None, _make_grey_result(
+            missing_data_message=(
+                f"Stage '{stage_name}' for {crop_name} needs expert review before assessment."
+            ),
+            crop_name=crop_name,
+            stage_name=stage_name,
             sources=sources,
             forecast_fetched_at=forecast_fetched_at,
         )
@@ -613,13 +626,265 @@ def _evaluate_duration_rule(
     }
 
 
+def _evaluate_duration_by_plant_part(
+    *,
+    crop: dict[str, Any],
+    stage_id: str | None,
+    hourly_forecast: list[dict[str, Any]] | None,
+    forecast_fetched_at: datetime | str | None,
+    yellow_margin_c: float,
+    now: datetime | str | None = None,
+) -> dict[str, Any]:
+    """Evaluate frost risk using ``duration_by_plant_part`` (used for Citrus)."""
+    crop_name = crop.get("name_en") or crop.get("name")
+    sources = list(crop.get("sources", []))
+
+    part, grey_result = _resolve_stage(
+        crop=crop, stage_id=stage_id, forecast_fetched_at=forecast_fetched_at
+    )
+    if grey_result is not None:
+        return grey_result
+
+    part_source = part.get("source")
+    if isinstance(part_source, dict) and part_source.get("url"):
+        if all(s.get("url") != part_source["url"] for s in sources):
+            sources.insert(0, part_source)
+
+    stage_name = part.get("label_en") or part.get("id")
+    rules = part.get("rules", [])
+    damaging_rules = [
+        r
+        for r in rules
+        if not str(r.get("effect", "")).strip().lower().startswith("no ")
+    ]
+    if not damaging_rules:
+        return _make_grey_result(
+            missing_data_message=(
+                f"Stage '{stage_name}' for {crop_name} needs expert review before assessment."
+            ),
+            crop_name=crop_name,
+            stage_name=stage_name,
+            sources=sources,
+            forecast_fetched_at=forecast_fetched_at,
+        )
+
+    primary_threshold_c = max(float(r["threshold_c"]) for r in damaging_rules)
+
+    readings, grey_result = _validate_forecast(
+        hourly_forecast=hourly_forecast,
+        forecast_fetched_at=forecast_fetched_at,
+        now=now,
+        crop_name=crop_name,
+        stage_name=stage_name,
+        threshold_c=primary_threshold_c,
+        sources=sources,
+    )
+    if grey_result is not None:
+        return grey_result
+
+    min_temp_c = min(r["temp_c"] for r in readings)
+    danger_hours, max_primary_streak = _scan_threshold_hours(
+        readings, primary_threshold_c, inclusive=True
+    )
+
+    triggered_rules: list[dict[str, Any]] = []
+    for rule in damaging_rules:
+        rule_threshold = float(rule["threshold_c"])
+        req_hours = max(1, math.ceil(float(rule.get("hours", 1))))
+        matching, streak = _scan_threshold_hours(readings, rule_threshold, inclusive=True)
+        if streak >= req_hours:
+            triggered_rules.append(
+                {
+                    "rule": rule,
+                    "threshold_c": rule_threshold,
+                    "req_hours": req_hours,
+                    "streak": streak,
+                    "matching": matching,
+                }
+            )
+
+    min_req_hours = min(
+        max(1, math.ceil(float(r.get("hours", 1)))) for r in damaging_rules
+    )
+    reasons: list[str] = [f"Minimum forecast temperature is {min_temp_c:.1f}°C."]
+
+    if triggered_rules:
+        status = "red"
+        # Pick the most severe triggered rule (lowest threshold, then longest duration).
+        worst = min(
+            triggered_rules,
+            key=lambda item: (item["threshold_c"], -item["req_hours"]),
+        )
+        effect = worst["rule"].get("effect") or "Freeze injury risk"
+        reasons.append(
+            f"Temperature stays at or below {worst['threshold_c']:.1f}°C for "
+            f"{worst['streak']} hour(s) ({worst['req_hours']} hour(s) threshold): {effect}."
+        )
+    elif danger_hours:
+        status = "yellow"
+        reasons.append(
+            f"Temperature drops at or below {primary_threshold_c:.1f}°C for "
+            f"{max_primary_streak} consecutive hour(s), shorter than the "
+            f"{min_req_hours}-hour damage threshold."
+        )
+    elif min_temp_c <= primary_threshold_c + yellow_margin_c:
+        status = "yellow"
+        reasons.append(
+            f"Minimum temperature ({min_temp_c:.1f}°C) is within "
+            f"{yellow_margin_c:g}°C above the {primary_threshold_c:.1f}°C threshold."
+        )
+    else:
+        status = "green"
+        reasons.append(
+            f"Forecast stays comfortably above {primary_threshold_c:.1f}°C "
+            f"for {crop_name} ({stage_name})."
+        )
+
+    return {
+        "status": status,
+        "severe": False,
+        "min_temp_c": min_temp_c,
+        "danger_hours": danger_hours,
+        "threshold_c": primary_threshold_c,
+        "stage_name": stage_name,
+        "crop_name": crop_name,
+        "sources": sources,
+        "forecast_fetched_at": _format_timestamp(forecast_fetched_at),
+        "reasons": reasons,
+        "missing_data_message": None,
+    }
+
+
+def _evaluate_severity_ladder(
+    *,
+    crop: dict[str, Any],
+    stage_id: str | None,
+    hourly_forecast: list[dict[str, Any]] | None,
+    forecast_fetched_at: datetime | str | None,
+    yellow_margin_c: float,
+    now: datetime | str | None = None,
+) -> dict[str, Any]:
+    """Evaluate frost risk using ``severity_ladder`` (used for Sugarcane)."""
+    crop_name = crop.get("name_en") or crop.get("name")
+    sources = list(crop.get("sources", []))
+
+    levels = crop.get("levels", [])
+    if not levels:
+        return _make_grey_result(
+            missing_data_message="not enough validated data yet",
+            crop_name=crop_name,
+            sources=sources,
+            forecast_fetched_at=forecast_fetched_at,
+        )
+
+    # Sugarcane is not stage-wise, but reject any unreviewed stage if supplied.
+    if stage_id and str(stage_id).strip():
+        entries = crop.get("stages") or crop.get("parts") or []
+        matched = next(
+            (
+                s
+                for s in entries
+                if str(s.get("id", "")).strip().lower() == str(stage_id).strip().lower()
+            ),
+            None,
+        )
+        if matched and matched.get("needs_expert_review"):
+            stage_name = matched.get("label_en") or matched.get("id")
+            return _make_grey_result(
+                missing_data_message=(
+                    f"Stage '{stage_name}' for {crop_name} needs expert review before assessment."
+                ),
+                crop_name=crop_name,
+                stage_name=stage_name,
+                sources=sources,
+                forecast_fetched_at=forecast_fetched_at,
+            )
+
+    # Sort levels from coldest (most severe) to mildest.
+    sorted_levels = sorted(levels, key=lambda lvl: float(lvl["max_c"]))
+    mildest_max_c = float(sorted_levels[-1]["max_c"])
+    red_levels = [lvl for lvl in sorted_levels if str(lvl.get("color", "")).lower() == "red"]
+    red_entry_c = max(float(lvl["max_c"]) for lvl in red_levels) if red_levels else mildest_max_c
+
+    readings, grey_result = _validate_forecast(
+        hourly_forecast=hourly_forecast,
+        forecast_fetched_at=forecast_fetched_at,
+        now=now,
+        crop_name=crop_name,
+        stage_name=None,
+        threshold_c=mildest_max_c,
+        sources=sources,
+    )
+    if grey_result is not None:
+        return grey_result
+
+    min_temp_c = min(r["temp_c"] for r in readings)
+
+    # Pick the matching severity level; gaps between levels map to the higher severity.
+    picked_level: dict[str, Any] | None = None
+    for idx, lvl in enumerate(sorted_levels):
+        upper = float(lvl["max_c"])
+        # If there is a gap above this level up to the next milder level's min_c,
+        # treat temperatures in that gap as this higher severity for safety.
+        if idx + 1 < len(sorted_levels):
+            next_min = float(sorted_levels[idx + 1]["min_c"])
+            if min_temp_c < next_min:
+                picked_level = lvl
+                break
+        if min_temp_c <= upper:
+            picked_level = lvl
+            break
+
+    reasons: list[str] = [f"Minimum forecast temperature is {min_temp_c:.1f}°C."]
+
+    if picked_level is not None:
+        status = str(picked_level.get("color", "red")).lower()
+        threshold_c = red_entry_c if status == "red" else mildest_max_c
+        danger_hours, _ = _scan_threshold_hours(readings, threshold_c, inclusive=True)
+        reasons.append(
+            f"Frost severity level '{picked_level.get('id')}': "
+            f"{picked_level.get('effect', 'cold injury risk')}."
+        )
+    elif min_temp_c <= mildest_max_c + yellow_margin_c:
+        status = "yellow"
+        threshold_c = mildest_max_c
+        danger_hours = []
+        reasons.append(
+            f"Minimum temperature ({min_temp_c:.1f}°C) is within "
+            f"{yellow_margin_c:g}°C above the {mildest_max_c:.1f}°C frost threshold."
+        )
+    else:
+        status = "green"
+        threshold_c = mildest_max_c
+        danger_hours = []
+        reasons.append(
+            f"Forecast stays comfortably above {mildest_max_c:.1f}°C for {crop_name}."
+        )
+
+    return {
+        "status": status,
+        "severe": False,
+        "min_temp_c": min_temp_c,
+        "danger_hours": danger_hours,
+        "threshold_c": threshold_c,
+        "stage_name": None,
+        "crop_name": crop_name,
+        "sources": sources,
+        "forecast_fetched_at": _format_timestamp(forecast_fetched_at),
+        "reasons": reasons,
+        "missing_data_message": None,
+    }
+
+
 # Registry mapping rule_type -> evaluation function.
-# New rule types (e.g. duration_by_plant_part, severity_ladder) can be added here later.
+# New rule types (e.g. category_guidance) can be added here later.
 RuleHandler = Callable[..., dict[str, Any]]
 RULE_HANDLERS: dict[str, RuleHandler] = {
     "stage_threshold": _evaluate_stage_threshold,
     "stage_threshold_bud_kill": _evaluate_stage_threshold_bud_kill,
     "duration_rule": _evaluate_duration_rule,
+    "duration_by_plant_part": _evaluate_duration_by_plant_part,
+    "severity_ladder": _evaluate_severity_ladder,
 }
 
 

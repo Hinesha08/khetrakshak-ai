@@ -145,7 +145,7 @@ class TestWheatRiskEngine(unittest.TestCase):
 
     def test_other_crops_return_grey_not_enough_validated_data(self) -> None:
         forecast = _hourly_readings([-2.0, -2.0])
-        for crop_id in ("mango", "citrus", "sugarcane", "tomato"):
+        for crop_id in ("mango", "tomato"):
             result = assess_frost_risk(crop_id, "bloom", forecast, FRESH_FETCH, now=NOW)
             self.assertEqual(result["status"], "grey")
             self.assertEqual(
@@ -289,6 +289,86 @@ class TestPotatoRiskEngine(unittest.TestCase):
         self.assertEqual(result["status"], "grey")
         self.assertIsNotNone(result["missing_data_message"])
         self.assertIn("forecast", result["missing_data_message"].lower())
+
+
+class TestCitrusRiskEngine(unittest.TestCase):
+    """Tests covering Citrus plant-part thresholds and unreviewed-stage safety."""
+
+    def test_citrus_new_flush_below_threshold_is_red(self) -> None:
+        forecast = _hourly_readings([1.0, -2.5, 1.0])
+        result = assess_frost_risk("citrus", "new_flush", forecast, FRESH_FETCH, now=NOW)
+
+        self.assertEqual(result["status"], "red")
+        self.assertEqual(result["crop_name"], "Citrus")
+        self.assertEqual(result["stage_name"], "New leaf flush")
+        self.assertEqual(result["threshold_c"], -2.2)
+        self.assertEqual(len(result["danger_hours"]), 1)
+
+    def test_citrus_fruit_4_hours_is_red_but_2_hours_is_yellow(self) -> None:
+        red_forecast = _hourly_readings([1.0, -2.5, -2.5, -2.5, -2.5, 1.0])
+        red_res = assess_frost_risk(
+            "citrus", "fruit_round_orange", red_forecast, FRESH_FETCH, now=NOW
+        )
+        self.assertEqual(red_res["status"], "red")
+
+        short_forecast = _hourly_readings([1.0, -2.5, -2.5, 1.0])
+        yellow_res = assess_frost_risk(
+            "citrus", "fruit_round_orange", short_forecast, FRESH_FETCH, now=NOW
+        )
+        self.assertEqual(yellow_res["status"], "yellow")
+
+    def test_citrus_new_flush_warm_night_is_green(self) -> None:
+        forecast = _hourly_readings([5.0, 4.0, 6.0])
+        result = assess_frost_risk("citrus", "new_flush", forecast, FRESH_FETCH, now=NOW)
+
+        self.assertEqual(result["status"], "green")
+
+    def test_citrus_flowers_needs_expert_review_never_returns_green(self) -> None:
+        # Even on a warm night (18 C), a stage marked needs_expert_review must return Grey.
+        warm_forecast = _hourly_readings([18.0, 19.0, 20.0])
+        result = assess_frost_risk("citrus", "flowers", warm_forecast, FRESH_FETCH, now=NOW)
+
+        self.assertEqual(result["status"], "grey")
+        self.assertIsNotNone(result["missing_data_message"])
+        self.assertIn("expert review", result["missing_data_message"].lower())
+
+    def test_citrus_missing_stage_is_grey(self) -> None:
+        forecast = _hourly_readings([5.0, 4.0])
+        result = assess_frost_risk("citrus", None, forecast, FRESH_FETCH, now=NOW)
+
+        self.assertEqual(result["status"], "grey")
+        self.assertIn("stage", result["missing_data_message"].lower())
+
+
+class TestSugarcaneRiskEngine(unittest.TestCase):
+    """Tests covering Sugarcane severity ladder rules."""
+
+    def test_sugarcane_minus_2_5c_is_red(self) -> None:
+        forecast = _hourly_readings([2.0, -2.5, 1.0])
+        result = assess_frost_risk("sugarcane", None, forecast, FRESH_FETCH, now=NOW)
+
+        self.assertEqual(result["status"], "red")
+        self.assertEqual(result["crop_name"], "Sugarcane")
+        self.assertEqual(result["min_temp_c"], -2.5)
+
+    def test_sugarcane_gap_minus_3_5c_uses_higher_severity_red(self) -> None:
+        forecast = _hourly_readings([1.0, -3.5, 0.0])
+        result = assess_frost_risk("sugarcane", None, forecast, FRESH_FETCH, now=NOW)
+
+        self.assertEqual(result["status"], "red")
+        self.assertTrue(any("moderate" in r.lower() for r in result["reasons"]))
+
+    def test_sugarcane_minus_1c_is_yellow(self) -> None:
+        forecast = _hourly_readings([3.0, -1.0, 2.0])
+        result = assess_frost_risk("sugarcane", None, forecast, FRESH_FETCH, now=NOW)
+
+        self.assertEqual(result["status"], "yellow")
+
+    def test_sugarcane_6c_is_green(self) -> None:
+        forecast = _hourly_readings([8.0, 6.0, 7.0])
+        result = assess_frost_risk("sugarcane", None, forecast, FRESH_FETCH, now=NOW)
+
+        self.assertEqual(result["status"], "green")
 
 
 if __name__ == "__main__":

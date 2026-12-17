@@ -100,8 +100,18 @@
       "rule_type": "duration_by_plant_part",
       "parts": [
         {
+          "id": "flowers",
+          "label_en": "Flowers / blossom",
+          "needs_expert_review": true,
+          "note": "Flowers are reported as most susceptible, but no validated ICAR/KVK threshold number is confirmed yet."
+        },
+        {
           "id": "new_flush",
           "label_en": "New leaf flush",
+          "source": {
+            "name": "UF/IFAS Citrus Industry, Nov 2020, Cold protection",
+            "url": "https://crec.ifas.ufl.edu/media/crecifasufledu/extension/extension-publications/2020/2020_nov_cold.pdf"
+          },
           "rules": [
             { "threshold_c": -2.2, "threshold_f": 28, "hours": 0.5, "effect": "Less than 5% of new flush killed" },
             { "threshold_c": -2.2, "threshold_f": 28, "hours": 2, "effect": "About 50% of new flush killed" },
@@ -111,6 +121,10 @@
         {
           "id": "fruit_round_orange",
           "label_en": "Fruit (round oranges)",
+          "source": {
+            "name": "UF/IFAS Citrus Industry, Nov 2020, Cold protection",
+            "url": "https://crec.ifas.ufl.edu/media/crecifasufledu/extension/extension-publications/2020/2020_nov_cold.pdf"
+          },
           "rules": [
             { "threshold_c": -2.2, "threshold_f": 28, "hours": 4, "effect": "Fruit damage begins" },
             { "threshold_c": -3.3, "threshold_f": 26, "hours": 1, "effect": "No fruit damage" },
@@ -120,6 +134,10 @@
         {
           "id": "tree_wood",
           "label_en": "Mature tree wood (by type, 4 hours)",
+          "source": {
+            "name": "UGA Extension, Freeze injury and protection in Georgia citrus",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1589/freeze-injury-and-protection-in-georgia-citrus/"
+          },
           "rules": [
             { "type": "mandarin", "threshold_c": -6.7, "threshold_f": 20, "hours": 4, "effect": "Serious wood damage" },
             { "type": "orange", "threshold_c": -4.4, "threshold_f": 24, "hours": 4, "effect": "Serious wood damage" },
@@ -147,10 +165,10 @@
       "confidence": "A-",
       "rule_type": "severity_ladder",
       "levels": [
-        { "id": "light", "min_c": -2.0, "max_c": 0, "effect": "Slight terminal bud damage; growth setback minimal (Brazilian research: slight damage between 0 and -2.2 C)", "color": "yellow" },
-        { "id": "frost", "min_c": -3.0, "max_c": -2.0, "effect": "About 40% of exposed leaves die back", "color": "red" },
-        { "id": "moderate", "min_c": -5.0, "max_c": -4.0, "effect": "All exposed leaves brown; growing point and upper stem damaged", "color": "red" },
-        { "id": "extreme", "min_c": -9.0, "max_c": -7.0, "effect": "Growing point, green leaves and most buds killed", "color": "red" }
+        { "id": "light", "min_c": -2.0, "max_c": 0, "effect": "Slight terminal bud damage; growth setback minimal (Brazilian research: slight damage between 0 and -2.2 C)", "color": "yellow", "source": { "name": "Indian Farming (ICAR) / SASRI Information Sheet 4.6", "url": "https://epubs.icar.org.in/index.php/IndFarm/article/view/76317" } },
+        { "id": "frost", "min_c": -3.0, "max_c": -2.0, "effect": "About 40% of exposed leaves die back", "color": "red", "source": { "name": "SASRI Information Sheet 4.6, Frosted cane", "url": "https://sasri.org.za/wp-content/uploads/Information_Sheets/IS_4.6-Frosted-cane.pdf" } },
+        { "id": "moderate", "min_c": -5.0, "max_c": -4.0, "effect": "All exposed leaves brown; growing point and upper stem damaged", "color": "red", "source": { "name": "SASRI Information Sheet 4.6, Frosted cane", "url": "https://sasri.org.za/wp-content/uploads/Information_Sheets/IS_4.6-Frosted-cane.pdf" } },
+        { "id": "extreme", "min_c": -9.0, "max_c": -7.0, "effect": "Growing point, green leaves and most buds killed", "color": "red", "source": { "name": "SASRI Information Sheet 4.6, Frosted cane", "url": "https://sasri.org.za/wp-content/uploads/Information_Sheets/IS_4.6-Frosted-cane.pdf" } }
       ],
       "extra_findings": [
         "Brazilian research: apical meristem and axillary buds killed between -2.8 and -3.9 C; stalks may crack and deteriorate fast at around -5.6 C.",

@@ -76,15 +76,21 @@ class TestLambdaHandler(unittest.TestCase):
         self.assertTrue(crops_by_id["wheat"]["enabled"])
         self.assertTrue(crops_by_id["apple"]["enabled"])
         self.assertTrue(crops_by_id["potato"]["enabled"])
-        self.assertFalse(crops_by_id["citrus"]["enabled"])
-        self.assertFalse(crops_by_id["sugarcane"]["enabled"])
+        self.assertTrue(crops_by_id["citrus"]["enabled"])
+        self.assertTrue(crops_by_id["sugarcane"]["enabled"])
         self.assertFalse(crops_by_id["mango"]["enabled"])
 
-        # Crops with stages include id and label; potato has no stages key.
+        # Citrus exposes plant parts as stages, with unreviewed 'flowers' flagged.
+        citrus_stages = {s["id"]: s for s in crops_by_id["citrus"]["stages"]}
+        self.assertFalse(citrus_stages["new_flush"]["needs_expert_review"])
+        self.assertTrue(citrus_stages["flowers"]["needs_expert_review"])
+
+        # Crops with stages include id and label; potato & sugarcane have no stages key.
         self.assertIn("stages", crops_by_id["wheat"])
         self.assertEqual(crops_by_id["wheat"]["stages"][0]["id"], "tillering")
         self.assertEqual(crops_by_id["wheat"]["stages"][0]["label"], "Tillering")
         self.assertNotIn("stages", crops_by_id["potato"])
+        self.assertNotIn("stages", crops_by_id["sugarcane"])
 
         self.assertIsInstance(body["coming_soon"], list)
         self.assertTrue(len(body["coming_soon"]) > 0)
@@ -314,6 +320,26 @@ class TestLambdaHandler(unittest.TestCase):
         body = json.loads(resp["body"])
         self.assertEqual(body["status"], "grey")
         self.assertIn("timed out", body["missing_data_message"].lower())
+
+    def test_citrus_unreviewed_stage_returns_grey_from_handler(self) -> None:
+        event = {
+            "httpMethod": "POST",
+            "body": json.dumps(
+                {
+                    "crop": "citrus",
+                    "stage": "flowers",
+                    "latitude": 21.15,
+                    "longitude": 79.09,
+                }
+            ),
+        }
+        resp = lambda_handler(
+            event, None, forecast_fn=_fake_success_forecast([18.0, 19.0])
+        )
+        self.assertEqual(resp["statusCode"], 200)
+        body = json.loads(resp["body"])
+        self.assertEqual(body["status"], "grey")
+        self.assertIn("expert review", body["missing_data_message"].lower())
 
 
 if __name__ == "__main__":

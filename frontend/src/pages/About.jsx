@@ -1,7 +1,7 @@
 import React from "react";
 import { IconHelp, IconHome } from "../components/Icons";
 
-const ENABLED_CROP_IDS = new Set(["wheat", "apple", "potato"]);
+const ENABLED_CROP_IDS = new Set(["wheat", "apple", "potato", "citrus", "sugarcane"]);
 
 export default function About({ thresholdsData, onBackHome, t }) {
   const crops = thresholdsData.crops || [];
@@ -42,7 +42,9 @@ export default function About({ thresholdsData, onBackHome, t }) {
                     : ENABLED_CROP_IDS.has(crop.id);
                 return (
                   <tr key={crop.id}>
-                    <td>{crop.name || crop.name_en}</td>
+                    <td>
+                      {t.crop_names?.[crop.id] || crop.name || crop.name_en}
+                    </td>
                     <td>
                       <span className="conf-pill">{crop.confidence}</span>
                     </td>

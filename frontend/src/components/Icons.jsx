@@ -65,6 +65,24 @@ export function CropIcon({ cropId, size = 34 }) {
       </svg>
     );
   }
+  if (cropId === "citrus") {
+    return (
+      <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path d="M18 9c1-3 3.5-4.5 6-4.5-1 2.8-3.2 4.5-6 4.5Z" fill="#34B27B" />
+        <circle cx="18" cy="20" r="10" fill="#F59E0B" stroke="#E9B949" strokeWidth="1.5" />
+        <circle cx="14.5" cy="17" r="1.1" fill="#FFFBEB" opacity="0.8" />
+      </svg>
+    );
+  }
+  if (cropId === "sugarcane") {
+    return (
+      <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path d="M14 31V7M22 31V10" stroke="#34B27B" strokeWidth="3.2" strokeLinecap="round" />
+        <path d="M11 13h6M11 20h6M11 26h6M19 16h6M19 23h6" stroke="#E9B949" strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M14 8c-3-2.5-6-2.5-8 0M22 11c3-2.5 6-2.5 8 0" stroke="#7BD8FF" strokeWidth="1.8" strokeLinecap="round" />
+      </svg>
+    );
+  }
   return (
     <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
       <circle cx="18" cy="18" r="11" stroke="#8E9AAE" strokeWidth="2" />

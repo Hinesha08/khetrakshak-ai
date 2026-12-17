@@ -764,6 +764,22 @@ summary:focus-visible,
   font-weight: 700;
 }
 
+.stage-chip--locked {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-style: dashed;
+  border-color: rgba(142, 154, 174, 0.45);
+  background: rgba(142, 154, 174, 0.12);
+  color: rgba(232, 246, 255, 0.68);
+  cursor: not-allowed;
+}
+
+.stage-chip__lock-note {
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
 .step-nav {
   margin-top: 16px;
   display: flex;

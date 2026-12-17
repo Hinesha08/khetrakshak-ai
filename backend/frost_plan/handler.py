@@ -145,13 +145,15 @@ def _build_crops_response(data: dict[str, Any]) -> dict[str, Any]:
             "confidence": crop.get("confidence"),
             "enabled": crop.get("rule_type") in RULE_HANDLERS,
         }
-        if "stages" in crop:
+        crop_stages = crop.get("stages") or crop.get("parts")
+        if crop_stages is not None:
             entry["stages"] = [
                 {
                     "id": stage.get("id"),
                     "label": stage.get("label_en") or stage.get("id"),
+                    "needs_expert_review": bool(stage.get("needs_expert_review")),
                 }
-                for stage in crop.get("stages", [])
+                for stage in crop_stages
             ]
         crops_out.append(entry)
 
@@ -276,10 +278,11 @@ def _handle_frost_plan(
             sources=sources,
         )
 
-    # Check stage up front only for rule types that define stages.
+    # Check stage up front only for rule types that define stages or parts.
     stage_name: str | None = None
     threshold_c: float | None = None
-    if "stages" in crop:
+    crop_stages = crop.get("stages") or crop.get("parts")
+    if crop_stages:
         if not stage_id or not str(stage_id).strip():
             return _grey_response(
                 message="Growth stage is missing.",
@@ -292,7 +295,7 @@ def _handle_frost_plan(
         stage = next(
             (
                 s
-                for s in crop.get("stages", [])
+                for s in crop_stages
                 if str(s.get("id", "")).strip().lower() == target_stage
             ),
             None,
@@ -306,7 +309,26 @@ def _handle_frost_plan(
                 sources=sources,
             )
         stage_name = stage.get("label_en") or stage.get("id")
+        if stage.get("needs_expert_review"):
+            return _grey_response(
+                message=(
+                    f"Stage '{stage_name}' for {crop_name} needs expert review before assessment."
+                ),
+                data=data,
+                language=language,
+                crop_name=crop_name,
+                stage_name=stage_name,
+                sources=sources,
+            )
         raw_thresh = stage.get("threshold_c", stage.get("kill10_c"))
+        if raw_thresh is None and stage.get("rules"):
+            damaging = [
+                float(r["threshold_c"])
+                for r in stage["rules"]
+                if not str(r.get("effect", "")).strip().lower().startswith("no ")
+            ]
+            if damaging:
+                raw_thresh = max(damaging)
         threshold_c = float(raw_thresh) if raw_thresh is not None else None
 
     # 2. Validate location before calling Open-Meteo.

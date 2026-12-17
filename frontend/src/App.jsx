@@ -31,7 +31,8 @@ function pickSampleForSetup(selection) {
   const selectedCrop = (thresholdsData.crops || []).find(
     (c) => c.id === selection.cropId
   );
-  const needsStage = Boolean(selectedCrop && selectedCrop.stages);
+  const cropStages = selectedCrop?.stages || selectedCrop?.parts || [];
+  const needsStage = cropStages.length > 0;
 
   if (!selection.cropId) {
     return {
@@ -84,12 +85,27 @@ function pickSampleForSetup(selection) {
     };
   }
 
-  if (selection.cropId === "potato") {
+  if (selection.cropId === "potato" || selection.cropId === "sugarcane") {
     return {
       key: "green",
       result: {
         ...sampleResults.green,
+        crop_name: selectedCrop?.name_en || sampleResults.green.crop_name,
         district_name: selection.locationLabel || sampleResults.green.district_name,
+      },
+    };
+  }
+
+  if (selection.cropId === "citrus") {
+    return {
+      key: "yellow",
+      result: {
+        ...sampleResults.yellow,
+        crop_name: selectedCrop?.name_en || "Citrus",
+        stage_name:
+          cropStages.find((s) => s.id === selection.stageId)?.label_en ||
+          "New leaf flush",
+        district_name: selection.locationLabel || sampleResults.yellow.district_name,
       },
     };
   }
