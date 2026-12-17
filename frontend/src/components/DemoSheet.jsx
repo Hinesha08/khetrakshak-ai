@@ -2,10 +2,10 @@ import React, { useState } from "react";
 import { IconSliders } from "./Icons";
 
 const DEMO_OPTIONS = [
-  { key: "red", labelKey: "verdict_red", name: "Red" },
-  { key: "yellow", labelKey: "verdict_yellow", name: "Yellow" },
-  { key: "green", labelKey: "verdict_green", name: "Green" },
-  { key: "grey", labelKey: "verdict_grey", name: "Grey" },
+  { key: "red", colorKey: "color_red", labelKey: "verdict_red" },
+  { key: "yellow", colorKey: "color_yellow", labelKey: "verdict_yellow" },
+  { key: "green", colorKey: "color_green", labelKey: "verdict_green" },
+  { key: "grey", colorKey: "color_grey", labelKey: "verdict_grey" },
 ];
 
 export default function DemoSheet({ demoKey, onSelectDemoSample, t }) {
@@ -25,7 +25,7 @@ export default function DemoSheet({ demoKey, onSelectDemoSample, t }) {
       >
         <IconSliders size={16} />
         <span>
-          {t.demo_chip_prefix}: {currentOpt.name}
+          {t.demo_chip_prefix}: {t[currentOpt.colorKey]}
         </span>
       </button>
 
@@ -73,7 +73,7 @@ export default function DemoSheet({ demoKey, onSelectDemoSample, t }) {
                     }}
                   >
                     <span className={`dot dot--${opt.key}`} />
-                    <span className="demo-option__name">{opt.name}</span>
+                    <span className="demo-option__name">{t[opt.colorKey]}</span>
                     <span className="demo-option__desc">{t[opt.labelKey]}</span>
                   </button>
                 );

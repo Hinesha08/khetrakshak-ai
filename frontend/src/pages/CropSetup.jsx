@@ -234,7 +234,7 @@ export default function CropSetup({
                         </span>
                         <span className="crop-tile__hint">
                           {crop.stages
-                            ? `${crop.stages.length} ${t.step_stage.toLowerCase()}s`
+                            ? `${crop.stages.length} ${t.stages_word}`
                             : t.setup_no_stage_needed}
                         </span>
                       </div>
