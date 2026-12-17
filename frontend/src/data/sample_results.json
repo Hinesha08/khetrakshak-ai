@@ -1,0 +1,174 @@
+{
+  "red": {
+    "id": "red",
+    "crop_id": "wheat",
+    "stage_id": "flowering",
+    "district_name": "Ludhiana",
+    "status": "red",
+    "severe": false,
+    "crop_name": "Wheat",
+    "stage_name": "Flowering",
+    "threshold_c": -1.1,
+    "min_temp_c": -1.8,
+    "forecast_source": "Open-Meteo",
+    "forecast_fetched_at": "2026-12-17T18:00:00+05:30",
+    "danger_hours": [
+      { "time": "2026-12-18T03:00:00+05:30", "temp_c": -1.2 },
+      { "time": "2026-12-18T04:00:00+05:30", "temp_c": -1.8 },
+      { "time": "2026-12-18T05:00:00+05:30", "temp_c": -1.5 }
+    ],
+    "hourly_readings": [
+      { "time": "2026-12-17T20:00:00+05:30", "temp_c": 6.4 },
+      { "time": "2026-12-17T21:00:00+05:30", "temp_c": 4.8 },
+      { "time": "2026-12-17T22:00:00+05:30", "temp_c": 3.2 },
+      { "time": "2026-12-17T23:00:00+05:30", "temp_c": 1.9 },
+      { "time": "2026-12-18T00:00:00+05:30", "temp_c": 0.7 },
+      { "time": "2026-12-18T01:00:00+05:30", "temp_c": -0.2 },
+      { "time": "2026-12-18T02:00:00+05:30", "temp_c": -0.8 },
+      { "time": "2026-12-18T03:00:00+05:30", "temp_c": -1.2 },
+      { "time": "2026-12-18T04:00:00+05:30", "temp_c": -1.8 },
+      { "time": "2026-12-18T05:00:00+05:30", "temp_c": -1.5 },
+      { "time": "2026-12-18T06:00:00+05:30", "temp_c": -0.5 },
+      { "time": "2026-12-18T07:00:00+05:30", "temp_c": 2.1 }
+    ],
+    "reasons": [
+      "Minimum forecast temperature is -1.8°C.",
+      "Temperature stays at or below -1.1°C for 3 hours in a row (2 hours required).",
+      "Wheat (Flowering) risk: Floret sterility (severe)."
+    ],
+    "sources": [
+      {
+        "name": "UNL CropWatch, Wheat Freeze Damage",
+        "url": "https://cropwatch.unl.edu/wheat-freeze-damage-2015"
+      },
+      {
+        "name": "University of Missouri IPM, Wheat growth stages and freeze injury",
+        "url": "https://ipm.missouri.edu/croppest/2017/3/Understanding_Wheat_Growth_Stages_for_Estimating_Wheat_Freeze_Injury/"
+      }
+    ],
+    "missing_data_message": null,
+    "forecast_note": "Forecast is for the area, not the exact field. Low-lying fields can be colder than the forecast.",
+    "disclaimer": "Guidance only. For serious crop problems contact your local Krishi Vigyan Kendra."
+  },
+  "yellow": {
+    "id": "yellow",
+    "crop_id": "apple",
+    "stage_id": "bloom",
+    "district_name": "Shimla",
+    "status": "yellow",
+    "severe": false,
+    "crop_name": "Apple",
+    "stage_name": "Bloom",
+    "threshold_c": -2.2,
+    "min_temp_c": -0.9,
+    "forecast_source": "Open-Meteo",
+    "forecast_fetched_at": "2026-12-17T18:00:00+05:30",
+    "danger_hours": [],
+    "hourly_readings": [
+      { "time": "2026-12-17T20:00:00+05:30", "temp_c": 4.2 },
+      { "time": "2026-12-17T21:00:00+05:30", "temp_c": 3.1 },
+      { "time": "2026-12-17T22:00:00+05:30", "temp_c": 2.0 },
+      { "time": "2026-12-17T23:00:00+05:30", "temp_c": 1.1 },
+      { "time": "2026-12-18T00:00:00+05:30", "temp_c": 0.4 },
+      { "time": "2026-12-18T01:00:00+05:30", "temp_c": -0.3 },
+      { "time": "2026-12-18T02:00:00+05:30", "temp_c": -0.6 },
+      { "time": "2026-12-18T03:00:00+05:30", "temp_c": -0.8 },
+      { "time": "2026-12-18T04:00:00+05:30", "temp_c": -0.9 },
+      { "time": "2026-12-18T05:00:00+05:30", "temp_c": -0.5 },
+      { "time": "2026-12-18T06:00:00+05:30", "temp_c": 0.6 },
+      { "time": "2026-12-18T07:00:00+05:30", "temp_c": 2.9 }
+    ],
+    "reasons": [
+      "Minimum forecast temperature is -0.9°C.",
+      "Minimum temperature (-0.9°C) is within 2°C above the -2.2°C (10% bud-kill) threshold.",
+      "Apple frost risk is mainly spring blossom time, not mid-winter."
+    ],
+    "sources": [
+      {
+        "name": "MSU Extension, Critical Spring Temperatures",
+        "url": "https://www.canr.msu.edu/apples/weather/critical-spring-temperatures"
+      },
+      {
+        "name": "Purdue, Freeze damage (Facts for Fancy Fruit)",
+        "url": "https://fff.hort.purdue.edu/?p=3113"
+      }
+    ],
+    "missing_data_message": null,
+    "forecast_note": "Forecast is for the area, not the exact field. Low-lying fields can be colder than the forecast.",
+    "disclaimer": "Guidance only. For serious crop problems contact your local Krishi Vigyan Kendra."
+  },
+  "green": {
+    "id": "green",
+    "crop_id": "potato",
+    "stage_id": null,
+    "district_name": "Pune",
+    "status": "green",
+    "severe": false,
+    "crop_name": "Potato",
+    "stage_name": null,
+    "threshold_c": 1.0,
+    "min_temp_c": 11.4,
+    "forecast_source": "Open-Meteo",
+    "forecast_fetched_at": "2026-12-17T18:00:00+05:30",
+    "danger_hours": [],
+    "hourly_readings": [
+      { "time": "2026-12-17T20:00:00+05:30", "temp_c": 19.5 },
+      { "time": "2026-12-17T21:00:00+05:30", "temp_c": 18.0 },
+      { "time": "2026-12-17T22:00:00+05:30", "temp_c": 16.6 },
+      { "time": "2026-12-17T23:00:00+05:30", "temp_c": 15.2 },
+      { "time": "2026-12-18T00:00:00+05:30", "temp_c": 14.1 },
+      { "time": "2026-12-18T01:00:00+05:30", "temp_c": 13.3 },
+      { "time": "2026-12-18T02:00:00+05:30", "temp_c": 12.6 },
+      { "time": "2026-12-18T03:00:00+05:30", "temp_c": 12.0 },
+      { "time": "2026-12-18T04:00:00+05:30", "temp_c": 11.7 },
+      { "time": "2026-12-18T05:00:00+05:30", "temp_c": 11.4 },
+      { "time": "2026-12-18T06:00:00+05:30", "temp_c": 11.8 },
+      { "time": "2026-12-18T07:00:00+05:30", "temp_c": 14.0 }
+    ],
+    "reasons": [
+      "Minimum forecast temperature is 11.4°C.",
+      "Forecast stays comfortably above 1°C for Potato."
+    ],
+    "sources": [
+      {
+        "name": "ICAR Potato Journal 49(2), 2022, Climate variability effect on potato yield",
+        "url": "https://epubs.icar.org.in/index.php/PotatoJ/article/download/129404/49484/543559"
+      },
+      {
+        "name": "Indian Farming, Frosting Effect on Potato and its management (CPRI)",
+        "url": "https://epubs.icar.org.in/index.php/IndFarm/article/view/49947"
+      }
+    ],
+    "missing_data_message": null,
+    "forecast_note": "Forecast is for the area, not the exact field. Low-lying fields can be colder than the forecast.",
+    "disclaimer": "Guidance only. For serious crop problems contact your local Krishi Vigyan Kendra."
+  },
+  "grey": {
+    "id": "grey",
+    "crop_id": "wheat",
+    "stage_id": "flowering",
+    "district_name": null,
+    "status": "grey",
+    "severe": false,
+    "crop_name": "Wheat",
+    "stage_name": "Flowering",
+    "threshold_c": -1.1,
+    "min_temp_c": null,
+    "forecast_source": "Open-Meteo",
+    "forecast_fetched_at": null,
+    "danger_hours": [],
+    "hourly_readings": [],
+    "reasons": [
+      "Location (latitude and longitude) or fresh hourly forecast is missing."
+    ],
+    "sources": [
+      {
+        "name": "UNL CropWatch, Wheat Freeze Damage",
+        "url": "https://cropwatch.unl.edu/wheat-freeze-damage-2015"
+      }
+    ],
+    "missing_data_message": "Location or fresh hourly forecast is missing. Please pick a district or enable GPS and try again.",
+    "forecast_note": "Forecast is for the area, not the exact field. Low-lying fields can be colder than the forecast.",
+    "disclaimer": "Guidance only. For serious crop problems contact your local Krishi Vigyan Kendra."
+  }
+}

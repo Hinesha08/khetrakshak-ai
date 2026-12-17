@@ -1,0 +1,199 @@
+{
+  "meta": {
+    "project": "KhetRakshak AI",
+    "version": "0.1-reference",
+    "status": "REFERENCE VALUES from published research and extension material, mostly non-Indian. NOT yet validated for Indian varieties. Validate with ICAR / state agricultural university / local KVK before real-world use.",
+    "units": "Temperatures in degrees Celsius (converted from Fahrenheit where the source used F). Original F value kept where applicable.",
+    "compiled": "2026-12-17"
+  },
+  "global_rules": {
+    "yellow_margin_c": 2,
+    "grey_when": ["missing crop", "missing stage or plant part when the rule needs it", "missing location", "forecast fetch failed", "forecast older than 12 hours", "crop not in this file"],
+    "forecast_note": "Forecast is for the area, not the exact field. Low-lying fields can be colder than the forecast.",
+    "disclaimer": "Guidance only. For serious crop problems contact your local Krishi Vigyan Kendra.",
+    "color_logic": {
+      "red": "Forecast meets or goes below the crop rule for the required duration",
+      "yellow": "Forecast is within yellow_margin_c of the rule, or below it for less than the required duration",
+      "green": "Forecast stays comfortably above the rule",
+      "grey": "Not enough data to assess (never force a color)"
+    }
+  },
+  "crops": [
+    {
+      "id": "wheat",
+      "name_en": "Wheat",
+      "confidence": "A",
+      "rule_type": "stage_threshold",
+      "duration_hours": 2,
+      "duration_note": "Thresholds in the sources refer to about 2 hours at that temperature.",
+      "stages": [
+        { "id": "tillering", "label_en": "Tillering", "threshold_c": -11.1, "threshold_f": 12, "effect": "Slight to moderate yield effect" },
+        { "id": "boot", "label_en": "Boot", "threshold_c": -2.2, "threshold_f": 28, "effect": "Floret sterility, stem damage" },
+        { "id": "heading", "label_en": "Heading", "threshold_c": -1.1, "threshold_f": 30, "effect": "Floret sterility, white heads (severe)" },
+        { "id": "flowering", "label_en": "Flowering", "threshold_c": -1.1, "threshold_f": 30, "effect": "Floret sterility (severe)", "note": "Sources differ: some tables give 28F (-2.2C), others 30F. The safer 30F is used." },
+        { "id": "milk", "label_en": "Milk (grain filling)", "threshold_c": -2.2, "threshold_f": 28, "effect": "Grain damage, see sources" },
+        { "id": "dough", "label_en": "Dough (grain filling)", "threshold_c": -2.2, "threshold_f": 28, "effect": "Grain damage, see sources" }
+      ],
+      "not_covered": "Jointing and ripening stages are not included. Add only when a sourced value is found.",
+      "caveat": "US winter wheat extension data. Indian wheat varieties and sowing times differ. Validate locally.",
+      "sources": [
+        { "name": "UNL CropWatch, Wheat Freeze Damage", "url": "https://cropwatch.unl.edu/wheat-freeze-damage-2015" },
+        { "name": "University of Missouri IPM, Wheat growth stages and freeze injury", "url": "https://ipm.missouri.edu/croppest/2017/3/Understanding_Wheat_Growth_Stages_for_Estimating_Wheat_Freeze_Injury/" },
+        { "name": "University of Kentucky, Wheat Freeze Injury", "url": "https://graincrops.mgcafe.uky.edu/wheat-freeze-injury" },
+        { "name": "Virginia Tech Extension SPES-840", "url": "https://www.pubs.ext.vt.edu/SPES/spes-840-spring-freeze-in-virginia-wheat.html" }
+      ]
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "name_en": "Apple",
+      "confidence": "A",
+      "rule_type": "stage_threshold_bud_kill",
+      "duration_hours": 0.5,
+      "duration_note": "The older standard value is the lowest temperature endured for 30 minutes. 10% and 90% bud-kill temperatures are averages from research.",
+      "season_note": "Apple frost risk is mainly spring blossom time, not mid-winter.",
+      "stages": [
+        { "id": "silver_tip", "label_en": "Silver tip", "kill10_c": -9.4, "kill10_f": 15, "kill90_c": -16.7, "kill90_f": 2 },
+        { "id": "green_tip", "label_en": "Green tip", "kill10_c": -7.8, "kill10_f": 18, "kill90_c": -12.2, "kill90_f": 10 },
+        { "id": "half_inch_green", "label_en": "Half-inch green", "kill10_c": -5.0, "kill10_f": 23, "kill90_c": -9.4, "kill90_f": 15 },
+        { "id": "tight_cluster", "label_en": "Tight cluster", "kill10_c": -2.8, "kill10_f": 27, "kill90_c": -6.1, "kill90_f": 21 },
+        { "id": "pink", "label_en": "Pink", "kill10_c": -2.2, "kill10_f": 28, "kill90_c": -3.9, "kill90_f": 25 },
+        { "id": "bloom", "label_en": "Bloom", "kill10_c": -2.2, "kill10_f": 28, "kill90_c": -3.9, "kill90_f": 25 },
+        { "id": "petal_fall", "label_en": "Petal fall", "kill10_c": -2.2, "kill10_f": 28, "kill90_c": -3.9, "kill90_f": 25 }
+      ],
+      "engine_hint": "Red when forecast min <= kill10_c. Treat <= kill90_c as severe. Yellow within the margin above kill10_c.",
+      "caveat": "Temperate US apple data (WSU/MSU). Hill-region varieties and stage names differ. Validate with a state horticulture university.",
+      "sources": [
+        { "name": "Purdue, Freeze damage (Facts for Fancy Fruit)", "url": "https://fff.hort.purdue.edu/?p=3113" },
+        { "name": "MSU Extension, Critical Spring Temperatures", "url": "https://www.canr.msu.edu/apples/weather/critical-spring-temperatures" },
+        { "name": "MSU Extension, Tree fruit critical temperatures", "url": "https://www.canr.msu.edu/resources/critical-spring-temperatures-for-tree-fruit-bud-development-stages" }
+      ]
+    },
+    {
+      "id": "potato",
+      "name": "Potato",
+      "name_en": "Potato",
+      "confidence": "B+",
+      "rule_type": "duration_rule",
+      "rules": [
+        { "id": "any_below_zero", "condition": "temperature below 0 C", "threshold_c": 0, "min_hours": 0, "effect": "Severe foliage damage" },
+        { "id": "cold_long", "condition": "temperature below 1 C for more than 4 to 5 hours", "threshold_c": 1, "min_hours": 4, "effect": "Can cause about 50% foliage loss in a single night" }
+      ],
+      "context": [
+        "Frost in the Indo-Gangetic Plains can cause 40 to 60% tuber yield loss.",
+        "Tolerance varies by variety (Kufri Anand and J/2-19 more tolerant, Kufri Pukhraj and MS/7-645 more susceptible).",
+        "Furrow irrigation has been reported to largely prevent frost damage in potato."
+      ],
+      "not_covered": "No clean stage-wise table found. Stage not required for the rule.",
+      "caveat": "Single rule from ICAR literature. Treat as reference.",
+      "sources": [
+        { "name": "ICAR Potato Journal 49(2), 2022, Climate variability effect on potato yield", "url": "https://epubs.icar.org.in/index.php/PotatoJ/article/download/129404/49484/543559" },
+        { "name": "Potato Research (Springer), frost tolerant and susceptible genotypes", "url": "https://link.springer.com/10.1007/s11540-022-09593-6" },
+        { "name": "Indian Farming, Frosting Effect on Potato and its management (CPRI)", "url": "https://epubs.icar.org.in/index.php/IndFarm/article/view/49947" }
+      ]
+    },
+    {
+      "id": "citrus",
+      "name": "Citrus (orange / mandarin / lemon)",
+      "name_en": "Citrus",
+      "confidence": "A-",
+      "rule_type": "duration_by_plant_part",
+      "parts": [
+        {
+          "id": "new_flush",
+          "label_en": "New leaf flush",
+          "rules": [
+            { "threshold_c": -2.2, "threshold_f": 28, "hours": 0.5, "effect": "Less than 5% of new flush killed" },
+            { "threshold_c": -2.2, "threshold_f": 28, "hours": 2, "effect": "About 50% of new flush killed" },
+            { "threshold_c": -2.2, "threshold_f": 28, "hours": 3, "effect": "About 90% of new flush killed" }
+          ]
+        },
+        {
+          "id": "fruit_round_orange",
+          "label_en": "Fruit (round oranges)",
+          "rules": [
+            { "threshold_c": -2.2, "threshold_f": 28, "hours": 4, "effect": "Fruit damage begins" },
+            { "threshold_c": -3.3, "threshold_f": 26, "hours": 1, "effect": "No fruit damage" },
+            { "threshold_c": -3.3, "threshold_f": 26, "hours": 4, "effect": "About 30% fruit damage" }
+          ]
+        },
+        {
+          "id": "tree_wood",
+          "label_en": "Mature tree wood (by type, 4 hours)",
+          "rules": [
+            { "type": "mandarin", "threshold_c": -6.7, "threshold_f": 20, "hours": 4, "effect": "Serious wood damage" },
+            { "type": "orange", "threshold_c": -4.4, "threshold_f": 24, "hours": 4, "effect": "Serious wood damage" },
+            { "type": "meyer_lemon", "threshold_c": -5.6, "threshold_f": 22, "hours": 4, "effect": "Serious wood damage" },
+            { "type": "grapefruit", "threshold_c": -3.3, "threshold_f": 26, "hours": 4, "effect": "Serious wood damage" }
+          ]
+        }
+      ],
+      "context": [
+        "Flowers are most susceptible, then new flush, then fruit, then woody tissue.",
+        "Citrus is generally susceptible to freeze injury below about 28F (-2.2C); trees exposed to cool weather beforehand can tolerate more.",
+        "Cold hardiness order (most to least): satsuma, mandarin, sweet orange, grapefruit, lemon and lime."
+      ],
+      "caveat": "Florida and California extension figures. Indian varieties (Nagpur mandarin, Kinnow, sweet orange) need local validation.",
+      "sources": [
+        { "name": "UF/IFAS Citrus Industry, Nov 2020, Cold protection", "url": "https://crec.ifas.ufl.edu/media/crecifasufledu/extension/extension-publications/2020/2020_nov_cold.pdf" },
+        { "name": "UC ANR, Frost Protection for Citrus", "url": "https://ucanr.edu/blog/real-dirt/article/frost-protection-citrus-1" },
+        { "name": "UGA Extension, Freeze injury and protection in Georgia citrus", "url": "https://fieldreport.caes.uga.edu/publications/B1589/freeze-injury-and-protection-in-georgia-citrus/" }
+      ]
+    },
+    {
+      "id": "sugarcane",
+      "name": "Sugarcane",
+      "name_en": "Sugarcane",
+      "confidence": "A-",
+      "rule_type": "severity_ladder",
+      "levels": [
+        { "id": "light", "min_c": -2.0, "max_c": 0, "effect": "Slight terminal bud damage; growth setback minimal (Brazilian research: slight damage between 0 and -2.2 C)", "color": "yellow" },
+        { "id": "frost", "min_c": -3.0, "max_c": -2.0, "effect": "About 40% of exposed leaves die back", "color": "red" },
+        { "id": "moderate", "min_c": -5.0, "max_c": -4.0, "effect": "All exposed leaves brown; growing point and upper stem damaged", "color": "red" },
+        { "id": "extreme", "min_c": -9.0, "max_c": -7.0, "effect": "Growing point, green leaves and most buds killed", "color": "red" }
+      ],
+      "extra_findings": [
+        "Brazilian research: apical meristem and axillary buds killed between -2.8 and -3.9 C; stalks may crack and deteriorate fast at around -5.6 C.",
+        "Indian plant physiology study: at -2.5 C, bud mortality rose as freeze duration increased from 3 hours."
+      ],
+      "engine_hint": "Use lowest forecast temperature to pick the level. The sources give gaps between levels (for example -3 to -4 C); treat those as the higher severity for safety.",
+      "caveat": "Severity ladder mainly from South African and Brazilian sources, not stage-wise. Validate with ICAR sugarcane institutes.",
+      "sources": [
+        { "name": "SASRI Information Sheet 4.6, Frosted cane", "url": "https://sasri.org.za/wp-content/uploads/Information_Sheets/IS_4.6-Frosted-cane.pdf" },
+        { "name": "Pesquisa Agropecuaria Brasileira, sugarcane frost damage", "url": "https://scielo.br/j/pab/a/7VWY4DKyMXqLrcmZtKxvHwf/?lang=en" },
+        { "name": "Indian Journal of Plant Physiology, freeze duration and bud damage", "url": "https://indianjournals.com/article/ijpp-29o-3-011" },
+        { "name": "Indian Farming, Minimizing the Effect of Frost in sugarcane crop", "url": "https://epubs.icar.org.in/index.php/IndFarm/article/view/76317" }
+      ]
+    },
+    {
+      "id": "mango",
+      "name": "Mango",
+      "name_en": "Mango",
+      "confidence": "B",
+      "rule_type": "category_guidance",
+      "optional_sixth_crop": true,
+      "categories": [
+        { "id": "young_tree", "label_en": "Young tree", "threshold_c": -1.1, "note": "Young trees may be killed at about -1.7 to -1.1 C (29-30 F)" },
+        { "id": "flowering_fruit_set", "label_en": "Flowers and small fruit", "threshold_c": 4.4, "note": "May be damaged or killed if below 4.4 C (40 F) for a few hours; chilling below about 7 C (45 F) during flowering reduced fruit set in Florida" },
+        { "id": "mature_tree", "label_en": "Mature tree", "threshold_c": -3.9, "note": "Can withstand about -3.9 C (25 F) for a few hours with leaf and small-branch injury" }
+      ],
+      "output_label": "General guidance (lower confidence)",
+      "caveat": "Category guidance only, mainly Florida data. Another source puts the danger point for young trees lower (below 0.5 C). Not stage-wise.",
+      "sources": [
+        { "name": "UF/IFAS, Mango growing in the Florida home landscape (MG216)", "url": "https://ask.ifas.ufl.edu/mg216" },
+        { "name": "UF/IFAS HS1499, temperature ranges for tropical fruit crops", "url": "https://ask.ifas.ufl.edu/publication/HS1499/pdf" },
+        { "name": "Agriculture and Food WA, Climate and soil for mangoes", "url": "https://agric.wa.gov.au/mangoes/climate-and-soil-successful-mangoes-western-australia" }
+      ]
+    }
+  ],
+  "coming_soon": [
+    { "id": "tomato", "name_en": "Tomato", "status": "general guidance found, not yet engine-ready", "note": "Ontario source: chilling injury 0-5 C, poor pollination below 10 C at flowering, frost at 0 C" },
+    { "id": "banana", "name_en": "Banana", "status": "chilling-focused data only", "note": "Growth stops below about 9-10 C; chilling injury below 12-13 C; frost damages leaves quickly" },
+    { "id": "mustard", "name_en": "Mustard", "status": "general, mixed sources", "note": "Pod-filling stage highly frost susceptible; Rajasthan losses when night temperature falls below -4.4 C" },
+    { "id": "chickpea", "name_en": "Chickpea", "status": "no frost threshold found", "note": "Chilling during flowering and podding reduces pod set; no clean cutoff" },
+    { "id": "rice", "name_en": "Rice", "status": "not researched" },
+    { "id": "jowar", "name_en": "Jowar (sorghum)", "status": "not researched" },
+    { "id": "pea", "name_en": "Pea", "status": "not researched" },
+    { "id": "barley", "name_en": "Barley", "status": "not researched" }
+  ]
+}
