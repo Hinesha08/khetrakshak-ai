@@ -102,6 +102,7 @@ def _make_grey_result(
     """Build a standard Grey response when data is missing, stale, or unvalidated."""
     return {
         "status": "grey",
+        "severe": False,
         "min_temp_c": None,
         "danger_hours": [],
         "threshold_c": threshold_c,
@@ -162,6 +163,125 @@ def _parse_hourly_forecast(
     return normalized, None
 
 
+def _validate_forecast(
+    *,
+    hourly_forecast: list[dict[str, Any]] | None,
+    forecast_fetched_at: datetime | str | None,
+    now: datetime | str | None,
+    crop_name: str | None,
+    stage_name: str | None,
+    threshold_c: float | None,
+    sources: list[dict[str, str]],
+) -> tuple[list[dict[str, Any]] | None, dict[str, Any] | None]:
+    """Validate forecast timestamp freshness and hourly readings.
+
+    Returns ``(readings, None)`` when valid, or ``(None, grey_result)`` when
+    data is missing, invalid, or older than 12 hours.
+    """
+    fetched_dt = _parse_datetime(forecast_fetched_at)
+    if fetched_dt is None:
+        return None, _make_grey_result(
+            missing_data_message="Forecast fetched time is missing or invalid.",
+            crop_name=crop_name,
+            stage_name=stage_name,
+            threshold_c=threshold_c,
+            sources=sources,
+            forecast_fetched_at=forecast_fetched_at,
+        )
+
+    age_hours = _hours_since_fetched(fetched_dt, now=now)
+    if age_hours > MAX_FORECAST_AGE_HOURS:
+        return None, _make_grey_result(
+            missing_data_message=(
+                f"Forecast is older than {MAX_FORECAST_AGE_HOURS} hours "
+                f"({age_hours:.1f} hours old)."
+            ),
+            crop_name=crop_name,
+            stage_name=stage_name,
+            threshold_c=threshold_c,
+            sources=sources,
+            forecast_fetched_at=forecast_fetched_at,
+        )
+
+    readings, forecast_error = _parse_hourly_forecast(hourly_forecast)
+    if forecast_error:
+        return None, _make_grey_result(
+            missing_data_message=forecast_error,
+            crop_name=crop_name,
+            stage_name=stage_name,
+            threshold_c=threshold_c,
+            sources=sources,
+            forecast_fetched_at=forecast_fetched_at,
+        )
+
+    return readings, None
+
+
+def _resolve_stage(
+    *,
+    crop: dict[str, Any],
+    stage_id: str | None,
+    forecast_fetched_at: datetime | str | None,
+) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
+    """Find a stage in ``crop['stages']`` or return a Grey result if missing/invalid."""
+    crop_name = crop.get("name_en") or crop.get("name")
+    sources = list(crop.get("sources", []))
+
+    if not stage_id or not str(stage_id).strip():
+        return None, _make_grey_result(
+            missing_data_message="Growth stage is missing.",
+            crop_name=crop_name,
+            sources=sources,
+            forecast_fetched_at=forecast_fetched_at,
+        )
+
+    target_stage = str(stage_id).strip().lower()
+    stage = next(
+        (
+            s
+            for s in crop.get("stages", [])
+            if str(s.get("id", "")).strip().lower() == target_stage
+        ),
+        None,
+    )
+    if stage is None:
+        return None, _make_grey_result(
+            missing_data_message=(
+                f"Stage '{stage_id}' is not valid for crop '{crop_name}'."
+            ),
+            crop_name=crop_name,
+            sources=sources,
+            forecast_fetched_at=forecast_fetched_at,
+        )
+
+    return stage, None
+
+
+def _scan_threshold_hours(
+    readings: list[dict[str, Any]],
+    threshold_c: float,
+    *,
+    inclusive: bool = True,
+) -> tuple[list[dict[str, Any]], int]:
+    """Collect readings meeting a temperature threshold and longest consecutive streak."""
+    matching: list[dict[str, Any]] = []
+    max_streak = 0
+    current_streak = 0
+
+    for reading in readings:
+        temp_c = reading["temp_c"]
+        hit = temp_c <= threshold_c if inclusive else temp_c < threshold_c
+        if hit:
+            matching.append(reading)
+            current_streak += 1
+            if current_streak > max_streak:
+                max_streak = current_streak
+        else:
+            current_streak = 0
+
+    return matching, max_streak
+
+
 def _find_crop_entry(
     data: dict[str, Any], crop_id: str
 ) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
@@ -189,93 +309,33 @@ def _evaluate_stage_threshold(
     crop_name = crop.get("name_en") or crop.get("name")
     sources = list(crop.get("sources", []))
 
-    # 1. Check that growth stage is provided and exists for this crop.
-    if not stage_id or not str(stage_id).strip():
-        return _make_grey_result(
-            missing_data_message="Growth stage is missing.",
-            crop_name=crop_name,
-            sources=sources,
-            forecast_fetched_at=forecast_fetched_at,
-        )
-
-    target_stage = str(stage_id).strip().lower()
-    stage = next(
-        (
-            s
-            for s in crop.get("stages", [])
-            if str(s.get("id", "")).strip().lower() == target_stage
-        ),
-        None,
+    stage, grey_result = _resolve_stage(
+        crop=crop, stage_id=stage_id, forecast_fetched_at=forecast_fetched_at
     )
-    if stage is None:
-        return _make_grey_result(
-            missing_data_message=(
-                f"Stage '{stage_id}' is not valid for crop '{crop_name}'."
-            ),
-            crop_name=crop_name,
-            sources=sources,
-            forecast_fetched_at=forecast_fetched_at,
-        )
+    if grey_result is not None:
+        return grey_result
 
     stage_name = stage.get("label_en") or stage.get("id")
     threshold_c = float(stage["threshold_c"])
-    required_hours = int(crop.get("duration_hours", 2))
+    required_hours = max(1, math.ceil(float(crop.get("duration_hours", 2))))
 
-    # 2. Check forecast timestamp and freshness (must not be older than 12 hours).
-    fetched_dt = _parse_datetime(forecast_fetched_at)
-    if fetched_dt is None:
-        return _make_grey_result(
-            missing_data_message="Forecast fetched time is missing or invalid.",
-            crop_name=crop_name,
-            stage_name=stage_name,
-            threshold_c=threshold_c,
-            sources=sources,
-            forecast_fetched_at=forecast_fetched_at,
-        )
+    readings, grey_result = _validate_forecast(
+        hourly_forecast=hourly_forecast,
+        forecast_fetched_at=forecast_fetched_at,
+        now=now,
+        crop_name=crop_name,
+        stage_name=stage_name,
+        threshold_c=threshold_c,
+        sources=sources,
+    )
+    if grey_result is not None:
+        return grey_result
 
-    age_hours = _hours_since_fetched(fetched_dt, now=now)
-    if age_hours > MAX_FORECAST_AGE_HOURS:
-        return _make_grey_result(
-            missing_data_message=(
-                f"Forecast is older than {MAX_FORECAST_AGE_HOURS} hours "
-                f"({age_hours:.1f} hours old)."
-            ),
-            crop_name=crop_name,
-            stage_name=stage_name,
-            threshold_c=threshold_c,
-            sources=sources,
-            forecast_fetched_at=forecast_fetched_at,
-        )
-
-    # 3. Validate hourly forecast readings.
-    readings, forecast_error = _parse_hourly_forecast(hourly_forecast)
-    if forecast_error:
-        return _make_grey_result(
-            missing_data_message=forecast_error,
-            crop_name=crop_name,
-            stage_name=stage_name,
-            threshold_c=threshold_c,
-            sources=sources,
-            forecast_fetched_at=forecast_fetched_at,
-        )
-
-    # 4. Scan hourly readings to find min temperature, danger hours, and longest streak.
     min_temp_c = min(r["temp_c"] for r in readings)
-    danger_hours: list[dict[str, Any]] = []
-    max_consecutive_danger = 0
-    current_streak = 0
+    danger_hours, max_consecutive_danger = _scan_threshold_hours(
+        readings, threshold_c, inclusive=True
+    )
 
-    for reading in readings:
-        # Exactly equal to the threshold counts as at-or-below.
-        if reading["temp_c"] <= threshold_c:
-            danger_hours.append(reading)
-            current_streak += 1
-            if current_streak > max_consecutive_danger:
-                max_consecutive_danger = current_streak
-        else:
-            current_streak = 0
-
-    # 5. Decide risk status: Red -> Yellow -> Green.
     reasons: list[str] = [f"Minimum forecast temperature is {min_temp_c:.1f}°C."]
 
     if max_consecutive_danger >= required_hours:
@@ -309,6 +369,7 @@ def _evaluate_stage_threshold(
 
     return {
         "status": status,
+        "severe": False,
         "min_temp_c": min_temp_c,
         "danger_hours": danger_hours,
         "threshold_c": threshold_c,
@@ -321,11 +382,232 @@ def _evaluate_stage_threshold(
     }
 
 
+def _evaluate_stage_threshold_bud_kill(
+    *,
+    crop: dict[str, Any],
+    stage_id: str | None,
+    hourly_forecast: list[dict[str, Any]] | None,
+    forecast_fetched_at: datetime | str | None,
+    yellow_margin_c: float,
+    now: datetime | str | None = None,
+) -> dict[str, Any]:
+    """Evaluate frost risk using ``stage_threshold_bud_kill`` (used for Apple)."""
+    crop_name = crop.get("name_en") or crop.get("name")
+    sources = list(crop.get("sources", []))
+
+    stage, grey_result = _resolve_stage(
+        crop=crop, stage_id=stage_id, forecast_fetched_at=forecast_fetched_at
+    )
+    if grey_result is not None:
+        return grey_result
+
+    stage_name = stage.get("label_en") or stage.get("id")
+    kill10_c = float(stage["kill10_c"])
+    kill90_c = float(stage["kill90_c"])
+    # Duration in data is 0.5 hours; each 1-hour reading is >= 0.5h, so 1 reading suffices.
+    required_hours = max(1, math.ceil(float(crop.get("duration_hours", 0.5))))
+
+    readings, grey_result = _validate_forecast(
+        hourly_forecast=hourly_forecast,
+        forecast_fetched_at=forecast_fetched_at,
+        now=now,
+        crop_name=crop_name,
+        stage_name=stage_name,
+        threshold_c=kill10_c,
+        sources=sources,
+    )
+    if grey_result is not None:
+        return grey_result
+
+    min_temp_c = min(r["temp_c"] for r in readings)
+    danger_hours, max_consecutive_danger = _scan_threshold_hours(
+        readings, kill10_c, inclusive=True
+    )
+    is_severe = min_temp_c <= kill90_c
+
+    reasons: list[str] = [f"Minimum forecast temperature is {min_temp_c:.1f}°C."]
+
+    if max_consecutive_danger >= required_hours:
+        status = "red"
+        reasons.append(
+            f"Temperature reaches or falls below the 10% bud-kill threshold "
+            f"({kill10_c:.1f}°C) for {len(danger_hours)} hour(s)."
+        )
+        if is_severe:
+            reasons.append(
+                f"Severe frost risk: temperature reaches or falls below the "
+                f"90% bud-kill threshold ({kill90_c:.1f}°C)."
+            )
+    elif min_temp_c <= kill10_c + yellow_margin_c:
+        status = "yellow"
+        reasons.append(
+            f"Minimum temperature ({min_temp_c:.1f}°C) is within "
+            f"{yellow_margin_c:g}°C above the {kill10_c:.1f}°C (10% bud-kill) threshold."
+        )
+    else:
+        status = "green"
+        reasons.append(
+            f"Forecast stays comfortably above the {kill10_c:.1f}°C threshold "
+            f"for {crop_name} ({stage_name})."
+        )
+
+    season_note = crop.get("season_note")
+    if season_note:
+        reasons.append(season_note)
+
+    return {
+        "status": status,
+        "severe": is_severe,
+        "min_temp_c": min_temp_c,
+        "danger_hours": danger_hours,
+        "threshold_c": kill10_c,
+        "stage_name": stage_name,
+        "crop_name": crop_name,
+        "sources": sources,
+        "forecast_fetched_at": _format_timestamp(forecast_fetched_at),
+        "reasons": reasons,
+        "missing_data_message": None,
+    }
+
+
+def _evaluate_duration_rule(
+    *,
+    crop: dict[str, Any],
+    stage_id: str | None,
+    hourly_forecast: list[dict[str, Any]] | None,
+    forecast_fetched_at: datetime | str | None,
+    yellow_margin_c: float,
+    now: datetime | str | None = None,
+) -> dict[str, Any]:
+    """Evaluate frost risk using ``duration_rule`` (used for Potato).
+
+    Does not require a growth stage.
+    """
+    crop_name = crop.get("name_en") or crop.get("name")
+    sources = list(crop.get("sources", []))
+    rules = crop.get("rules", [])
+    if not rules:
+        return _make_grey_result(
+            missing_data_message="not enough validated data yet",
+            crop_name=crop_name,
+            sources=sources,
+            forecast_fetched_at=forecast_fetched_at,
+        )
+
+    # Default reference threshold is the highest warning threshold among the rules.
+    default_threshold_c = max(float(rule["threshold_c"]) for rule in rules)
+
+    readings, grey_result = _validate_forecast(
+        hourly_forecast=hourly_forecast,
+        forecast_fetched_at=forecast_fetched_at,
+        now=now,
+        crop_name=crop_name,
+        stage_name=None,
+        threshold_c=default_threshold_c,
+        sources=sources,
+    )
+    if grey_result is not None:
+        return grey_result
+
+    min_temp_c = min(r["temp_c"] for r in readings)
+
+    # Evaluate each duration rule from data/crop_thresholds.json.
+    rule_results: list[dict[str, Any]] = []
+    for rule in rules:
+        rule_threshold = float(rule["threshold_c"])
+        required_hours = max(1, int(rule.get("min_hours", 1)))
+        matching, max_streak = _scan_threshold_hours(
+            readings, rule_threshold, inclusive=False
+        )
+        rule_results.append(
+            {
+                "rule": rule,
+                "threshold_c": rule_threshold,
+                "required_hours": required_hours,
+                "matching": matching,
+                "max_streak": max_streak,
+                "triggered_red": max_streak >= required_hours,
+                "triggered_short": len(matching) > 0 and max_streak < required_hours,
+                "within_margin": min_temp_c <= rule_threshold + yellow_margin_c,
+            }
+        )
+
+    red_matches = [item for item in rule_results if item["triggered_red"]]
+    short_matches = [item for item in rule_results if item["triggered_short"]]
+    margin_matches = [item for item in rule_results if item["within_margin"]]
+
+    reasons: list[str] = [f"Minimum forecast temperature is {min_temp_c:.1f}°C."]
+
+    if red_matches:
+        status = "red"
+        # Pick the primary triggered rule (first in file order) for threshold_c and danger_hours.
+        primary = red_matches[0]
+        threshold_c = primary["threshold_c"]
+        danger_hours = primary["matching"]
+        for item in red_matches:
+            rule = item["rule"]
+            if int(rule.get("min_hours", 0)) == 0:
+                reasons.append(
+                    f"Temperature drops below {item['threshold_c']:g}°C "
+                    f"({rule.get('effect', 'damage risk')})."
+                )
+            else:
+                reasons.append(
+                    f"Temperature stays below {item['threshold_c']:g}°C for "
+                    f"{item['max_streak']} hours in a row "
+                    f"({item['required_hours']} hours required; "
+                    f"{rule.get('effect', 'damage risk')})."
+                )
+    elif short_matches:
+        status = "yellow"
+        primary = short_matches[0]
+        threshold_c = primary["threshold_c"]
+        danger_hours = primary["matching"]
+        reasons.append(
+            f"Temperature drops below {threshold_c:g}°C for "
+            f"{primary['max_streak']} consecutive hour(s), fewer than the "
+            f"{primary['required_hours']} hours required for severe risk."
+        )
+    elif margin_matches:
+        status = "yellow"
+        # Report the highest threshold whose yellow margin was entered.
+        primary = max(margin_matches, key=lambda item: item["threshold_c"])
+        threshold_c = primary["threshold_c"]
+        danger_hours = []
+        reasons.append(
+            f"Minimum temperature ({min_temp_c:.1f}°C) is within "
+            f"{yellow_margin_c:g}°C above the {threshold_c:g}°C threshold."
+        )
+    else:
+        status = "green"
+        threshold_c = default_threshold_c
+        danger_hours = []
+        reasons.append(
+            f"Forecast stays comfortably above {threshold_c:g}°C for {crop_name}."
+        )
+
+    return {
+        "status": status,
+        "severe": False,
+        "min_temp_c": min_temp_c,
+        "danger_hours": danger_hours,
+        "threshold_c": threshold_c,
+        "stage_name": None,
+        "crop_name": crop_name,
+        "sources": sources,
+        "forecast_fetched_at": _format_timestamp(forecast_fetched_at),
+        "reasons": reasons,
+        "missing_data_message": None,
+    }
+
+
 # Registry mapping rule_type -> evaluation function.
-# New rule types (e.g. duration_rule, severity_ladder) can be registered here later.
+# New rule types (e.g. duration_by_plant_part, severity_ladder) can be added here later.
 RuleHandler = Callable[..., dict[str, Any]]
 RULE_HANDLERS: dict[str, RuleHandler] = {
     "stage_threshold": _evaluate_stage_threshold,
+    "stage_threshold_bud_kill": _evaluate_stage_threshold_bud_kill,
+    "duration_rule": _evaluate_duration_rule,
 }
 
 
@@ -342,8 +624,8 @@ def assess_frost_risk(
     """Assess tonight's frost risk for a crop and growth stage.
 
     Args:
-        crop_id: Crop identifier (e.g. ``"wheat"``).
-        stage_id: Growth stage identifier (e.g. ``"flowering"``).
+        crop_id: Crop identifier (e.g. ``"wheat"``, ``"apple"``, ``"potato"``).
+        stage_id: Growth stage identifier (optional for crops like ``"potato"``).
         hourly_forecast: List of hourly readings, each with ``"time"`` and ``"temp_c"``.
         forecast_fetched_at: Timestamp when the forecast was fetched (ISO string or datetime).
         now: Optional reference current time (used to check 12-hour freshness in tests).
@@ -351,7 +633,7 @@ def assess_frost_risk(
         thresholds_data: Optional preloaded thresholds dict.
 
     Returns:
-        Dictionary with ``status``, ``min_temp_c``, ``danger_hours``,
+        Dictionary with ``status``, ``severe``, ``min_temp_c``, ``danger_hours``,
         ``threshold_c``, ``stage_name``, ``crop_name``, ``sources``,
         ``forecast_fetched_at``, ``reasons``, and ``missing_data_message``.
     """

@@ -145,7 +145,7 @@ class TestWheatRiskEngine(unittest.TestCase):
 
     def test_other_crops_return_grey_not_enough_validated_data(self) -> None:
         forecast = _hourly_readings([-2.0, -2.0])
-        for crop_id in ("apple", "potato", "tomato"):
+        for crop_id in ("mango", "citrus", "sugarcane", "tomato"):
             result = assess_frost_risk(crop_id, "bloom", forecast, FRESH_FETCH, now=NOW)
             self.assertEqual(result["status"], "grey")
             self.assertEqual(
@@ -158,6 +158,137 @@ class TestWheatRiskEngine(unittest.TestCase):
 
         self.assertEqual(result["status"], "grey")
         self.assertIn("podding", result["missing_data_message"].lower())
+
+
+class TestAppleRiskEngine(unittest.TestCase):
+    """Tests covering Apple bud-kill frost risk assessment."""
+
+    def test_01_apple_bloom_minus_3c_for_1_hour_is_red(self) -> None:
+        forecast = _hourly_readings([2.0, -3.0, 2.0])
+        result = assess_frost_risk("apple", "bloom", forecast, FRESH_FETCH, now=NOW)
+
+        self.assertEqual(result["status"], "red")
+        self.assertFalse(result["severe"])
+        self.assertEqual(result["min_temp_c"], -3.0)
+        self.assertEqual(result["threshold_c"], -2.2)
+        self.assertEqual(len(result["danger_hours"]), 1)
+        self.assertEqual(result["crop_name"], "Apple")
+        self.assertEqual(result["stage_name"], "Bloom")
+        self.assertTrue(any("spring blossom" in r.lower() for r in result["reasons"]))
+        self.assertIsNone(result["missing_data_message"])
+
+    def test_02_apple_bloom_minus_4_5c_is_red_and_severe(self) -> None:
+        forecast = _hourly_readings([1.0, -4.5, 0.0])
+        result = assess_frost_risk("apple", "bloom", forecast, FRESH_FETCH, now=NOW)
+
+        self.assertEqual(result["status"], "red")
+        self.assertTrue(result["severe"])
+        self.assertEqual(result["min_temp_c"], -4.5)
+        self.assertTrue(any("severe" in r.lower() for r in result["reasons"]))
+        self.assertTrue(any("spring blossom" in r.lower() for r in result["reasons"]))
+
+    def test_03_apple_bloom_minus_1c_min_is_yellow(self) -> None:
+        # Bloom kill10_c is -2.2 C; +2 C margin reaches up to -0.2 C.
+        forecast = _hourly_readings([2.0, -1.0, 1.0])
+        result = assess_frost_risk("apple", "bloom", forecast, FRESH_FETCH, now=NOW)
+
+        self.assertEqual(result["status"], "yellow")
+        self.assertFalse(result["severe"])
+        self.assertEqual(result["min_temp_c"], -1.0)
+        self.assertEqual(result["danger_hours"], [])
+        self.assertTrue(any("spring blossom" in r.lower() for r in result["reasons"]))
+
+    def test_04_apple_bloom_5c_is_green(self) -> None:
+        forecast = _hourly_readings([7.0, 5.0, 6.0])
+        result = assess_frost_risk("apple", "bloom", forecast, FRESH_FETCH, now=NOW)
+
+        self.assertEqual(result["status"], "green")
+        self.assertFalse(result["severe"])
+        self.assertEqual(result["min_temp_c"], 5.0)
+        self.assertEqual(result["danger_hours"], [])
+        self.assertTrue(any("spring blossom" in r.lower() for r in result["reasons"]))
+
+    def test_05_apple_same_night_minus_3c_silver_tip_green_bloom_red(self) -> None:
+        forecast = _hourly_readings([1.0, -3.0, 1.0])
+
+        silver_tip = assess_frost_risk(
+            "apple", "silver_tip", forecast, FRESH_FETCH, now=NOW
+        )
+        bloom = assess_frost_risk("apple", "bloom", forecast, FRESH_FETCH, now=NOW)
+
+        self.assertEqual(silver_tip["status"], "green")
+        self.assertEqual(silver_tip["threshold_c"], -9.4)
+        self.assertEqual(bloom["status"], "red")
+        self.assertEqual(bloom["threshold_c"], -2.2)
+
+    def test_06_apple_missing_stage_is_grey(self) -> None:
+        forecast = _hourly_readings([5.0, 4.0])
+        result = assess_frost_risk("apple", None, forecast, FRESH_FETCH, now=NOW)
+
+        self.assertEqual(result["status"], "grey")
+        self.assertFalse(result["severe"])
+        self.assertIsNotNone(result["missing_data_message"])
+        self.assertIn("stage", result["missing_data_message"].lower())
+
+
+class TestPotatoRiskEngine(unittest.TestCase):
+    """Tests covering Potato duration-rule frost risk assessment."""
+
+    def test_07_potato_minus_0_5c_for_1_hour_is_red(self) -> None:
+        forecast = _hourly_readings([3.0, -0.5, 2.0])
+        result = assess_frost_risk("potato", None, forecast, FRESH_FETCH, now=NOW)
+
+        self.assertEqual(result["status"], "red")
+        self.assertEqual(result["min_temp_c"], -0.5)
+        self.assertEqual(result["threshold_c"], 0.0)
+        self.assertEqual(len(result["danger_hours"]), 1)
+        self.assertEqual(result["crop_name"], "Potato")
+        self.assertIsNone(result["missing_data_message"])
+
+    def test_08_potato_0_5c_for_5_hours_in_a_row_is_red(self) -> None:
+        forecast = _hourly_readings([3.0, 0.5, 0.5, 0.5, 0.5, 0.5, 2.0])
+        result = assess_frost_risk("potato", None, forecast, FRESH_FETCH, now=NOW)
+
+        self.assertEqual(result["status"], "red")
+        self.assertEqual(result["min_temp_c"], 0.5)
+        self.assertEqual(result["threshold_c"], 1.0)
+        self.assertEqual(len(result["danger_hours"]), 5)
+        self.assertIsNone(result["missing_data_message"])
+
+    def test_09_potato_0_5c_for_2_hours_is_yellow(self) -> None:
+        forecast = _hourly_readings([4.0, 0.5, 0.5, 3.0])
+        result = assess_frost_risk("potato", None, forecast, FRESH_FETCH, now=NOW)
+
+        self.assertEqual(result["status"], "yellow")
+        self.assertEqual(result["min_temp_c"], 0.5)
+        self.assertEqual(len(result["danger_hours"]), 2)
+        self.assertIsNone(result["missing_data_message"])
+
+    def test_10_potato_6c_all_night_is_green(self) -> None:
+        forecast = _hourly_readings([7.0, 6.0, 6.0, 8.0])
+        result = assess_frost_risk("potato", None, forecast, FRESH_FETCH, now=NOW)
+
+        self.assertEqual(result["status"], "green")
+        self.assertEqual(result["min_temp_c"], 6.0)
+        self.assertEqual(result["danger_hours"], [])
+        self.assertIsNone(result["missing_data_message"])
+
+    def test_11_potato_no_stage_given_still_gives_result_not_grey(self) -> None:
+        forecast = _hourly_readings([2.5, 2.5, 3.5])
+        result_none = assess_frost_risk("potato", None, forecast, FRESH_FETCH, now=NOW)
+        result_empty = assess_frost_risk("potato", "", forecast, FRESH_FETCH, now=NOW)
+
+        self.assertEqual(result_none["status"], "yellow")
+        self.assertIsNone(result_none["missing_data_message"])
+        self.assertEqual(result_empty["status"], "yellow")
+        self.assertIsNone(result_empty["missing_data_message"])
+
+    def test_12_potato_empty_forecast_is_grey(self) -> None:
+        result = assess_frost_risk("potato", None, [], FRESH_FETCH, now=NOW)
+
+        self.assertEqual(result["status"], "grey")
+        self.assertIsNotNone(result["missing_data_message"])
+        self.assertIn("forecast", result["missing_data_message"].lower())
 
 
 if __name__ == "__main__":
