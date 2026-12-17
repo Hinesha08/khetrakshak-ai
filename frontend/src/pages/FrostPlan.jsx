@@ -12,12 +12,70 @@ import RiskBadge from "../components/RiskBadge";
 import WhyBox from "../components/WhyBox";
 
 export default function FrostPlan({
+  mode,
+  isLoading,
+  serverError,
   result,
   demoKey,
   onSelectDemoSample,
-  onRetry,
+  onRetryRequest,
+  onRetrySetup,
+  onSwitchToDemo,
   t,
 }) {
+  if (isLoading) {
+    return (
+      <div className="page page-plan">
+        <div className="demo-bar" role="note">
+          <span className="demo-strip">{t.mode_live_badge}</span>
+        </div>
+
+        <section className="glass-panel loading-panel" aria-live="polite">
+          <div className="loading-orb" aria-hidden="true" />
+          <h2 className="panel-title">{t.loading_title}</h2>
+          <p className="panel-sub">{t.loading_sub}</p>
+        </section>
+      </div>
+    );
+  }
+
+  if (mode === "live" && serverError) {
+    return (
+      <div className="page page-plan">
+        <div className="demo-bar" role="note">
+          <span className="demo-strip">{t.mode_live_badge}</span>
+        </div>
+
+        <RiskBadge status="grey" t={t} />
+
+        <section className="glass-panel grey-panel">
+          <div className="grey-panel__art">
+            <FrostedWindowIcon size={68} />
+          </div>
+          <h2 className="grey-panel__title">{t.server_error_title}</h2>
+          <p className="grey-panel__msg">{t.server_error_msg}</p>
+
+          <button
+            type="button"
+            className="btn btn--cyan btn--large"
+            onClick={onRetryRequest}
+          >
+            <IconRefresh size={20} />
+            <span>{t.retry_check}</span>
+          </button>
+
+          <button
+            type="button"
+            className="btn btn--glass btn--full"
+            onClick={onSwitchToDemo}
+          >
+            <span>{t.switch_to_demo}</span>
+          </button>
+        </section>
+      </div>
+    );
+  }
+
   const status = result?.status || "grey";
   const isGrey = status === "grey";
 
@@ -31,12 +89,16 @@ export default function FrostPlan({
   return (
     <div className="page page-plan">
       <div className="demo-bar" role="note">
-        <span className="demo-strip">{t.demo_banner}</span>
-        <DemoSheet
-          demoKey={demoKey}
-          onSelectDemoSample={onSelectDemoSample}
-          t={t}
-        />
+        <span className="demo-strip">
+          {mode === "demo" ? t.demo_banner : t.mode_live_badge}
+        </span>
+        {mode === "demo" && (
+          <DemoSheet
+            demoKey={demoKey}
+            onSelectDemoSample={onSelectDemoSample}
+            t={t}
+          />
+        )}
       </div>
 
       {/* Night-sky context header */}
@@ -73,7 +135,7 @@ export default function FrostPlan({
           <button
             type="button"
             className="btn btn--cyan btn--large"
-            onClick={onRetry}
+            onClick={onRetrySetup}
           >
             <IconRefresh size={20} />
             <span>{t.grey_retry}</span>
@@ -118,7 +180,7 @@ export default function FrostPlan({
       <button
         type="button"
         className="btn btn--glass btn--full"
-        onClick={onRetry}
+        onClick={onRetrySetup}
       >
         <IconRefresh size={18} />
         <span>{t.change_setup}</span>

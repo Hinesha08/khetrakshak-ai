@@ -1,4 +1,8 @@
-export const API_URL = import.meta.env.VITE_API_URL || "";
+export const API_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:8000"
+)
+  .trim()
+  .replace(/\/$/, "");
 
 export const DISTRICTS = [
   { id: "pune", nameKey: "district_pune", stateKey: "state_mh", lat: 18.52, lon: 73.86 },

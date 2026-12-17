@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { API_URL } from "./config";
+import React, { useCallback, useEffect, useState } from "react";
+import { fetchCropsCatalog, fetchFrostPlan } from "./api";
 import thresholdsData from "./data/crop_thresholds.json";
 import sampleResults from "./data/sample_results.json";
 import {
@@ -128,6 +128,10 @@ function pickSampleForSetup(selection) {
 export default function App() {
   const [language, setLanguage] = useState(() => getSavedLanguage() || "en");
   const [page, setPage] = useState("home");
+  const [mode, setMode] = useState("live"); // "live" | "demo"
+
+  const [catalog, setCatalog] = useState(thresholdsData);
+  const [cropsFallbackNotice, setCropsFallbackNotice] = useState(false);
 
   const [selection, setSelection] = useState({
     districtId: "ludhiana",
@@ -140,26 +144,91 @@ export default function App() {
 
   const [demoKey, setDemoKey] = useState("red");
   const [planResult, setPlanResult] = useState(sampleResults.red);
+  const [isLoading, setIsLoading] = useState(false);
+  const [serverError, setServerError] = useState(false);
   const [hasAnimatedTemp, setHasAnimatedTemp] = useState(false);
 
   // NOTE: Hindi and Marathi translations must be reviewed by a native speaker before the demo.
   const t = TRANSLATIONS[language] || TRANSLATIONS.en;
+
+  const loadCrops = useCallback(async () => {
+    try {
+      const data = await fetchCropsCatalog();
+      if (data && Array.isArray(data.crops)) {
+        setCatalog(data);
+        setCropsFallbackNotice(false);
+        return;
+      }
+      throw new Error("Invalid crops response");
+    } catch {
+      setCatalog(thresholdsData);
+      setCropsFallbackNotice(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (mode === "live") {
+      loadCrops();
+    } else {
+      setCatalog(thresholdsData);
+      setCropsFallbackNotice(false);
+    }
+  }, [mode, loadCrops]);
 
   const handleSelectLanguage = (code) => {
     setLanguage(code);
     saveLanguage(code);
   };
 
-  const handleSubmitSetup = (currentSelection) => {
-    // Demo mode uses sample_results.json while VITE_API_URL is empty.
-    void API_URL;
-    const picked = pickSampleForSetup(currentSelection);
-    setDemoKey(picked.key);
-    setPlanResult(picked.result);
+  const handleSwitchMode = (nextMode) => {
+    setMode(nextMode);
+    setServerError(false);
+    setIsLoading(false);
+    if (nextMode === "demo") {
+      setPlanResult(sampleResults[demoKey] || sampleResults.red);
+    }
+  };
+
+  const runLiveRequest = async (currentSelection) => {
     setPage("plan");
+    setIsLoading(true);
+    setServerError(false);
+
+    try {
+      const data = await fetchFrostPlan({
+        crop: currentSelection.cropId,
+        stage: currentSelection.stageId,
+        latitude: currentSelection.latitude,
+        longitude: currentSelection.longitude,
+        language,
+      });
+      setPlanResult({
+        ...data,
+        district_name: currentSelection.locationLabel || null,
+      });
+    } catch {
+      setServerError(true);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleSubmitSetup = (currentSelection) => {
+    if (mode === "demo") {
+      const picked = pickSampleForSetup(currentSelection);
+      setDemoKey(picked.key);
+      setPlanResult(picked.result);
+      setServerError(false);
+      setPage("plan");
+      return;
+    }
+
+    runLiveRequest(currentSelection);
   };
 
   const handlePreviewGrey = () => {
+    setMode("demo");
+    setServerError(false);
     setDemoKey("grey");
     setPlanResult(sampleResults.grey);
     setPage("plan");
@@ -201,6 +270,33 @@ export default function App() {
         </div>
       </header>
 
+      {/* Live / Demo mode bar */}
+      <div className="mode-bar">
+        <div className="mode-switch" role="group" aria-label="Data mode">
+          <button
+            type="button"
+            className={`mode-btn ${mode === "live" ? "mode-btn--active" : ""}`}
+            aria-pressed={mode === "live"}
+            onClick={() => handleSwitchMode("live")}
+          >
+            <span className={`mode-dot ${mode === "live" ? "mode-dot--live" : ""}`} />
+            <span>{t.mode_live}</span>
+          </button>
+          <button
+            type="button"
+            className={`mode-btn ${mode === "demo" ? "mode-btn--active" : ""}`}
+            aria-pressed={mode === "demo"}
+            onClick={() => handleSwitchMode("demo")}
+          >
+            <span>{t.mode_demo}</span>
+          </button>
+        </div>
+
+        <span className="mode-caption">
+          {mode === "live" ? t.mode_live_badge : t.demo_banner}
+        </span>
+      </div>
+
       <main className="app-main">
         {page === "home" && (
           <Home
@@ -214,7 +310,9 @@ export default function App() {
 
         {page === "setup" && (
           <CropSetup
-            thresholdsData={thresholdsData}
+            thresholdsData={catalog}
+            mode={mode}
+            cropsFallbackNotice={cropsFallbackNotice}
             selection={selection}
             onChangeSelection={setSelection}
             onSubmit={handleSubmitSetup}
@@ -225,10 +323,15 @@ export default function App() {
 
         {page === "plan" && (
           <FrostPlan
+            mode={mode}
+            isLoading={isLoading}
+            serverError={serverError}
             result={planResult}
             demoKey={demoKey}
             onSelectDemoSample={handleSelectDemoSample}
-            onRetry={() => setPage("setup")}
+            onRetryRequest={() => runLiveRequest(selection)}
+            onRetrySetup={() => setPage("setup")}
+            onSwitchToDemo={() => handleSwitchMode("demo")}
             t={t}
           />
         )}
@@ -239,7 +342,7 @@ export default function App() {
 
         {page === "about" && (
           <About
-            thresholdsData={thresholdsData}
+            thresholdsData={catalog}
             onBackHome={() => setPage("home")}
             t={t}
           />

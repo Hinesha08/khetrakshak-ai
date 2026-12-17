@@ -15,6 +15,8 @@ const ENABLED_CROP_IDS = new Set(["wheat", "apple", "potato"]);
 
 export default function CropSetup({
   thresholdsData,
+  mode,
+  cropsFallbackNotice,
   selection,
   onChangeSelection,
   onSubmit,
@@ -25,9 +27,11 @@ export default function CropSetup({
   const [gpsStatus, setGpsStatus] = useState("idle");
 
   const allCrops = thresholdsData.crops || [];
-  const enabledCrops = allCrops.filter((c) => ENABLED_CROP_IDS.has(c.id));
+  const isCropEnabled = (c) =>
+    typeof c.enabled === "boolean" ? c.enabled : ENABLED_CROP_IDS.has(c.id);
+  const enabledCrops = allCrops.filter(isCropEnabled);
   const lockedCrops = [
-    ...allCrops.filter((c) => !ENABLED_CROP_IDS.has(c.id)),
+    ...allCrops.filter((c) => !isCropEnabled(c)),
     ...(thresholdsData.coming_soon || []),
   ];
 
@@ -108,6 +112,9 @@ export default function CropSetup({
       <div className="setup-header">
         <h1 className="page-title">{t.setup_title}</h1>
         <p className="panel-sub">{t.setup_subtitle}</p>
+        {mode === "live" && cropsFallbackNotice && (
+          <p className="fallback-notice">{t.crops_fallback_notice}</p>
+        )}
       </div>
 
       {/* 3-step progress indicator */}
@@ -230,7 +237,7 @@ export default function CropSetup({
                       <CropIcon cropId={crop.id} size={36} />
                       <div className="crop-tile__text">
                         <span className="crop-tile__name">
-                          {crop.name_en || crop.name}
+                          {crop.name || crop.name_en}
                         </span>
                         <span className="crop-tile__hint">
                           {crop.stages
@@ -258,7 +265,7 @@ export default function CropSetup({
                       disabled
                     >
                       <IconLock size={14} />
-                      <span>{crop.name_en || crop.name || crop.id}</span>
+                      <span>{crop.name || crop.name_en || crop.id}</span>
                       <span className="locked-chip__note">{t.status_soon}</span>
                     </button>
                   ))}
@@ -320,7 +327,7 @@ export default function CropSetup({
                             })
                           }
                         >
-                          {stage.label_en}
+                          {stage.label || stage.label_en}
                         </button>
                       );
                     })}

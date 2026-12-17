@@ -141,6 +141,99 @@ summary:focus-visible,
   font-weight: 700;
 }
 
+/* Mode Bar (Live / Demo) */
+.mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(12, 22, 48, 0.55);
+  border-bottom: 1px solid rgba(232, 246, 255, 0.12);
+}
+
+.mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(232, 246, 255, 0.08);
+  border: 1px solid rgba(232, 246, 255, 0.16);
+}
+
+.mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 14px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(232, 246, 255, 0.85);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mode-btn--active {
+  background: var(--frost-cyan);
+  color: var(--ink-dark);
+  font-weight: 700;
+}
+
+.mode-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(232, 246, 255, 0.45);
+}
+
+.mode-dot--live {
+  background: #0b462c;
+}
+
+.mode-caption {
+  font-size: 0.86rem;
+  color: rgba(232, 246, 255, 0.82);
+  text-align: right;
+}
+
+.fallback-notice {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 200, 61, 0.14);
+  border: 1px solid rgba(255, 200, 61, 0.45);
+  color: #ffe394;
+  font-size: 0.9rem;
+}
+
+.loading-panel {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 32px 18px;
+}
+
+.loading-orb {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid rgba(123, 216, 255, 0.25);
+  border-top-color: var(--frost-cyan);
+  animation: spinOrb 0.9s linear infinite;
+}
+
+@keyframes spinOrb {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* Main Content */
 .app-main {
   flex: 1;
@@ -278,7 +371,7 @@ summary:focus-visible,
   border: 1px solid var(--glass-border);
   border-radius: 26px 14px 26px 14px;
   padding: 16px 16px 22px;
-  min-height: calc(100vh - 165px);
+  min-height: calc(100vh - 220px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;

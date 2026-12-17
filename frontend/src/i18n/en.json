@@ -107,5 +107,15 @@
   "status_active": "Active",
   "status_soon": "Data being validated",
   "back_home": "Back to Home",
-  "change_setup": "Change crop or location"
+  "change_setup": "Change crop or location",
+  "mode_live": "Live",
+  "mode_demo": "Demo",
+  "mode_live_badge": "Live weather: Open-Meteo",
+  "crops_fallback_notice": "Using saved crop list (server offline).",
+  "loading_title": "Checking tonight's weather...",
+  "loading_sub": "Comparing hourly temperatures against crop limits.",
+  "server_error_title": "Can't reach the server",
+  "server_error_msg": "The local backend server is not responding. Start the server or switch to Demo mode.",
+  "retry_check": "Try again",
+  "switch_to_demo": "Switch to Demo mode"
 }

@@ -108,5 +108,15 @@
   "status_active": "सक्रिय",
   "status_soon": "डेटा जांच में है",
   "back_home": "होम पर जाएं",
-  "change_setup": "फसल या जगह बदलें"
+  "change_setup": "फसल या जगह बदलें",
+  "mode_live": "लाइव",
+  "mode_demo": "डेमो",
+  "mode_live_badge": "लाइव मौसम: Open-Meteo",
+  "crops_fallback_notice": "सहेजी गई फसल सूची दिख रही है (सर्वर बंद है)।",
+  "loading_title": "आज रात का मौसम देखा जा रहा है...",
+  "loading_sub": "हर घंटे के तापमान की फसल सीमा से जांच हो रही है।",
+  "server_error_title": "सर्वर से संपर्क नहीं हो पा रहा",
+  "server_error_msg": "बैकएंड सर्वर जवाब नहीं दे रहा है। इसे चालू करें या डेमो मोड चुनें।",
+  "retry_check": "फिर कोशिश करें",
+  "switch_to_demo": "डेमो मोड खोलें"
 }

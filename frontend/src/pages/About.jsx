@@ -36,10 +36,13 @@ export default function About({ thresholdsData, onBackHome, t }) {
             </thead>
             <tbody>
               {crops.map((crop) => {
-                const active = ENABLED_CROP_IDS.has(crop.id);
+                const active =
+                  typeof crop.enabled === "boolean"
+                    ? crop.enabled
+                    : ENABLED_CROP_IDS.has(crop.id);
                 return (
                   <tr key={crop.id}>
-                    <td>{crop.name_en || crop.name}</td>
+                    <td>{crop.name || crop.name_en}</td>
                     <td>
                       <span className="conf-pill">{crop.confidence}</span>
                     </td>
