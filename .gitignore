@@ -1,0 +1,23 @@
+# Secrets - never commit these
+.env
+.env.*
+*.pem
+*.key
+aws-credentials*
+credentials
+.aws/
+
+# Dependencies and builds
+node_modules/
+dist/
+build/
+.amplify/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
