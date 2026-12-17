@@ -1,5 +1,5 @@
 import React from "react";
-import { IconHome, IconHelp } from "../components/Icons";
+import { IconHelp, IconHome } from "../components/Icons";
 
 const ENABLED_CROP_IDS = new Set(["wheat", "apple", "potato"]);
 
@@ -8,23 +8,23 @@ export default function About({ thresholdsData, onBackHome, t }) {
 
   return (
     <div className="page page-about">
-      <div className="about-header">
-        <IconHelp size={26} />
+      <div className="page-head-row">
+        <IconHelp size={24} />
         <h1 className="page-title">{t.about_title}</h1>
       </div>
 
-      <section className="card">
-        <h2 className="card__title">{t.about_how_title}</h2>
-        <p className="body-text">{t.about_how_body}</p>
+      <section className="glass-panel">
+        <h2 className="panel-title">{t.about_how_title}</h2>
+        <p className="panel-body">{t.about_how_body}</p>
       </section>
 
-      <section className="card card--earth">
-        <h2 className="card__title">{t.about_ref_title}</h2>
-        <p className="body-text">{t.about_ref_body}</p>
+      <section className="light-frost-panel">
+        <h2 className="light-panel__title">{t.about_ref_title}</h2>
+        <p className="light-panel__body">{t.about_ref_body}</p>
       </section>
 
-      <section className="card">
-        <h2 className="card__title">{t.about_table_title}</h2>
+      <section className="light-frost-panel">
+        <h2 className="light-panel__title">{t.about_table_title}</h2>
         <div className="table-wrap">
           <table className="crop-table">
             <thead>
@@ -60,14 +60,14 @@ export default function About({ thresholdsData, onBackHome, t }) {
         </div>
       </section>
 
-      <p className="muted-text">{t.disclaimer}</p>
+      <p className="disclaimer-footer">{t.disclaimer}</p>
 
       <button
         type="button"
-        className="btn btn--secondary btn--full"
+        className="btn btn--glass btn--full"
         onClick={onBackHome}
       >
-        <IconHome size={20} />
+        <IconHome size={18} />
         <span>{t.back_home}</span>
       </button>
     </div>

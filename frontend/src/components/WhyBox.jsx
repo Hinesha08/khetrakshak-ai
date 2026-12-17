@@ -22,8 +22,8 @@ export default function WhyBox({ result, t }) {
       : t.why_none;
 
   return (
-    <section className="card why-box">
-      <h3 className="card__title">{t.why_title}</h3>
+    <section className="light-frost-panel why-box">
+      <h3 className="light-panel__title">{t.why_title}</h3>
 
       {result.reasons && result.reasons.length > 0 && (
         <ul className="why-reasons">

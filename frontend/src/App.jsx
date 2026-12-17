@@ -3,22 +3,23 @@ import { API_URL } from "./config";
 import thresholdsData from "./data/crop_thresholds.json";
 import sampleResults from "./data/sample_results.json";
 import {
+  LANGUAGES,
   TRANSLATIONS,
   getSavedLanguage,
   saveLanguage,
 } from "./i18n";
 import {
-  IconGlobe,
+  BrandLogo,
+  IconBook,
   IconHelp,
   IconHome,
   IconSprout,
-  IconThermometer,
 } from "./components/Icons";
 import About from "./pages/About";
 import CropSetup from "./pages/CropSetup";
 import FrostPlan from "./pages/FrostPlan";
 import Home from "./pages/Home";
-import LanguagePicker from "./pages/LanguagePicker";
+import Learn from "./pages/Learn";
 
 function pickSampleForSetup(selection) {
   const hasLocation =
@@ -71,14 +72,33 @@ function pickSampleForSetup(selection) {
   }
 
   if (selection.cropId === "apple") {
-    return { key: "yellow", result: sampleResults.yellow };
+    return {
+      key: "yellow",
+      result: {
+        ...sampleResults.yellow,
+        district_name: selection.locationLabel || sampleResults.yellow.district_name,
+        stage_name:
+          selectedCrop?.stages?.find((s) => s.id === selection.stageId)
+            ?.label_en || sampleResults.yellow.stage_name,
+      },
+    };
   }
 
   if (selection.cropId === "potato") {
-    return { key: "green", result: sampleResults.green };
+    return {
+      key: "green",
+      result: {
+        ...sampleResults.green,
+        district_name: selection.locationLabel || sampleResults.green.district_name,
+      },
+    };
   }
 
-  if (selection.districtId === "pune" || selection.districtId === "nagpur") {
+  if (
+    selection.districtId === "pune" ||
+    selection.districtId === "nagpur" ||
+    (selection.cropId === "wheat" && selection.stageId === "tillering")
+  ) {
     return {
       key: "green",
       result: {
@@ -87,29 +107,40 @@ function pickSampleForSetup(selection) {
         stage_name:
           selectedCrop?.stages?.find((s) => s.id === selection.stageId)
             ?.label_en || "Flowering",
+        district_name: selection.locationLabel || "Pune",
       },
     };
   }
 
-  return { key: "red", result: sampleResults.red };
+  return {
+    key: "red",
+    result: {
+      ...sampleResults.red,
+      crop_name: selectedCrop?.name_en || "Wheat",
+      stage_name:
+        selectedCrop?.stages?.find((s) => s.id === selection.stageId)
+          ?.label_en || "Flowering",
+      district_name: selection.locationLabel || sampleResults.red.district_name,
+    },
+  };
 }
 
 export default function App() {
-  const savedLang = getSavedLanguage();
-  const [language, setLanguage] = useState(savedLang || "en");
-  const [page, setPage] = useState(savedLang ? "home" : "language");
+  const [language, setLanguage] = useState(() => getSavedLanguage() || "en");
+  const [page, setPage] = useState("home");
 
   const [selection, setSelection] = useState({
-    districtId: "pune",
-    latitude: 18.52,
-    longitude: 73.86,
-    locationLabel: "Pune, Maharashtra",
+    districtId: "ludhiana",
+    latitude: 30.9,
+    longitude: 75.86,
+    locationLabel: "Ludhiana",
     cropId: "wheat",
     stageId: "flowering",
   });
 
   const [demoKey, setDemoKey] = useState("red");
   const [planResult, setPlanResult] = useState(sampleResults.red);
+  const [hasAnimatedTemp, setHasAnimatedTemp] = useState(false);
 
   // NOTE: Hindi and Marathi translations must be reviewed by a native speaker before the demo.
   const t = TRANSLATIONS[language] || TRANSLATIONS.en;
@@ -117,7 +148,6 @@ export default function App() {
   const handleSelectLanguage = (code) => {
     setLanguage(code);
     saveLanguage(code);
-    setPage("home");
   };
 
   const handleSubmitSetup = (currentSelection) => {
@@ -142,40 +172,42 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      {/* Persistent top bar: SVG snowflake+wheat logo + language chips */}
       <header className="top-bar">
         <button
           type="button"
           className="brand-btn"
           onClick={() => setPage("home")}
         >
-          <IconSprout size={22} />
-          <span>{t.app_name}</span>
+          <BrandLogo size={28} />
+          <span className="brand-btn__name">{t.app_name}</span>
         </button>
 
-        <button
-          type="button"
-          className="lang-pill"
-          onClick={() => setPage("language")}
-          aria-label={t.nav_language}
-        >
-          <IconGlobe size={18} />
-          <span>{language.toUpperCase()}</span>
-        </button>
+        <div className="lang-chips" role="group" aria-label={t.nav_language}>
+          {LANGUAGES.map((lang) => {
+            const active = lang.code === language;
+            return (
+              <button
+                key={lang.code}
+                type="button"
+                className={`lang-chip ${active ? "lang-chip--active" : ""}`}
+                aria-pressed={active}
+                onClick={() => handleSelectLanguage(lang.code)}
+              >
+                {lang.label}
+              </button>
+            );
+          })}
+        </div>
       </header>
 
       <main className="app-main">
-        {page === "language" && (
-          <LanguagePicker
-            currentLang={language}
-            onSelectLanguage={handleSelectLanguage}
-            t={t}
-          />
-        )}
-
         {page === "home" && (
           <Home
             onCheckCrop={() => setPage("setup")}
             onOpenHelp={() => setPage("about")}
+            hasAnimatedTemp={hasAnimatedTemp}
+            onFinishTempAnim={() => setHasAnimatedTemp(true)}
             t={t}
           />
         )}
@@ -201,6 +233,10 @@ export default function App() {
           />
         )}
 
+        {page === "learn" && (
+          <Learn onBackHome={() => setPage("home")} t={t} />
+        )}
+
         {page === "about" && (
           <About
             thresholdsData={thresholdsData}
@@ -210,42 +246,42 @@ export default function App() {
         )}
       </main>
 
-      {page !== "language" && (
-        <nav className="bottom-nav" aria-label="Main navigation">
-          <button
-            type="button"
-            className={`nav-item ${page === "home" ? "nav-item--active" : ""}`}
-            onClick={() => setPage("home")}
-          >
-            <IconHome size={20} />
-            <span>{t.nav_home}</span>
-          </button>
-          <button
-            type="button"
-            className={`nav-item ${page === "setup" ? "nav-item--active" : ""}`}
-            onClick={() => setPage("setup")}
-          >
-            <IconSprout size={20} />
-            <span>{t.nav_setup}</span>
-          </button>
-          <button
-            type="button"
-            className={`nav-item ${page === "plan" ? "nav-item--active" : ""}`}
-            onClick={() => setPage("plan")}
-          >
-            <IconThermometer size={20} />
-            <span>{t.nav_plan}</span>
-          </button>
-          <button
-            type="button"
-            className={`nav-item ${page === "about" ? "nav-item--active" : ""}`}
-            onClick={() => setPage("about")}
-          >
-            <IconHelp size={20} />
-            <span>{t.nav_about}</span>
-          </button>
-        </nav>
-      )}
+      <nav className="bottom-nav" aria-label="Main navigation">
+        <button
+          type="button"
+          className={`nav-item ${page === "home" ? "nav-item--active" : ""}`}
+          onClick={() => setPage("home")}
+        >
+          <IconHome size={20} />
+          <span>{t.nav_home}</span>
+        </button>
+        <button
+          type="button"
+          className={`nav-item ${
+            page === "setup" || page === "plan" ? "nav-item--active" : ""
+          }`}
+          onClick={() => setPage("setup")}
+        >
+          <IconSprout size={20} />
+          <span>{t.nav_setup}</span>
+        </button>
+        <button
+          type="button"
+          className={`nav-item ${page === "learn" ? "nav-item--active" : ""}`}
+          onClick={() => setPage("learn")}
+        >
+          <IconBook size={20} />
+          <span>{t.nav_learn}</span>
+        </button>
+        <button
+          type="button"
+          className={`nav-item ${page === "about" ? "nav-item--active" : ""}`}
+          onClick={() => setPage("about")}
+        >
+          <IconHelp size={20} />
+          <span>{t.nav_about}</span>
+        </button>
+      </nav>
     </div>
   );
 }

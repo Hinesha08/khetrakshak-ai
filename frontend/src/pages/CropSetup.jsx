@@ -1,10 +1,14 @@
 import React, { useState } from "react";
 import { DISTRICTS } from "../config";
 import {
+  CropIcon,
   IconAlert,
+  IconArrowLeft,
   IconArrowRight,
+  IconLock,
   IconPin,
   IconSprout,
+  StageGrowthStrip,
 } from "../components/Icons";
 
 const ENABLED_CROP_IDS = new Set(["wheat", "apple", "potato"]);
@@ -17,17 +21,29 @@ export default function CropSetup({
   onPreviewGrey,
   t,
 }) {
-  const [gpsStatus, setGpsStatus] = useState("idle"); // idle | loading | ready | error
+  const [step, setStep] = useState(0); // 0 = Location, 1 = Crop, 2 = Stage
+  const [gpsStatus, setGpsStatus] = useState("idle");
 
   const allCrops = thresholdsData.crops || [];
   const enabledCrops = allCrops.filter((c) => ENABLED_CROP_IDS.has(c.id));
-  const disabledCrops = [
+  const lockedCrops = [
     ...allCrops.filter((c) => !ENABLED_CROP_IDS.has(c.id)),
     ...(thresholdsData.coming_soon || []),
   ];
 
   const selectedCrop = enabledCrops.find((c) => c.id === selection.cropId);
-  const needsStage = Boolean(selectedCrop && selectedCrop.stages);
+  const stages = selectedCrop?.stages || [];
+  const needsStage = stages.length > 0;
+  const activeStageIndex = Math.max(
+    0,
+    stages.findIndex((s) => s.id === selection.stageId)
+  );
+
+  const stepsMeta = [
+    { id: "location", label: t.step_location },
+    { id: "crop", label: t.step_crop },
+    { id: "stage", label: t.step_stage },
+  ];
 
   const handleUseLocation = () => {
     if (!navigator.geolocation) {
@@ -45,6 +61,7 @@ export default function CropSetup({
           longitude: Number(pos.coords.longitude.toFixed(4)),
           locationLabel: `${pos.coords.latitude.toFixed(2)}, ${pos.coords.longitude.toFixed(2)}`,
         });
+        setStep(1);
       },
       () => {
         setGpsStatus("error");
@@ -53,156 +70,302 @@ export default function CropSetup({
     );
   };
 
-  const handleDistrictChange = (e) => {
-    const id = e.target.value;
-    const found = DISTRICTS.find((d) => d.id === id);
+  const handlePickDistrict = (district) => {
     setGpsStatus("idle");
     onChangeSelection({
       ...selection,
-      districtId: id,
-      latitude: found ? found.lat : null,
-      longitude: found ? found.lon : null,
-      locationLabel: found ? t[found.nameKey] : "",
+      districtId: district.id,
+      latitude: district.lat,
+      longitude: district.lon,
+      locationLabel: t[district.nameKey],
     });
+    setStep(1);
   };
 
-  const handleCropChange = (e) => {
-    const nextCropId = e.target.value;
-    const nextCrop = enabledCrops.find((c) => c.id === nextCropId);
-    const firstStage =
-      nextCrop && nextCrop.stages && nextCrop.stages.length > 0
-        ? nextCrop.stages[0].id
-        : "";
-    onChangeSelection({
+  const handlePickCrop = (crop) => {
+    const cropStages = crop.stages || [];
+    const preferred =
+      cropStages.find((s) => s.id === "flowering" || s.id === "bloom") ||
+      cropStages[0];
+    const nextStage = preferred ? preferred.id : "";
+    const nextSelection = {
       ...selection,
-      cropId: nextCropId,
-      stageId: firstStage,
-    });
-  };
+      cropId: crop.id,
+      stageId: nextStage,
+    };
+    onChangeSelection(nextSelection);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    onSubmit(selection);
+    if (cropStages.length === 0) {
+      // Potato does not need a stage — skip step 3 straight to the Frost Plan.
+      onSubmit(nextSelection);
+    } else {
+      setStep(2);
+    }
   };
 
   return (
     <div className="page page-setup">
-      <h1 className="page-title">{t.setup_title}</h1>
-      <p className="muted-text">{t.setup_subtitle}</p>
+      <div className="setup-header">
+        <h1 className="page-title">{t.setup_title}</h1>
+        <p className="panel-sub">{t.setup_subtitle}</p>
+      </div>
 
-      <form className="setup-form" onSubmit={handleSubmit}>
-        <div className="card form-group">
-          <label className="field-label" htmlFor="district-select">
-            {t.setup_location_label}
-          </label>
-          <select
-            id="district-select"
-            className="select-input"
-            value={selection.districtId}
-            onChange={handleDistrictChange}
-          >
-            <option value="">{t.setup_district_placeholder}</option>
-            {DISTRICTS.map((district) => (
-              <option key={district.id} value={district.id}>
-                {t[district.nameKey]} ({district.lat}, {district.lon})
-              </option>
-            ))}
-          </select>
-
-          <button
-            type="button"
-            className="btn btn--secondary btn--full"
-            onClick={handleUseLocation}
-            disabled={gpsStatus === "loading"}
-          >
-            <IconPin size={20} />
-            <span>
-              {gpsStatus === "loading" ? t.setup_gps_loading : t.setup_use_gps}
-            </span>
-          </button>
-
-          {gpsStatus === "ready" && (
-            <p className="field-hint field-hint--ok">
-              {t.setup_gps_ready}: {selection.locationLabel}
-            </p>
-          )}
-          {gpsStatus === "error" && (
-            <p className="field-hint field-hint--warn">{t.setup_gps_error}</p>
-          )}
-        </div>
-
-        <div className="card form-group">
-          <label className="field-label" htmlFor="crop-select">
-            {t.setup_crop_label}
-          </label>
-          <select
-            id="crop-select"
-            className="select-input"
-            value={selection.cropId}
-            onChange={handleCropChange}
-          >
-            <option value="">{t.setup_crop_placeholder}</option>
-            {enabledCrops.map((crop) => (
-              <option key={crop.id} value={crop.id}>
-                {crop.name_en || crop.name} ({crop.confidence})
-              </option>
-            ))}
-            <optgroup label={t.setup_coming_soon_group}>
-              {disabledCrops.map((crop) => (
-                <option key={crop.id} value={crop.id} disabled>
-                  {crop.name_en || crop.name || crop.id}
-                  {crop.confidence ? ` (${crop.confidence})` : ""} — {t.status_soon}
-                </option>
-              ))}
-            </optgroup>
-          </select>
-          <p className="field-hint">{t.setup_coming_soon_note}</p>
-        </div>
-
-        {needsStage && (
-          <div className="card form-group">
-            <label className="field-label" htmlFor="stage-select">
-              {t.setup_stage_label}
-            </label>
-            <select
-              id="stage-select"
-              className="select-input"
-              value={selection.stageId}
-              onChange={(e) =>
-                onChangeSelection({ ...selection, stageId: e.target.value })
-              }
+      {/* 3-step progress indicator */}
+      <div className="step-progress" role="tablist" aria-label={t.setup_title}>
+        {stepsMeta.map((item, idx) => {
+          const isCurrent = step === idx;
+          const isDone = idx < step;
+          const isDisabled = idx === 2 && !needsStage;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={isCurrent}
+              disabled={isDisabled}
+              className={`step-pill ${isCurrent ? "step-pill--active" : ""} ${
+                isDone ? "step-pill--done" : ""
+              }`}
+              onClick={() => !isDisabled && setStep(idx)}
             >
-              <option value="">{t.setup_stage_placeholder}</option>
-              {selectedCrop.stages.map((stage) => (
-                <option key={stage.id} value={stage.id}>
-                  {stage.label_en}
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
+              <span className="step-pill__num">{idx + 1}</span>
+              <span>{item.label}</span>
+            </button>
+          );
+        })}
+      </div>
 
-        {selectedCrop && !needsStage && (
-          <div className="card info-strip">
-            <IconSprout size={20} />
-            <span>{t.setup_no_stage_needed}</span>
-          </div>
-        )}
-
-        <button type="submit" className="btn btn--primary btn--large">
-          <IconArrowRight size={22} />
-          <span>{t.setup_submit}</span>
-        </button>
-
-        <button
-          type="button"
-          className="btn btn--ghost"
-          onClick={onPreviewGrey}
+      {/* Sliding 3-step track */}
+      <div className="step-viewport">
+        <div
+          className="step-track"
+          style={{ transform: `translateX(-${step * 100}%)` }}
         >
-          <IconAlert size={18} />
-          <span>{t.setup_demo_missing}</span>
-        </button>
-      </form>
+          {/* Step 1: Location */}
+          <section className="step-slide" aria-hidden={step !== 0}>
+            <div className="glass-panel">
+              <h2 className="panel-title">{t.setup_location_label}</h2>
+
+              <button
+                type="button"
+                className="btn btn--cyan btn--full"
+                onClick={handleUseLocation}
+                disabled={gpsStatus === "loading"}
+              >
+                <IconPin
+                  size={20}
+                  className={gpsStatus === "loading" ? "" : "pin-pulse"}
+                />
+                <span>
+                  {gpsStatus === "loading"
+                    ? t.setup_gps_loading
+                    : t.setup_use_gps}
+                </span>
+              </button>
+
+              {gpsStatus === "ready" && (
+                <p className="status-hint status-hint--ok">
+                  {t.setup_gps_ready}: {selection.locationLabel}
+                </p>
+              )}
+              {gpsStatus === "error" && (
+                <p className="status-hint status-hint--warn">
+                  {t.setup_gps_error}
+                </p>
+              )}
+
+              <div className="district-grid">
+                {DISTRICTS.map((district) => {
+                  const selected = selection.districtId === district.id;
+                  return (
+                    <button
+                      key={district.id}
+                      type="button"
+                      className={`district-tile ${
+                        selected ? "district-tile--active" : ""
+                      }`}
+                      onClick={() => handlePickDistrict(district)}
+                    >
+                      <span className="district-tile__name">
+                        {t[district.nameKey]}
+                      </span>
+                      <span className="district-tile__state">
+                        {t[district.stateKey]}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="step-nav">
+                <button
+                  type="button"
+                  className="btn btn--glass btn--full"
+                  onClick={() => setStep(1)}
+                >
+                  <span>{t.step_next}</span>
+                  <IconArrowRight size={20} />
+                </button>
+              </div>
+            </div>
+          </section>
+
+          {/* Step 2: Crop */}
+          <section className="step-slide" aria-hidden={step !== 1}>
+            <div className="glass-panel">
+              <h2 className="panel-title">{t.setup_crop_label}</h2>
+
+              <div className="crop-tiles">
+                {enabledCrops.map((crop) => {
+                  const active = selection.cropId === crop.id;
+                  return (
+                    <button
+                      key={crop.id}
+                      type="button"
+                      className={`crop-tile ${
+                        active ? "crop-tile--active" : ""
+                      }`}
+                      onClick={() => handlePickCrop(crop)}
+                    >
+                      <CropIcon cropId={crop.id} size={36} />
+                      <div className="crop-tile__text">
+                        <span className="crop-tile__name">
+                          {crop.name_en || crop.name}
+                        </span>
+                        <span className="crop-tile__hint">
+                          {crop.stages
+                            ? `${crop.stages.length} ${t.step_stage.toLowerCase()}s`
+                            : t.setup_no_stage_needed}
+                        </span>
+                      </div>
+                      <span className="confidence-badge">{crop.confidence}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="locked-section">
+                <div className="locked-section__title">
+                  <IconLock size={16} />
+                  <span>{t.setup_coming_soon_group}</span>
+                </div>
+                <div className="locked-chips">
+                  {lockedCrops.map((crop) => (
+                    <button
+                      key={crop.id}
+                      type="button"
+                      className="locked-chip"
+                      disabled
+                    >
+                      <IconLock size={14} />
+                      <span>{crop.name_en || crop.name || crop.id}</span>
+                      <span className="locked-chip__note">{t.status_soon}</span>
+                    </button>
+                  ))}
+                </div>
+                <p className="panel-sub">{t.setup_coming_soon_note}</p>
+              </div>
+
+              <div className="step-nav step-nav--split">
+                <button
+                  type="button"
+                  className="btn btn--glass"
+                  onClick={() => setStep(0)}
+                >
+                  <IconArrowLeft size={18} />
+                  <span>{t.step_back}</span>
+                </button>
+                {needsStage && (
+                  <button
+                    type="button"
+                    className="btn btn--cyan"
+                    onClick={() => setStep(2)}
+                  >
+                    <span>{t.step_next}</span>
+                    <IconArrowRight size={18} />
+                  </button>
+                )}
+              </div>
+            </div>
+          </section>
+
+          {/* Step 3: Stage */}
+          <section className="step-slide" aria-hidden={step !== 2}>
+            <div className="glass-panel">
+              <h2 className="panel-title">{t.setup_stage_label}</h2>
+              <p className="panel-sub">{t.setup_stage_hint}</p>
+
+              {needsStage ? (
+                <>
+                  <StageGrowthStrip
+                    stageIndex={activeStageIndex}
+                    totalStages={stages.length}
+                  />
+                  <div className="stage-scroll" role="radiogroup" aria-label={t.setup_stage_label}>
+                    {stages.map((stage) => {
+                      const active = selection.stageId === stage.id;
+                      return (
+                        <button
+                          key={stage.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={active}
+                          className={`stage-chip ${
+                            active ? "stage-chip--active" : ""
+                          }`}
+                          onClick={() =>
+                            onChangeSelection({
+                              ...selection,
+                              stageId: stage.id,
+                            })
+                          }
+                        >
+                          {stage.label_en}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </>
+              ) : (
+                <div className="info-banner">
+                  <IconSprout size={20} />
+                  <span>{t.setup_no_stage_needed}</span>
+                </div>
+              )}
+
+              <div className="step-nav step-nav--col">
+                <button
+                  type="button"
+                  className="btn btn--cyan btn--large"
+                  onClick={() => onSubmit(selection)}
+                >
+                  <span>{t.setup_submit}</span>
+                  <IconArrowRight size={20} />
+                </button>
+
+                <div className="step-nav--split">
+                  <button
+                    type="button"
+                    className="btn btn--glass"
+                    onClick={() => setStep(1)}
+                  >
+                    <IconArrowLeft size={18} />
+                    <span>{t.step_back}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn--glass"
+                    onClick={onPreviewGrey}
+                  >
+                    <IconAlert size={18} />
+                    <span>{t.setup_demo_missing}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
     </div>
   );
 }
