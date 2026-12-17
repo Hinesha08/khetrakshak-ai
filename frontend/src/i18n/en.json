@@ -121,6 +121,9 @@
   "loading_sub": "Comparing hourly temperatures against crop limits.",
   "server_error_title": "Can't reach the server",
   "server_error_msg": "The local backend server is not responding. Start the server or switch to Demo mode.",
+  "server_error_reason_timeout": "The backend server took longer than 10 seconds to respond (no forecast received).",
+  "server_error_reason_http": "The backend server returned an error response (no valid assessment received).",
+  "server_error_reason_unreachable": "Live weather forecast from the backend server could not be reached.",
   "retry_check": "Try again",
   "switch_to_demo": "Switch to Demo mode"
 }

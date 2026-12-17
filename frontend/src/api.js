@@ -1,6 +1,15 @@
-import { API_URL } from "./config";
+import { API_URL } from "./config.js";
 
-const REQUEST_TIMEOUT_MS = 15000;
+const REQUEST_TIMEOUT_MS = 10000;
+const VALID_STATUSES = new Set(["red", "yellow", "green", "grey"]);
+
+export class ApiRequestError extends Error {
+  constructor(code, message) {
+    super(message);
+    this.name = "ApiRequestError";
+    this.code = code; // "timeout" | "http" | "unreachable"
+  }
+}
 
 async function postAction(payload) {
   const controller = new AbortController();
@@ -15,10 +24,22 @@ async function postAction(payload) {
     });
 
     if (!response.ok) {
-      throw new Error(`Server returned HTTP ${response.status}`);
+      throw new ApiRequestError("http", `Server returned HTTP ${response.status}`);
     }
 
-    return await response.json();
+    const data = await response.json();
+    if (!data || typeof data !== "object") {
+      throw new ApiRequestError("http", "Server returned an unexpected response.");
+    }
+    return data;
+  } catch (err) {
+    if (err instanceof ApiRequestError) {
+      throw err;
+    }
+    if (err?.name === "AbortError") {
+      throw new ApiRequestError("timeout", "Server request timed out after 10 seconds.");
+    }
+    throw new ApiRequestError("unreachable", "Could not reach the backend server.");
   } finally {
     window.clearTimeout(timer);
   }
@@ -28,8 +49,15 @@ export function fetchCropsCatalog() {
   return postAction({ action: "crops" });
 }
 
-export function fetchFrostPlan({ crop, stage, latitude, longitude, language, district }) {
-  return postAction({
+export async function fetchFrostPlan({
+  crop,
+  stage,
+  latitude,
+  longitude,
+  language,
+  district,
+}) {
+  const data = await postAction({
     action: "frost_plan",
     crop,
     stage: stage || null,
@@ -38,4 +66,9 @@ export function fetchFrostPlan({ crop, stage, latitude, longitude, language, dis
     language,
     district: district || undefined,
   });
+
+  if (!VALID_STATUSES.has(data.status)) {
+    throw new ApiRequestError("http", "Backend did not return a valid risk status.");
+  }
+  return data;
 }

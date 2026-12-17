@@ -6,8 +6,10 @@ import json
 import sys
 import threading
 import unittest
+import urllib.error
 import urllib.request
 from pathlib import Path
+from unittest.mock import patch
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 if str(BACKEND_DIR) not in sys.path:
@@ -60,6 +62,56 @@ class TestLocalServer(unittest.TestCase):
             self.assertEqual(resp.status, 200)
             self.assertEqual(resp.headers.get("Access-Control-Allow-Origin"), "*")
             self.assertIn("POST", resp.headers.get("Access-Control-Allow-Methods", ""))
+
+    def test_post_frost_plan_returns_grey_when_forecast_fails(self) -> None:
+        url = f"http://127.0.0.1:{self.port}/"
+        body = json.dumps(
+            {
+                "action": "frost_plan",
+                "crop": "wheat",
+                "stage": "flowering",
+                "latitude": 31.10,
+                "longitude": 77.17,
+                "language": "en",
+            }
+        ).encode("utf-8")
+        req = urllib.request.Request(
+            url,
+            data=body,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with patch(
+            "frost_plan.handler.fetch_hourly_forecast",
+            return_value={
+                "ok": False,
+                "source": "Open-Meteo",
+                "forecast_fetched_at": None,
+                "readings": [],
+                "error": "Open-Meteo request timed out after 8 seconds.",
+            },
+        ):
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                self.assertEqual(resp.status, 200)
+                data = json.loads(resp.read().decode("utf-8"))
+
+        self.assertEqual(data["status"], "grey")
+        self.assertIn("timed out", data["missing_data_message"].lower())
+        self.assertFalse(data["explanation"]["ai"])
+
+    def test_post_invalid_json_returns_400_error(self) -> None:
+        url = f"http://127.0.0.1:{self.port}/"
+        req = urllib.request.Request(
+            url,
+            data=b"{bad json",
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(req, timeout=5)
+
+        self.assertEqual(ctx.exception.code, 400)
+        ctx.exception.close()
 
 
 if __name__ == "__main__":

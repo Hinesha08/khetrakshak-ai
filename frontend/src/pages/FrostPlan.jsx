@@ -41,6 +41,9 @@ export default function FrostPlan({
   }
 
   if (mode === "live" && serverError) {
+    const reasonKey = `server_error_reason_${serverError}`;
+    const missingDetail = t[reasonKey] || t.server_error_reason_unreachable;
+
     return (
       <div className="page page-plan">
         <div className="demo-bar" role="note">
@@ -54,7 +57,9 @@ export default function FrostPlan({
             <FrostedWindowIcon size={68} />
           </div>
           <h2 className="grey-panel__title">{t.server_error_title}</h2>
-          <p className="grey-panel__msg">{t.server_error_msg}</p>
+          <p className="grey-panel__label">{t.grey_missing_label}</p>
+          <p className="grey-panel__msg">{missingDetail}</p>
+          <p className="panel-sub">{t.server_error_msg}</p>
 
           <button
             type="button"

@@ -145,7 +145,7 @@ export default function App() {
   const [demoKey, setDemoKey] = useState("red");
   const [planResult, setPlanResult] = useState(sampleResults.red);
   const [isLoading, setIsLoading] = useState(false);
-  const [serverError, setServerError] = useState(false);
+  const [serverError, setServerError] = useState(null); // null | "timeout" | "http" | "unreachable"
   const [hasAnimatedTemp, setHasAnimatedTemp] = useState(false);
 
   // NOTE: Hindi and Marathi translations must be reviewed by a native speaker before the demo.
@@ -182,7 +182,7 @@ export default function App() {
 
   const handleSwitchMode = (nextMode) => {
     setMode(nextMode);
-    setServerError(false);
+    setServerError(null);
     setIsLoading(false);
     if (nextMode === "demo") {
       setPlanResult(sampleResults[demoKey] || sampleResults.red);
@@ -192,7 +192,7 @@ export default function App() {
   const runLiveRequest = async (currentSelection) => {
     setPage("plan");
     setIsLoading(true);
-    setServerError(false);
+    setServerError(null);
 
     try {
       const data = await fetchFrostPlan({
@@ -207,8 +207,8 @@ export default function App() {
         ...data,
         district_name: currentSelection.locationLabel || null,
       });
-    } catch {
-      setServerError(true);
+    } catch (err) {
+      setServerError(err?.code || "unreachable");
     } finally {
       setIsLoading(false);
     }
@@ -219,7 +219,7 @@ export default function App() {
       const picked = pickSampleForSetup(currentSelection);
       setDemoKey(picked.key);
       setPlanResult(picked.result);
-      setServerError(false);
+      setServerError(null);
       setPage("plan");
       return;
     }
@@ -229,7 +229,7 @@ export default function App() {
 
   const handlePreviewGrey = () => {
     setMode("demo");
-    setServerError(false);
+    setServerError(null);
     setDemoKey("grey");
     setPlanResult(sampleResults.grey);
     setPage("plan");
