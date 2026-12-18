@@ -43,7 +43,7 @@ Keep this terminal window open. The route your frontend calls is:
 
 ## Terminal 2 — Configure and start the website
 
-1. Create a file named `frontend/.env` (`.env` is ignored by git — never commit real `.env` files) with this line:
+1. Copy `frontend/.env.example` to `frontend/.env` (both `.env` and `.env.local` are ignored by git — never commit real `.env` files). Note that `frontend/.env.example` points to `http://localhost:8000` (used by `python backend/local_server.py`); update `frontend/.env` to match `LocalApiEndpoint` in `template.yaml`:
 
    ```env
    VITE_API_URL=http://127.0.0.1:3000/frost-plan
@@ -65,7 +65,7 @@ Keep this terminal window open. The route your frontend calls is:
 ## Check that Live mode works end to end
 
 1. In the website, switch from **Demo** to **Live** mode using the floating mode pill.
-2. Tap **Check my crop**, pick a district (for example **Shimla**), pick **Wheat**, pick **Flowering**, and tap **Check frost risk**.
+2. Tap **Check my crop**, pick a district (for example **Shimla**), pick **Wheat**, pick **Flowering**, and tap **See tonight's frost plan**.
 3. Confirm you see:
    - A real risk color (**Red**, **Yellow**, or **Green**) computed by `frost_plan/handler.py` inside the SAM Lambda container from live Open-Meteo temperatures.
    - The 24-hour **Night Dial**, source links, and forecast updated time in **"Why this result?"**.

@@ -45,7 +45,7 @@ flowchart LR
 ## AWS Usage (Honest Status)
 
 - **What runs with AWS tooling locally**: The backend (`backend/frost_plan/handler.py`) uses the standard AWS Lambda event/response format (API Gateway v1 proxy and Lambda Function URL v2.0), packages cleanly via `backend/build_lambda.py` into `dist/frost_plan_lambda.zip`, and runs locally inside a Python 3.13 Lambda Docker container using **AWS SAM CLI** (`template.yaml` + `LOCAL_AWS_RUN.md`).
-- **Amazon Bedrock status**: `backend/frost_plan/explain.py` implements the Bedrock `converse` API path (`boto3`) with strict grounding, 80-word cap, response caching, and template fallback. It is **tested with a mocked Bedrock client** (`backend/tests/test_explain.py`) and is **not running live against AWS** because no AWS account was accessible during development (`BEDROCK_MODEL_ID` defaults to `""`, returning `"ai": false`).
+- **Amazon Bedrock status**: `backend/frost_plan/explain.py` implements the Bedrock `converse` API path (`boto3`) with strict grounding, 80-word cap, response caching, and deterministic code fallback. It is **tested with a mocked Bedrock client** (`backend/tests/test_explain.py`) and is **not running live against AWS** because no AWS account was accessible during development (`BEDROCK_MODEL_ID` defaults to `""`, returning `"ai": false`).
 - **Deployment status**: **Not deployed to the AWS cloud.** Frontend and backend run locally (via Vite, `sam local start-api`, or `backend/local_server.py`).
 
 ---
@@ -53,7 +53,7 @@ flowchart LR
 ## Implemented Features (Verified in Repo)
 
 - **3 Languages (`en` / `hi` / `mr`)**: Language picker and persistent top-bar toggle across UI screens, Night Dial labels, explanations, prevention cost estimator, and Kisan Pathshala (`frontend/src/i18n/en.json`, `hi.json`, `mr.json`).
-- **3-Step Crop Setup (`frontend/src/pages/CropSetup.jsx`)**: District tiles (Pune, Nashik, Nagpur, Shimla, Ludhiana, Lucknow) or browser GPS (`Use my location`), crop picker, and growth-stage/plant-part selector (`Potato` and `Sugarcane` skip the stage step).
+- **3-Step Crop Setup (`frontend/src/pages/CropSetup.jsx`)**: District tiles (Pune, Nashik, Nagpur, Shimla, Ludhiana, Lucknow) or browser GPS (`Use my location`), crop picker, growth-stage/plant-part selector (`Potato` and `Sugarcane` skip the stage step), and `"?"` help buttons beside every stage chip (including locked stages).
 - **Crops & Confidence Levels (`data/crop_thresholds.json`)**:
   - **Wheat** (`A`, stage threshold with 2-hour duration)
   - **Apple** (`A`, 10% / 90% bud-kill thresholds + `severe` flag)
@@ -62,10 +62,14 @@ flowchart LR
   - **Potato** (`B+`, ICAR duration rule, no stage needed)
   - **Grey / Not engine-enabled**: **Mango** (`B` category guidance) and 8 coming-soon crops (`tomato`, `banana`, `mustard`, `chickpea`, `rice`, `jowar`, `pea`, `barley`) return Grey (`not enough validated data yet`).
 - **Frost Plan & Interactive Night Dial (`frontend/src/pages/FrostPlan.jsx`, `NightDial.jsx`)**: 24-hour circular SVG temperature chart with touch/keyboard scrubbing, accessible collapsed hour-by-hour table, risk stamp (word + icon + color + `navigator.vibrate` guard), and **"Why this result?"** box showing minimum temperature, danger hours, threshold, source links, and forecast timestamp.
-- **Demo Mode & Live Mode (`frontend/src/components/DemoSheet.jsx`, `api.js`)**: Instant offline Demo Mode with 4 sample scenarios (`red`, `yellow`, `green`, `grey`), or Live Mode calling the local Python server / SAM API (`10s` client timeout -> Grey `"Can't reach the server"` screen on error).
-- **Explanation Box (`FrostPlan.jsx`, `explain.py`)**: Displays AI-written (`"ai": true`) vs. Standard template (`"ai": false`) vs. Sample badge.
-- **Rough Prevention Cost Estimate (`CostEstimateBox.jsx`, `costEstimate.js`)**: Shown **only** on Red/Yellow results; lets farmers edit acres and per-acre prices (example defaults clearly marked `"example value, not a real price"`) for light evening irrigation, crop cover, and smoke/smudge fires; never changes risk color.
-- **Kisan Pathshala (`Learn.jsx`, `pathshala_content.json`, `pathshalaStore.js`)**: 7 sourced lessons (`reviewed_by_expert: false`), 3-question quizzes per lesson with offline `localStorage`/in-memory progress, 26-term searchable glossary, `?` help buttons next to stage chips, and `"Learn more"` links from Red/Yellow results.
+- **Always-Visible Forecast Note (`FrostPlan.jsx`, `Learn.jsx`)**: Displays *"This is a forecast, not a guarantee. Grey means not enough data, not safe. Check with your local KVK or IMD advisory."* (`en`/`hi`/`mr`) at the top of both Kisan Pathshala and the Frost Plan screen without touching risk colors.
+- **Demo Mode & Live Mode (`frontend/src/components/DemoSheet.jsx`, `api.js`)**: Instant offline Demo Mode using sample results (`red`, `yellow`, `green`, `grey`), or Live Mode calling the local Python server / SAM API (`10s` client timeout -> Grey `"Can't reach the server"` screen with Retry on error).
+- **Explanation Box (`FrostPlan.jsx`, `explain.py`)**: Displays `AI-written explanation of the facts above` (`"ai": true`), `Standard explanation` fallback (`"ai": false`), or `Sample explanation` in Demo mode.
+- **Rough Prevention Cost Estimate (`CostEstimateBox.jsx`, `costEstimate.js`)**: Shown **only** on Red/Yellow results; lets farmers edit acres and per-acre prices (example defaults marked `"example value, not a real price"`) for light evening irrigation, crop cover, and smoke/smudge fires; never changes risk color.
+- **Kisan Pathshala (`Learn.jsx`, `pathshala_content.json`, `pathshalaStore.js`)**:
+  - **7 sourced lessons** (`what_is_frost`, `radiation_frost`, `reading_colors`, `tonight_actions`, `sensitive_stages`, `after_frost`, `forecast_vs_field`; `reviewed_by_expert: false`) with links from Lesson 5 to matching glossary terms, plus `"Learn more"` links from Red/Yellow results.
+  - **21 scenario-style quiz questions** (3 per lesson, 3 options, 1-line explanation) with offline `localStorage` / in-memory progress saving.
+  - **26-term searchable Glossary** (`en`/`hi`/`mr`, `GlossaryCardBody.jsx`) covering every active crop and stage/part/category in `crop_thresholds.json` with plain descriptions (`What it means`, `What you see in the field`, `Why cold matters now` when sourced, verified `Local name`, `"non-India"` source indicator) and **"Danger temperature used by this app (from the crop data)"** read directly from `crop_thresholds.json` at display time.
 
 ---
 
@@ -93,4 +97,4 @@ LOCAL_AWS_RUN.md / DEPLOY_NOTES.md   Guides for Windows SAM run and manual Lambd
   cd frontend
   node --test src/api.test.mjs src/costEstimate.test.mjs src/pathshala.test.mjs
   ```
-  Verified counts: **60 backend tests** passing, **15 frontend tests** passing.
+  Verified counts: **60 backend tests** passing, **16 frontend tests** passing.
