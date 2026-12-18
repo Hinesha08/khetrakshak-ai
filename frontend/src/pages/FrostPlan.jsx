@@ -36,6 +36,11 @@ export default function FrostPlan({
           <span className="demo-strip">{t.mode_live_badge}</span>
         </div>
 
+        <div className="forecast-honest-banner" role="note">
+          <IconAlert size={18} />
+          <p>{t.forecast_honest_note}</p>
+        </div>
+
         <section className="glass-panel loading-panel" aria-live="polite">
           <div className="loading-orb" aria-hidden="true" />
           <h2 className="panel-title">{t.loading_title}</h2>
@@ -53,6 +58,11 @@ export default function FrostPlan({
       <div className="page page-plan">
         <div className="demo-bar" role="note">
           <span className="demo-strip">{t.mode_live_badge}</span>
+        </div>
+
+        <div className="forecast-honest-banner" role="note">
+          <IconAlert size={18} />
+          <p>{t.forecast_honest_note}</p>
         </div>
 
         <RiskBadge status="grey" t={t} />
@@ -110,6 +120,11 @@ export default function FrostPlan({
             t={t}
           />
         )}
+      </div>
+
+      <div className="forecast-honest-banner" role="note">
+        <IconAlert size={18} />
+        <p>{t.forecast_honest_note}</p>
       </div>
 
       {/* Night-sky context header */}

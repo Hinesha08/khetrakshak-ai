@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import {
+  IconAlert,
   IconArrowLeft,
   IconArrowRight,
   IconBook,
@@ -81,6 +82,15 @@ export default function Learn({
     setSubmitted(false);
   };
 
+  const openGlossaryTerm = (termLabel) => {
+    setActiveLessonId(null);
+    setAnswers({});
+    setSubmitted(false);
+    setTab("glossary");
+    setGlossaryQuery(termLabel || "");
+    onClearInitialLesson?.();
+  };
+
   if (activeLesson) {
     const title = activeLesson.title?.[language] || activeLesson.title?.en;
     const points = activeLesson.points?.[language] || activeLesson.points?.en || [];
@@ -88,6 +98,9 @@ export default function Learn({
       activeLesson.do_tonight?.[language] || activeLesson.do_tonight?.en;
     const remember =
       activeLesson.remember?.[language] || activeLesson.remember?.en;
+    const relatedTerms = (activeLesson.related_glossary_ids || [])
+      .map((gid) => glossary.find((g) => g.id === gid))
+      .filter(Boolean);
     const quiz = activeLesson.quiz || [];
     const allAnswered = quiz.every((_, idx) => answers[idx] !== undefined);
     const currentScore = quiz.reduce(
@@ -97,6 +110,11 @@ export default function Learn({
 
     return (
       <div className="page page-learn">
+        <div className="forecast-honest-banner" role="note">
+          <IconAlert size={18} />
+          <p>{t.forecast_honest_note}</p>
+        </div>
+
         <button
           type="button"
           className="btn btn--glass"
@@ -129,6 +147,27 @@ export default function Learn({
             <strong>{t.learn_remember}: </strong>
             <span>{remember}</span>
           </div>
+
+          {relatedTerms.length > 0 && (
+            <div className="lesson-glossary-box">
+              <div className="lesson-sources__label">{t.lesson_related_glossary}:</div>
+              <div className="lesson-glossary-links">
+                {relatedTerms.map((termObj) => {
+                  const label = termObj.term?.[language] || termObj.term?.en;
+                  return (
+                    <button
+                      key={termObj.id}
+                      type="button"
+                      className="lesson-glossary-chip"
+                      onClick={() => openGlossaryTerm(label)}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           {activeLesson.sources && activeLesson.sources.length > 0 && (
             <div className="lesson-sources">
@@ -232,6 +271,11 @@ export default function Learn({
 
   return (
     <div className="page page-learn">
+      <div className="forecast-honest-banner" role="note">
+        <IconAlert size={18} />
+        <p>{t.forecast_honest_note}</p>
+      </div>
+
       <div className="page-head-row">
         <IconBook size={24} />
         <h1 className="page-title">{t.learn_title}</h1>

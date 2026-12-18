@@ -1539,6 +1539,56 @@ summary:focus-visible,
   word-break: break-word;
 }
 
+.forecast-honest-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(123, 216, 255, 0.14);
+  border: 1px solid rgba(123, 216, 255, 0.42);
+  color: var(--frost);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.forecast-honest-banner svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--frost-cyan);
+}
+
+.forecast-honest-banner p {
+  margin: 0;
+}
+
+.lesson-glossary-box {
+  margin-top: 12px;
+}
+
+.lesson-glossary-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.lesson-glossary-chip {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(123, 216, 255, 0.45);
+  background: rgba(123, 216, 255, 0.14);
+  color: var(--frost);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lesson-glossary-chip:active {
+  transform: scale(0.97);
+}
+
 .advice-panel__placeholder {
   margin: 10px 0 6px;
   padding: 12px;
@@ -1914,6 +1964,64 @@ summary:focus-visible,
 .nav-item--active {
   color: var(--frost-cyan);
   background: rgba(123, 216, 255, 0.12);
+}
+
+/* Narrow phone polish (~360px-420px) */
+@media (max-width: 420px) {
+  .top-bar {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .brand-btn {
+    font-size: 0.98rem;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .lang-chip {
+    min-width: 38px;
+    padding: 6px 7px;
+    font-size: 0.78rem;
+  }
+
+  .mode-bar {
+    padding: 6px 10px;
+    flex-wrap: wrap;
+  }
+
+  .hours-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .why-grid,
+  .demo-sheet-options {
+    grid-template-columns: 1fr;
+  }
+
+  .why-grid dd,
+  .why-sources a {
+    overflow-wrap: anywhere;
+  }
+
+  .dial-wrap {
+    max-width: 100%;
+  }
+
+  .risk-stamp {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .cost-option-card__top,
+  .cost-option-card__edit {
+    flex-wrap: wrap;
+  }
+
+  .cost-input--rate {
+    width: 100%;
+    max-width: 132px;
+  }
 }
 
 /* Desktop polish */

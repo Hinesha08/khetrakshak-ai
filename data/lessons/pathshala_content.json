@@ -10,137 +10,137 @@
       "title": {
         "en": "What frost is and how it harms crops",
         "hi": "पाला क्या है और फसल को कैसे नुकसान पहुंचाता है",
-        "mr": "दव / थंडीचा कडाका म्हणजे काय आणि पिकाचे नुकसान कसे होते"
+        "mr": "दव किंवा थंडीचा पाला म्हणजे काय आणि पिकाचे नुकसान कसे होते"
       },
       "points": {
         "en": [
-          "Frost happens when air or plant surfaces cool to 0°C or below and moisture freezes into ice crystals.",
-          "Ice inside or between plant cells pulls water out of cells and can rupture cell walls.",
-          "Some warm-season crops also suffer chilling injury slightly above 0°C (for example potato below 1°C for 4 hours).",
-          "Damage often shows up as water-soaked, darkened, or dried leaves and flowers."
+          "Frost happens when air or leaf surfaces cool to 0°C and water freezes.",
+          "Ice crystals form between plant cells and pull life-giving water out of them.",
+          "Potato leaves can also suffer heavy damage below 1°C for 4 hours.",
+          "Hurt leaves turn water-soaked first, then turn dark brown or dry black."
         ],
         "hi": [
-          "हवा या पत्तों का तापमान 0°C या नीचे जाने पर नमी बर्फ बनती है, जिसे पाला कहते हैं।",
-          "कोशिकाओं में बर्फ बनने से पानी बाहर खिंचता है और कोशिका की दीवार टूट सकती है।",
-          "कुछ फसलों को 0°C से ऊपर भी नुकसान होता है (जैसे आलू 4 घंटे 1°C से कम पर)।",
-          "नुकसान पर पत्तियां और फूल काले, भीगे या सूखे दिखते हैं।"
+          "हवा या पत्तों का तापमान 0°C पर पहुंचने से नमी जमकर पाला बनती है।",
+          "पौधों की कोशिकाओं के बीच बर्फ बनने से अंदर का पानी बाहर खिंचता है।",
+          "आलू को 0°C से ऊपर, 4 घंटे 1°C से कम पर भी नुकसान होता है।",
+          "खराब पत्ते पहले भीगे दिखते हैं, फिर भूरे या काले पड़ जाते हैं।"
         ],
         "mr": [
-          "जेव्हा हवा किंवा पानांचे तापमान 0°C किंवा त्याखाली जाते आणि ओलावा बर्फाच्या कणांत बदलतो, तेव्हा दव/हिम पडते.",
-          "पिकांच्या पेशींमध्ये बर्फ तयार झाल्याने पाणी बाहेर ओढले जाते आणि पेशींच्या भिंती तुटू शकतात.",
-          "काही पिकांना 0°C च्या किंचित वरही थंडीची इजा होते, जसे बटाट्याला 4 तास 1°C पेक्षा कमी तापमानात.",
-          "इजा झाल्यास पाने किंवा फुले ओलसर, काळी किंवा सुकल्यासारखी दिसतात."
+          "हवा किंवा पानांचे तापमान 0°C वर गेल्यावर ओलावा गोठून दवपाला तयार होतो.",
+          "पेशींमध्ये बर्फ तयार झाल्याने आतील पाणी बाहेर ओढले जाते आणि पेशी तुटतात.",
+          "बटाट्याला 0°C वरही 4 तास 1°C खाली राहिल्यास मोठे नुकसान होते.",
+          "बाधित पाने आधी ओलसर दिसतात आणि नंतर गडद तपकिरी किंवा काळी पडतात."
         ]
       },
       "do_tonight": {
-        "en": "Check tonight's minimum temperature and how many hours it stays near or below 0°C.",
-        "hi": "आज रात न्यूनतम तापमान और 0°C से नीचे के घंटे जांचें।",
-        "mr": "आज रात्रीचे किमान तापमान आणि ते किती तास 0°C जवळ किंवा खाली राहील ते तपासा."
+        "en": "Check tonight's lowest temperature and how many hours it stays near freezing.",
+        "hi": "आज रात सबसे कम तापमान और ठंड के कुल घंटे ज़रूर जांचें।",
+        "mr": "आज रात्रीचे किमान तापमान आणि थंडी किती तास टिकेल ते तपासा."
       },
       "remember": {
-        "en": "Damage depends on both how cold it gets and how many hours the cold lasts.",
-        "hi": "नुकसान ठंड की तेज़ी और उसके घंटों पर निर्भर है।",
-        "mr": "नुकसान किती थंडी पडली आणि ती किती तास टिकली या दोन्हीवर अवलंबून असते."
+        "en": "Harm depends on both how cold it gets and how long cold lasts.",
+        "hi": "नुकसान ठंड की तेज़ी और उसके रहने के घंटों दोनों से होता है।",
+        "mr": "नुकसान किती थंडी पडली आणि ती किती तास टिकली यावर ठरते."
       },
       "sources": [
         {
-          "name": "FAO, Frost Protection: fundamentals, practice, and economics (Ch. 1)",
+          "name": "FAO, Frost Protection Fundamentals (Ch. 1)",
           "url": "https://www.fao.org/4/y7223e/y7223e07.htm"
         },
         {
-          "name": "ICAR Indian Farming, Frost Management during crop production in winter season",
+          "name": "ICAR Indian Farming, Frost Management in Winter",
           "url": "https://epubs.icar.org.in/index.php/IndFarm/article/view/54588"
         }
       ],
       "quiz": [
         {
           "question": {
-            "en": "When does freezing frost form on plant surfaces?",
-            "hi": "पौधों की सतह पर पाला कब जमता है?",
-            "mr": "पिकांच्या पृष्ठभागावर हिम/दव केव्हा गोठते?"
+            "en": "Potato leaves stay at 0.5°C for 5 hours tonight. What does this lesson say?",
+            "hi": "आज रात आलू के पत्ते 5 घंटे तक 0.5°C पर रहते हैं। इससे क्या होगा?",
+            "mr": "आज रात्री बटाट्याची पाने 5 तास 0.5°C वर राहतात. या धड्यानुसार काय होईल?"
           },
           "options": {
             "en": [
-              "At 0°C or below",
-              "Only above 15°C",
-              "Only during heavy noon rain"
+              "Leaves can still suffer heavy chilling damage",
+              "Nothing happens above 0°C for any crop",
+              "Potato stalks grow faster in cold air"
             ],
             "hi": [
-              "0°C या उससे नीचे",
-              "केवल 15°C से ऊपर",
-              "केवल दोपहर की तेज़ बारिश में"
+              "आलू के पत्तों को भारी ठंड नुकसान हो सकता है",
+              "0°C से ऊपर किसी फसल को नुकसान नहीं होता",
+              "ठंडी हवा में आलू तेज़ी से बढ़ता है"
             ],
             "mr": [
-              "0°C किंवा त्याखाली",
-              "फक्त 15°C च्या वर",
-              "फक्त दुपारच्या मुसळधार पावसात"
+              "बटाट्याच्या पानांचे मोठे नुकसान होऊ शकते",
+              "0°C वर कोणत्याही पिकाला इजा होत नाही",
+              "थंड हवेत बटाट्याची वाढ वेगाने होते"
             ]
           },
           "correctIndex": 0,
           "explanation": {
-            "en": "Water freezes into ice crystals when plant or air temperatures reach 0°C or below.",
-            "hi": "0°C या उससे कम तापमान पर नमी बर्फ के कणों में बदलती है।",
-            "mr": "0°C किंवा त्याखाली तापमानात ओलाव्याचे बर्फाच्या कणांत रूपांतर होते."
+            "en": "Potato foliage can suffer heavy damage below 1°C lasting 4 or more hours.",
+            "hi": "आलू में लगातार 4 घंटे 1°C से कम तापमान भी नुकसान करता है।",
+            "mr": "बटाट्यात सलग 4 तास 1°C पेक्षा कमी तापमानामुळेही नुकसान होते."
           }
         },
         {
           "question": {
-            "en": "How do ice crystals harm plant cells?",
-            "hi": "बर्फ के कण पौधे की कोशिकाओं को कैसे नुकसान पहुंचाते हैं?",
-            "mr": "बर्फाचे कण पिकांच्या पेशींचे नुकसान कसे करतात?"
+            "en": "How do ice crystals inside a plant harm leaves during a freeze?",
+            "hi": "पौधे के अंदर बने बर्फ के कण पत्तों को नुकसान कैसे पहुंचाते हैं?",
+            "mr": "झाडाच्या आतील बर्फाचे कण पानांना इजा कशी करतात?"
           },
           "options": {
             "en": [
-              "They make roots grow faster",
-              "They draw out water and can rupture cells",
-              "They add extra nitrogen"
+              "They pull water out of cells and break them",
+              "They turn leaves bright green instantly",
+              "They add extra warmth inside the stem"
             ],
             "hi": [
-              "जड़ें तेज़ी से बढ़ाते हैं",
-              "पानी खींचकर कोशिकाएं तोड़ सकते हैं",
-              "नाइट्रोजन बढ़ाते हैं"
+              "वे कोशिकाओं से पानी खींचकर उन्हें तोड़ देते हैं",
+              "वे पत्तों को तुरंत गहरा हरा बनाते हैं",
+              "वे तने के अंदर गर्मी बढ़ा देते हैं"
             ],
             "mr": [
-              "मुळे वेगाने वाढवतात",
-              "पाणी ओढून पेशी फोडू शकतात",
-              "नत्र वाढवतात"
-            ]
-          },
-          "correctIndex": 1,
-          "explanation": {
-            "en": "Ice pulls moisture out of cells and can rupture cell walls.",
-            "hi": "बर्फ कोशिकाओं से नमी खींचती है और उनकी दीवार टूट सकती है।",
-            "mr": "बर्फ पेशींमधील ओलावा ओढून पेशींच्या भिंती तोडू शकते."
-          }
-        },
-        {
-          "question": {
-            "en": "What decides how severe frost injury is?",
-            "hi": "पाले से होने वाला नुकसान किस बात पर निर्भर करता है?",
-            "mr": "थंडीमुळे होणारे नुकसान कशावर अवलंबून असते?"
-          },
-          "options": {
-            "en": [
-              "Both lowest temperature and duration in hours",
-              "Only afternoon wind",
-              "Only seed color"
-            ],
-            "hi": [
-              "न्यूनतम तापमान और ठंड के घंटे दोनों",
-              "केवल दोपहर की हवा",
-              "केवल बीज का रंग"
-            ],
-            "mr": [
-              "किमान तापमान आणि थंडीचे तास दोन्ही",
-              "फक्त दुपारचा वारा",
-              "फक्त बियाण्याचा रंग"
+              "ते पेशींमधून पाणी बाहेर ओढतात आणि पेशी फुटतात",
+              "ते पाने लगेच गडद हिरवी करतात",
+              "ते खोडाच्या आत उष्णता वाढवतात"
             ]
           },
           "correctIndex": 0,
           "explanation": {
-            "en": "Both how low the temperature falls and how many hours it stays cold matter.",
-            "hi": "तापमान कितना गिरता है और कितने घंटे ठंड रहती है, दोनों मायने रखते हैं।",
-            "mr": "तापमान किती खाली जाते आणि किती तास थंडी राहते हे दोन्ही महत्त्वाचे असते."
+            "en": "Ice between plant cells draws water out and dries or bursts cell walls.",
+            "hi": "कोशिकाओं के बीच की बर्फ पानी बाहर खींचती है और दीवारें टूट जाती हैं।",
+            "mr": "पेशींमधील बर्फ पाणी बाहेर ओढतो आणि पेशींच्या भिंती तुटतात."
+          }
+        },
+        {
+          "question": {
+            "en": "When checking your crop at sunrise after frost, how might hurt leaves look first?",
+            "hi": "पाले के बाद सुबह खेत देखने पर खराब पत्ते पहले कैसे दिख सकते हैं?",
+            "mr": "थंडीच्या तडाख्यानंतर सकाळी बाधित पाने सुरुवातीला कशी दिसू शकतात?"
+          },
+          "options": {
+            "en": [
+              "Water-soaked at first before turning brown or black",
+              "Covered in dry white powder only",
+              "Harder and thicker than healthy leaves"
+            ],
+            "hi": [
+              "पहले पानी से भीगे जैसे, फिर भूरे या काले",
+              "केवल सफेद सूखे पाउडर से ढके हुए",
+              "स्वस्थ पत्तों से ज़्यादा सख्त और मोटे"
+            ],
+            "mr": [
+              "आधी पाण्याने भिजल्यासारखी आणि नंतर तपकिरी किंवा काळी",
+              "फक्त पांढऱ्या कोरड्या भुकटीसारखी",
+              "निरोगी पानांपेक्षा अधिक जाड आणि टणक"
+            ]
+          },
+          "correctIndex": 0,
+          "explanation": {
+            "en": "Frost-injured leaves appear water-soaked first, then darken as tissue dries.",
+            "hi": "पाले से खराब पत्ते पहले पिलपिले व भीगे दिखते हैं, फिर काले पड़ते हैं।",
+            "mr": "थंडीने खराब झालेली पाने आधी ओलसर दिसतात आणि नंतर काळी पडतात."
           }
         }
       ]
@@ -149,139 +149,143 @@
       "id": "radiation_frost",
       "reviewed_by_expert": false,
       "title": {
-        "en": "Radiation frost and clear, calm nights",
-        "hi": "साफ और शांत रात में पाला (रेडिएशन फ्रॉस्ट)",
-        "mr": "निरभ्र आणि शांत रात्री पडणारी थंडी"
+        "en": "Clear, calm nights and cold low spots",
+        "hi": "साफ और शांत रातें, और निचले हिस्सों में अधिक ठंड",
+        "mr": "निरभ्र, शांत रात्री आणि सखल भागातील जास्त थंडी"
       },
       "points": {
         "en": [
-          "Radiation frost happens on clear, calm winter nights when there are no clouds to trap heat.",
-          "Without clouds, warmth from the soil and crop leaves escapes quickly into the night sky.",
-          "With little or no wind, cold heavy air settles near the ground instead of mixing with warmer air above.",
-          "Low-lying fields and hollows collect cold air and can be colder than the area weather forecast."
+          "On clear starlit nights, soil and leaves lose warmth straight into open sky.",
+          "Clouds act like a blanket and reflect warmth back toward your standing crop.",
+          "With no wind, chilled air does not mix and stays beside leaves.",
+          "Heavy cold air drains downhill into low spots, making hollows colder than ridges."
         ],
         "hi": [
-          "रेडिएशन फ्रॉस्ट साफ और शांत सर्द रातों में होता है जब बादल गर्मी को रोक नहीं पाते।",
-          "बादल न होने से मिट्टी और पत्तियों की गर्मी तेज़ी से आसमान में निकल जाती है।",
-          "हवा शांत होने पर ठंडी और भारी हवा ज़मीन के पास बैठ जाती है और ऊपर की गर्म हवा से नहीं मिलती।",
-          "निचले खेतों में ठंडी हवा जमा होती है, इसलिए वे इलाके के अनुमान से ज़्यादा ठंडे हो सकते हैं।"
+          "साफ तारों भरी रात में ज़मीन और पत्तों की गर्मी सीधे आसमान में उड़ती है।",
+          "बादल कंबल की तरह काम करते हैं और गर्मी को फसल के पास रोकते हैं।",
+          "हवा न चलने पर ठंडी हवा पत्तों के ठीक पास जमी रहती है।",
+          "भारी ठंडी हवा ढलान से नीचे बहकर निचले खेत को ज़्यादा ठंडा करती है।"
         ],
         "mr": [
-          "निरभ्र आणि वारा नसलेल्या थंडीच्या रात्री ढग नसल्याने उष्णता अडवली जात नाही.",
-          "ढग नसल्यास जमिनीतील आणि पानांतील उब वेगाने आकाशात निघून जाते.",
-          "वारा शांत असल्यामुळे थंड आणि जड हवा जमिनीलगत साचते आणि वरच्या उबदार हवेशी मिसळत नाही.",
-          "सखल भागातील शेतांत थंड हवा साचते, त्यामुळे ती भागाच्या अंदाजापेक्षा अधिक थंड होऊ शकतात."
+          "निरभ्र रात्री जमिनीची आणि पानांची उष्णता थेट खुल्या आकाशात निघून जाते.",
+          "ढग गोधडीसारखे काम करतात आणि उब पिकाजवळ टिकवून ठेवतात.",
+          "वारा नसल्यास थंड हवा मिसळत नाही आणि पानांभोवतीच साचून राहते.",
+          "जड थंड हवा उतारावरून खाली वाहत सखल कोपऱ्यात जास्त थंडी आणते."
         ]
       },
       "do_tonight": {
-        "en": "If tonight's sky is clear and wind is calm, inspect low-lying patches of your field first.",
-        "hi": "अगर आज रात आसमान साफ और हवा शांत है, तो खेत के निचले हिस्सों पर खास ध्यान दें।",
-        "mr": "आज रात्री आकाश निरभ्र आणि वारा शांत असल्यास शेताच्या सखल भागांकडे आधी लक्ष द्या."
+        "en": "If tonight is clear and calm, check your lowest field corner first before sunset.",
+        "hi": "आज रात साफ और शांत हो, तो शाम से पहले सबसे निचला खेत देखें।",
+        "mr": "आज रात्र निरभ्र आणि शांत असल्यास सूर्यास्तापूर्वी सर्वात सखल भाग पहा."
       },
       "remember": {
-        "en": "Weather forecasts cover a whole area; low-lying fields can dip colder right before sunrise.",
-        "hi": "मौसम अनुमान पूरे इलाके का होता है; निचले खेत भोर से पहले ज़्यादा ठंडे हो सकते हैं।",
-        "mr": "हवामान अंदाज संपूर्ण भागाचा असतो; सखल शेते पहाटेपूर्वी अधिक थंड होऊ शकतात."
+        "en": "Clear skies, still air, and low land make frost risk rise fast.",
+        "hi": "साफ आसमान, शांत हवा और निचली जमीन पाले का खतरा बढ़ाते हैं।",
+        "mr": "स्वच्छ आकाश, शांत हवा आणि सखल जमीन यांमुळे थंडीचा धोका झपाट्याने वाढतो."
       },
       "sources": [
         {
-          "name": "FAO, Frost Protection: fundamentals, practice, and economics (Ch. 1)",
+          "name": "FAO, Frost Protection Fundamentals (Ch. 1)",
           "url": "https://www.fao.org/4/y7223e/y7223e07.htm"
         },
         {
-          "name": "IMD Gramin Krishi Mausam Seva (GKMS) Agromet Advisories",
-          "url": "https://agromet.imd.gov.in/"
+          "name": "FAO, Recommended Methods of Frost Protection (Ch. 2)",
+          "url": "https://www.fao.org/4/y7223e/y7223e08.htm"
+        },
+        {
+          "name": "FAO, Mechanisms of Energy Transfer (Ch. 3)",
+          "url": "https://www.fao.org/4/y7223e/y7223e09.htm"
         }
       ],
       "quiz": [
         {
           "question": {
-            "en": "Which night weather brings the biggest risk of radiation frost?",
-            "hi": "रेडिएशन फ्रॉस्ट का खतरा किस तरह की रात में सबसे ज़्यादा होता है?",
-            "mr": "कोणत्या रात्री थंडी साचण्याचा धोका सर्वाधिक असतो?"
+            "en": "The sky is clear and there is no wind tonight. What does this mean?",
+            "hi": "आज रात आसमान साफ है और हवा बिल्कुल शांत है। इसका क्या मतलब है?",
+            "mr": "आज रात्री आकाश निरभ्र आहे आणि वारा नाही. याचा काय अर्थ होतो?"
           },
           "options": {
             "en": [
-              "Clear sky and calm wind",
-              "Thick clouds and strong wind",
-              "Warm rainy night"
+              "Heat escapes fast and frost risk is higher",
+              "Crops stay warmer than on cloudy nights",
+              "Cold air blows away cleanly overnight"
             ],
             "hi": [
-              "साफ आसमान और शांत हवा",
-              "घने बादल और तेज़ हवा",
-              "गर्म बारिश वाली रात"
+              "गर्मी तेज़ी से निकलेगी और पाले का खतरा ज़्यादा है",
+              "बादल वाली रात से ज़्यादा गर्मी रहेगी",
+              "ठंडी हवा रात भर आसानी से उड़ जाएगी"
             ],
             "mr": [
-              "निरभ्र आकाश आणि शांत वारा",
-              "दाट ढग आणि जोरदार वारा",
-              "उबदार पावसाळी रात्र"
+              "उष्णता वेगाने निघून जाईल आणि थंडीचा धोका जास्त राहील",
+              "ढगाळ रात्रीपेक्षा पीक अधिक उबदार राहील",
+              "थंड हवा रात्रीत आपोआप निघून जाईल"
             ]
           },
           "correctIndex": 0,
           "explanation": {
-            "en": "Clear skies let heat escape fast, and calm air lets cold air pool near the ground.",
-            "hi": "साफ आसमान में गर्मी निकल जाती है और शांत हवा में ठंडी हवा ज़मीन पर बैठती है।",
-            "mr": "निरभ्र आकाशात उब निघून जाते आणि शांत हवेत थंड हवा जमिनीजवळ साचते."
+            "en": "Without clouds or wind, heat escapes skyward and cold air settles beside crops.",
+            "hi": "बादल और हवा न होने पर गर्मी उड़ जाती है और ठंडी हवा खेत में रुकती है।",
+            "mr": "ढग आणि वारा नसल्याने उब निघून जाते व थंड हवा पिकाजवळ स्थिर होते."
           }
         },
         {
           "question": {
-            "en": "Which part of a farm usually gets coldest on a calm frosty night?",
-            "hi": "शांत ठंडी रात में खेत का कौन सा हिस्सा सबसे ज़्यादा ठंडा होता है?",
-            "mr": "शांत थंडीच्या रात्री शेताचा कोणता भाग सर्वात थंड होतो?"
+            "en": "You own two wheat plots: one on a ridge and one in a low hollow. Which needs priority?",
+            "hi": "आपके दो गेहूं के खेत हैं: एक ऊंचा और एक निचला गड्ढे वाला। किसे पहले बचाएं?",
+            "mr": "तुमची दोन शेते आहेत: एक उंचावर आणि एक सखल भागात. आधी कोणते शेत पहावे?"
           },
           "options": {
             "en": [
-              "Low-lying hollows",
-              "Hilltops",
-              "Middle of a warm shed"
+              "The low hollow, because cold air drains downward",
+              "Only the upper ridge gets cold air",
+              "Both plots stay identical on calm nights"
             ],
             "hi": [
-              "निचले हिस्से और गड्ढे",
-              "ऊंची पहाड़ी",
-              "बंद गर्म कमरा"
+              "निचला खेत, क्योंकि ठंडी हवा नीचे बहकर जमा होती है",
+              "सिर्फ ऊंचे हिस्से में ठंडी हवा जमती है",
+              "शांत रात में दोनों खेत बिल्कुल बराबर रहते हैं"
             ],
             "mr": [
-              "सखल भाग आणि खड्डे",
-              "उंच टेकडी",
-              "बंद उबदार गोठा"
+              "सखल भाग, कारण थंड जड हवा उतारावरून खाली साचते",
+              "फक्त वरच्या उंच भागातच थंडी साचते",
+              "शांत रात्री दोन्ही भागांत तापमान सारखेच असते"
             ]
           },
           "correctIndex": 0,
           "explanation": {
-            "en": "Dense cold air drains downward and pools in low-lying fields.",
-            "hi": "भारी ठंडी हवा नीचे बहकर निचले खेतों में जमा हो जाती है।",
-            "mr": "जड थंड हवा खाली वाहत जाऊन सखल भागात साचते."
+            "en": "Cool air is denser and drains downhill into valleys and low field hollows.",
+            "hi": "ठंडी हवा भारी होती है और ढलान से निचली जगहों में इकट्ठा होती है।",
+            "mr": "थंड हवा जड असल्याने उतारावरून सखल भागात जमा होते."
           }
         },
         {
           "question": {
-            "en": "Why can an area forecast feel warmer than your exact field?",
-            "hi": "इलाके का तापमान अनुमान आपके खेत से थोड़ा गर्म क्यों लग सकता है?",
-            "mr": "भागाचा अंदाज तुमच्या नेमक्या शेतापेक्षा उबदार का वाटू शकतो?"
+            "en": "Why does an overcast night usually stay slightly warmer near the crop?",
+            "hi": "बादल वाली रात में फसल के पास थोड़ी अधिक गर्माहट क्यों बनी रहती है?",
+            "mr": "ढगाळ रात्री पिकाजवळ थोडी जास्त उब का टिकून राहते?"
           },
           "options": {
             "en": [
-              "Forecasts are area-wide, while low-lying fields pool cold air",
-              "Thermometers double in sunlight",
-              "Clouds add frost"
+              "Clouds trap outgoing heat like a blanket",
+              "Clouds heat the soil from underground",
+              "Clouds blow strong warm sea winds"
             ],
             "hi": [
-              "अनुमान पूरे इलाके का होता है, निचले खेत ज़्यादा ठंडे हो सकते हैं",
-              "धूप में नंबर दोगुने होते हैं",
-              "बादल पाला बढ़ाते हैं"
+              "बादल कंबल की तरह बाहर जाती गर्मी को रोकते हैं",
+              "बादल मिट्टी के अंदर से गर्मी बनाते हैं",
+              "बादल समुद्र से तेज़ गर्म हवा लाते हैं"
             ],
             "mr": [
-              "अंदाज संपूर्ण भागाचा असतो, तर सखल शेतांत थंड हवा साचते",
-              "उन्हात आकडे दुप्पट होतात",
-              "ढग थंडी वाढवतात"
+              "ढग गोधडीसारखे काम करून बाहेर जाणारी उब अडवतात",
+              "ढग जमिनीखालून उष्णता तयार करतात",
+              "ढगांमुळे समुद्रावरून गरम वारे वाहतात"
             ]
           },
           "correctIndex": 0,
           "explanation": {
-            "en": "Local low-lying fields often cool more than the wider area average.",
-            "hi": "निचले खेत पूरे इलाके के औसत से ज़्यादा ठंडे हो सकते हैं।",
-            "mr": "सखल शेते संपूर्ण भागाच्या सरासरीपेक्षा अधिक थंड होऊ शकतात."
+            "en": "Cloud cover slows radiative heat loss from the soil and plants to the night sky.",
+            "hi": "बादल धरती से आसमान में जाने वाली गर्मी को वापस रोकते हैं।",
+            "mr": "ढगांमुळे जमिनीतून आकाशात जाणारी उष्णता खाली अडवली जाते."
           }
         }
       ]
@@ -290,139 +294,139 @@
       "id": "reading_colors",
       "reviewed_by_expert": false,
       "title": {
-        "en": "Reading Red, Yellow, Green, and Grey",
-        "hi": "लाल, पीला, हरा और ग्रे रंग का मतलब",
-        "mr": "लाल, पिवळा, हिरवा आणि ग्रे रंगाचा अर्थ"
+        "en": "Reading Red, Yellow, Green and Grey",
+        "hi": "लाल, पीला, हरा और ग्रे रंग कैसे पढ़ें",
+        "mr": "लाल, पिवळा, हिरवा आणि ग्रे रंग कसा वाचावा"
       },
       "points": {
         "en": [
-          "Code compares hourly temperatures against published crop thresholds and duration rules.",
-          "Red means the forecast reaches or drops below the danger threshold for the required hours.",
-          "Yellow means the lowest temperature is within 2°C above the threshold, or hits it for fewer hours than required.",
-          "Green means temperatures stay comfortably above the limit; Grey means data is missing or over 12 hours old."
+          "Red means forecast cold reaches your crop limit for long enough to cause harm.",
+          "Yellow means temperatures come near the danger limit or stay cold too briefly.",
+          "Green means hourly weather stays safely above your crop's danger temperature.",
+          "Grey means required data is missing or unreviewed, never that your field is safe."
         ],
         "hi": [
-          "कोड हर घंटे के तापमान की तुलना प्रकाशित फसल सीमा और समय नियम से करता है।",
-          "लाल का मतलब है कि तापमान ज़रूरी घंटों तक खतरे की सीमा पर या उससे नीचे जाता है।",
-          "पीले का मतलब है कि तापमान सीमा से 2°C के भीतर है, या कम समय के लिए सीमा छूता है।",
-          "हरा सुरक्षित स्थिति दिखाता है; ग्रे का मतलब है कि डेटा अधूरा या 12 घंटे से पुराना है।"
+          "लाल का मतलब तापमान आपकी फसल की सीमा पर काफी देर तक पहुंच रहा है।",
+          "पीला का मतलब तापमान सीमा के पास है या ठंड थोड़े समय ही रहेगी।",
+          "हरा का मतलब आज रात तापमान फसल की खतरे की सीमा से ऊपर सुरक्षित है।",
+          "ग्रे का मतलब डेटा अधूरा या जांच बाकी है, इसका अर्थ सुरक्षित होना नहीं।"
         ],
         "mr": [
-          "तासागणिक तापमान आणि पिकाच्या मर्यादेची तुलना करून कोड रंग ठरवतो.",
-          "लाल म्हणजे आवश्यक तासांपर्यंत तापमान धोक्याच्या मर्यादेवर किंवा खाली जाते.",
-          "पिवळा म्हणजे किमान तापमान मर्यादेच्या 2°C जवळ आहे, किंवा कमी तास मर्यादेखाली राहते.",
-          "हिरवा म्हणजे सुरक्षित; ग्रे म्हणजे माहिती अपुरी आहे किंवा 12 तासांपेक्षा जुनी आहे."
+          "लाल म्हणजे तापमान पिकाच्या धोक्याच्या मर्यादेपर्यंत पुरेसा वेळ पोहोचणार आहे.",
+          "पिवळा म्हणजे तापमान मर्यादेजवळ येते किंवा थोडाच वेळ थंडी राहते.",
+          "हिरवा म्हणजे आज रात्री हवामान पिकाच्या धोक्याच्या पातळीवर सुरक्षित राहील.",
+          "ग्रे म्हणजे माहिती अपुरी किंवा तपासणी बाकी आहे, पीक सुरक्षित आहे असा अर्थ नाही."
         ]
       },
       "do_tonight": {
-        "en": "If you see Grey, fix the missing location, stage, or fresh forecast instead of guessing.",
-        "hi": "अगर ग्रे दिखे, तो अंदाज़ा लगाने के बजाय जगह, अवस्था या ताज़ा मौसम दोबारा जांचें।",
-        "mr": "ग्रे दिसल्यास अंदाजावर न राहता ठिकाण, अवस्था किंवा ताजे हवामान पुन्हा तपासा."
+        "en": "Take protective action on Red, watch closely on Yellow, verify elsewhere on Grey.",
+        "hi": "लाल पर बचाव करें, पीले पर नज़र रखें, और ग्रे होने पर अलग से जांचें।",
+        "mr": "लाल रंगात उपाय करा, पिवळ्यावर लक्ष ठेवा आणि ग्रे असल्यास इतर सल्ला पहा."
       },
       "remember": {
-        "en": "AI only explains the facts; only verified code and thresholds decide the color.",
-        "hi": "AI केवल जानकारी समझाता है; रंग हमेशा कोड और फसल सीमा से तय होता है।",
-        "mr": "AI फक्त माहिती समजावून सांगते; रंग नेहमी कोड आणि मर्यादेवरूनच ठरतो."
+        "en": "This app never guesses Green when crop limits or weather data are missing.",
+        "hi": "डेटा न होने पर यह ऐप कभी अंदाज़े से हरा रंग नहीं दिखाता।",
+        "mr": "माहिती नसल्यास हे अ‍ॅप कधीही अंदाजाने हिरवा रंग दाखवत नाही."
       },
       "sources": [
         {
-          "name": "FAO, Frost Protection: fundamentals, practice, and economics (Ch. 1)",
+          "name": "FAO, Frost Protection Fundamentals (Ch. 1)",
           "url": "https://www.fao.org/4/y7223e/y7223e07.htm"
         },
         {
-          "name": "UNL CropWatch, Wheat Freeze Damage (threshold and duration principles)",
-          "url": "https://cropwatch.unl.edu/wheat-freeze-damage-2015"
+          "name": "IMD Gramin Krishi Mausam Seva (GKMS) Agro Advisory",
+          "url": "https://agromet.imd.gov.in/"
         }
       ],
       "quiz": [
         {
           "question": {
-            "en": "What does Grey mean in KhetRakshak AI?",
-            "hi": "खेत रक्षक AI में ग्रे रंग का क्या मतलब है?",
-            "mr": "शेत रक्षक AI मध्ये ग्रे रंगाचा अर्थ काय?"
+            "en": "You check Citrus Flowers and see Grey. Does that mean your blossoms are safe?",
+            "hi": "आपने नींबू वर्गीय फूल जांचे और ग्रे दिखा। क्या इसका मतलब फूल सुरक्षित हैं?",
+            "mr": "तुम्ही लिंबूवर्गीय फुले तपासली आणि ग्रे रंग आला. म्हणजे फुले सुरक्षित आहेत का?"
           },
           "options": {
             "en": [
-              "Required data is missing or stale, so we do not guess",
-              "Crop is 100% safe",
-              "Rain is guaranteed"
+              "No, Grey means not enough validated data yet",
+              "Yes, Grey always means zero frost risk",
+              "Yes, Grey is safer than Green"
             ],
             "hi": [
-              "ज़रूरी डेटा कम या पुराना है, इसलिए अंदाज़ा नहीं लगाया गया",
-              "फसल पूरी तरह सुरक्षित है",
-              "बारिश पक्की है"
+              "नहीं, ग्रे का मतलब अभी पर्याप्त प्रमाणित डेटा नहीं है",
+              "हां, ग्रे का मतलब हमेशा कोई खतरा नहीं है",
+              "हां, ग्रे हरे रंग से ज़्यादा सुरक्षित है"
             ],
             "mr": [
-              "आवश्यक माहिती अपुरी किंवा जुनी आहे, त्यामुळे अंदाज नाही",
-              "पीक पूर्ण सुरक्षित आहे",
-              "पाऊस नक्की पडेल"
+              "नाही, ग्रे म्हणजे अजून पुरेशी प्रमाणित माहिती नाही",
+              "होय, ग्रे म्हणजे थंडीचा धोका नाही",
+              "होय, ग्रे हा हिरव्यापेक्षा सुरक्षित रंग आहे"
             ]
           },
           "correctIndex": 0,
           "explanation": {
-            "en": "Grey means missing crop, stage, location, or a forecast older than 12 hours.",
-            "hi": "ग्रे का अर्थ है फसल, अवस्था, जगह कम होना या 12 घंटे से पुराना पूर्वानुमान।",
-            "mr": "ग्रे म्हणजे पीक, अवस्था, ठिकाण अपुरे असणे किंवा 12 तासांपेक्षा जुना अंदाज."
+            "en": "Grey always signals missing, offline, stale, or unreviewed data—never safety.",
+            "hi": "ग्रे का अर्थ अधूरी या जांच के लिए बाकी जानकारी है, सुरक्षा नहीं।",
+            "mr": "ग्रे हा नेहमी अपुऱ्या किंवा तपासणी बाकी असलेल्या माहितीचा इशारा असतो."
           }
         },
         {
           "question": {
-            "en": "When does Yellow appear?",
-            "hi": "पीला रंग कब दिखता है?",
-            "mr": "पिवळा रंग केव्हा दिसतो?"
+            "en": "Tonight's minimum comes within 2°C above your crop's danger line, or dips briefly. Which color shows?",
+            "hi": "आज रात तापमान सीमा से 2°C के भीतर पास आता है। कौन सा रंग दिखेगा?",
+            "mr": "आज रात्री तापमान मर्यादेजवळ येते किंवा थोडाच वेळ खाली जाते. कोणता रंग दिसेल?"
           },
           "options": {
             "en": [
-              "Within 2°C above the threshold, or below it for too few hours",
-              "Only above 25°C",
-              "When the server is turned off"
+              "Yellow (watch closely)",
+              "Green (safe tonight)",
+              "Grey (cannot assess)"
             ],
             "hi": [
-              "सीमा से 2°C ऊपर के भीतर, या कम घंटों के लिए सीमा से नीचे",
-              "केवल 25°C से ऊपर",
-              "सर्वर बंद होने पर"
+              "पीला (सावधान रहें)",
+              "हरा (सुरक्षित)",
+              "ग्रे (डेटा नहीं)"
             ],
             "mr": [
-              "मर्यादेच्या 2°C आत, किंवा आवश्यक तासांपेक्षा कमी वेळ मर्यादेखाली",
-              "फक्त 25°C च्या वर",
-              "सर्व्हर बंद असताना"
+              "पिवळा (लक्ष ठेवा)",
+              "हिरवा (सुरक्षित)",
+              "ग्रे (माहिती नाही)"
             ]
           },
           "correctIndex": 0,
           "explanation": {
-            "en": "Yellow warns when temperatures come within 2°C of the threshold or dip below briefly.",
-            "hi": "तापमान सीमा के 2°C करीब आने या कम समय नीचे जाने पर पीला रंग आता है।",
-            "mr": "तापमान मर्यादेच्या 2°C जवळ आल्यास किंवा थोडा वेळ खाली गेल्यास पिवळा रंग येतो."
+            "en": "Yellow warns when temperatures approach the limit or touch it for too few hours.",
+            "hi": "सीमा के करीब पहुंचने या कम समय तक ठंड रहने पर पीला दिखता है।",
+            "mr": "तापमान मर्यादेजवळ आल्यास किंवा कमी तास थंडी असल्यास पिवळा रंग दिसतो."
           }
         },
         {
           "question": {
-            "en": "Who decides the Red, Yellow, Green, or Grey color?",
-            "hi": "लाल, पीला, हरा या ग्रे रंग कौन तय करता है?",
-            "mr": "लाल, पिवळा, हिरवा किंवा ग्रे रंग कोण ठरवतो?"
+            "en": "Who sets the Red, Yellow, Green, or Grey color in this app?",
+            "hi": "इस ऐप में लाल, पीला, हरा या ग्रे रंग कौन तय करता है?",
+            "mr": "या अ‍ॅपमध्ये लाल, पिवळा, हिरवा किंवा ग्रे रंग कोण ठरवतो?"
           },
           "options": {
             "en": [
-              "Deterministic code using crop thresholds",
-              "AI guessing without numbers",
-              "Random choice"
+              "Published rules checked by code, never AI guesswork",
+              "An AI chatbot picking a color freely",
+              "A farmer entering irrigation expenses"
             ],
             "hi": [
-              "फसल सीमाओं के आधार पर कोड",
-              "बिना आंकड़ों के AI का अंदाज़ा",
-              "कोई भी बिना नियम का चुनाव"
+              "कोड द्वारा जांचे गए तय नियम, AI का अंदाज़ा नहीं",
+              "AI अपनी मर्ज़ी से कोई भी रंग चुनता है",
+              "सिंचाई खर्च डालने पर रंग तय होता है"
             ],
             "mr": [
-              "पिकांच्या मर्यादेवर आधारित कोड",
-              "आकड्यांशिवाय AI चा अंदाज",
-              "अंदाजे निवड"
+              "कोडने तपासलेले ठराविक नियम, AI चा अंदाज नाही",
+              "AI मनाने कोणताही रंग निवडतो",
+              "शेतकऱ्याने टाकलेल्या खर्चावरून रंग ठरतो"
             ]
           },
           "correctIndex": 0,
           "explanation": {
-            "en": "Code decides the color strictly from crop thresholds; AI only explains those facts.",
-            "hi": "रंग हमेशा कोड तय करता है; AI केवल उन्हीं आंकड़ों को समझाता है।",
-            "mr": "रंग नेहमी कोड ठरवतो; AI फक्त त्या माहितीचे स्पष्टीकरण देते."
+            "en": "The risk engine computes the color strictly from weather readings and crop data.",
+            "hi": "रिस्क इंजन केवल मौसम और फसल डेटा से रंग तय करता है।",
+            "mr": "रिस्क इंजिन केवळ हवामान आणि पीक माहितीवरून रंग ठरवते."
           }
         }
       ]
@@ -431,143 +435,147 @@
       "id": "tonight_actions",
       "reviewed_by_expert": false,
       "title": {
-        "en": "Tonight's actions: irrigation, cover, and smoke",
-        "hi": "आज रात के उपाय: सिंचाई, ढकना और धुआं",
-        "mr": "आज रात्रीचे उपाय: पाणी, आच्छादन आणि धूर"
+        "en": "Afternoon prep and tonight's protection actions",
+        "hi": "दोपहर की तैयारी और आज रात फसल बचाने के उपाय",
+        "mr": "दुपारची तयारी आणि आज रात्रीचे बचाव उपाय"
       },
       "points": {
         "en": [
-          "Light evening irrigation: moist soil holds more daytime heat and releases warmth slowly at night (ICAR and IMD advisories).",
-          "Crop covers and mulching: straw, cloth, or polythene covers over nurseries and young plants trap outgoing heat.",
-          "Smoke / smudging: ICAR and IMD list upwind smoky fires as a traditional method, though FAO studies find smoke alone traps little heat compared with water or covers.",
-          "No chemical sprays are needed in this guide—physical warmth and cover come first."
+          "In the afternoon, keep soil undisturbed and firm so sun heat soaks in.",
+          "Light evening irrigation makes wet soil hold heat and warm field air slowly.",
+          "Before sunset, cover tender nurseries or short crops with straw, cloth, or sheets.",
+          "Upwind smoky fires appear in Indian guides, though water and covers work more reliably."
         ],
         "hi": [
-          "हल्की सिंचाई: गीली मिट्टी दिन की गर्मी सोखती है और रात को धीरे छोड़ती है (ICAR/IMD)।",
-          "ढकना: नर्सरी व छोटे पौधों को पुआल, कपड़ा या पॉलीथीन से ढकने पर गर्मी रुकती है।",
-          "धुआं: ICAR व IMD पारंपरिक धुआं बताते हैं, पर FAO के अनुसार पानी व आवरण अधिक असरदार हैं।",
-          "इसमें किसी रसायन की ज़रूरत नहीं—भौतिक बचाव पहले है।"
+          "दोपहर में ज़मीन न खोदें; दबी पक्की मिट्टी दिन की धूप बेहतर सोखती है।",
+          "शाम को हल्की सिंचाई करने से गीली मिट्टी रात में धीरे-धीरे गर्मी छोड़ती है।",
+          "सूर्यास्त से पहले नर्सरी व छोटे पौधों को पुआल, कपड़ा या चादर से ढकें।",
+          "हवा की दिशा में धुआं पारंपरिक उपाय है, पर सिंचाई और ढकना अधिक कारगर हैं।"
         ],
         "mr": [
-          "संध्याकाळी हलके पाणी: ओलसर माती दिवसाची उष्णता साठवून रात्री हळूहळू बाहेर सोडते (ICAR व IMD सल्ला).",
-          "पीक झाकणे व आच्छादन: रोपवाटिका किंवा लहान रोपे पेंढा, कापड किंवा प्लॅस्टिकने झाकल्यास उब टिकून राहते.",
-          "धूर करणे: ICAR व IMD वाऱ्याच्या दिशेने धूर करणे हा पारंपरिक उपाय सांगतात, पण FAO अभ्यासानुसार पाणी व आच्छादन एकट्या धुरापेक्षा अधिक प्रभावी आहेत.",
-          "या मार्गदर्शिकेत कोणत्याही रसायनाची गरज नाही—भौतिक उब आणि आच्छादन महत्त्वाचे आहे."
+          "दुपारी जमीन नांगरू किंवा भुसभुशीत करू नका; घट्ट मातीत सूर्यउब साठते.",
+          "संध्याकाळी हलके पाणी दिल्यास ओलसर जमीन रात्री हळूहळू उष्णता सोडते.",
+          "सूर्यास्तापूर्वी रोपवाटिका आणि लहान पिके पेंढा किंवा कापडाने झाकून ठेवा.",
+          "वाऱ्याच्या बाजूने धूर करणे पारंपरिक असले तरी पाणी आणि आच्छादन अधिक प्रभावी आहेत."
         ]
       },
       "do_tonight": {
-        "en": "On a Red warning, prefer light irrigation where water is available and cover tender plants before sunset.",
-        "hi": "लाल चेतावनी पर पानी हो तो हल्की सिंचाई करें और शाम से पहले नाज़ुक पौधे ढकें।",
-        "mr": "लाल धोक्यावर पाणी उपलब्ध असल्यास संध्याकाळी हलके पाणी द्या आणि सूर्यास्तापूर्वी नाजूक रोपे झाका."
+        "en": "Prefer light evening irrigation and cover young crops before sunset on Red warnings.",
+        "hi": "लाल चेतावनी पर पानी हो तो शाम को हल्की सिंचाई करें और पौधे ढकें।",
+        "mr": "लाल धोक्यावर पाणी असल्यास संध्याकाळी हलके पाणी द्या आणि रोपे झाका."
       },
       "remember": {
-        "en": "Never burn plastics or harmful materials; keep any fires safely away from dry thatch or sheds.",
-        "hi": "प्लास्टिक न जलाएं; आग को सूखे छप्पर और शेड से दूर रखें।",
-        "mr": "प्लॅस्टिक किंवा घातक वस्तू जाळू नका; आग कोरड्या गवतापासून व गोठ्यापासून दूर ठेवा."
+        "en": "Never burn plastics or toxic waste; keep any fire well away from sheds.",
+        "hi": "प्लास्टिक या कचरा न जलाएं; आग हमेशा छप्पर और शेड से दूर रखें।",
+        "mr": "प्लॅस्टिक किंवा घातक कचरा जाळू नका; आग गोठ्यापासून आणि गवतापासून दूर ठेवा."
       },
       "sources": [
         {
-          "name": "ICAR Indian Farming, Frost Management during crop production in winter season",
+          "name": "ICAR Indian Farming, Frost Management in Winter",
           "url": "https://epubs.icar.org.in/index.php/IndFarm/article/view/54588"
         },
         {
-          "name": "IMD Gramin Krishi Mausam Seva (GKMS) Agromet Advisories",
-          "url": "https://agromet.imd.gov.in/"
+          "name": "ICAR Indian Farming / CPRI, Frost Effect on Potato",
+          "url": "https://epubs.icar.org.in/index.php/IndFarm/article/view/49947"
         },
         {
-          "name": "FAO, Frost Protection: fundamentals, practice, and economics (Vol. 1)",
-          "url": "https://www.fao.org/4/y7223e/y7223e00.pdf"
+          "name": "FAO, Recommended Methods of Frost Protection (Ch. 2)",
+          "url": "https://www.fao.org/4/y7223e/y7223e08.htm"
+        },
+        {
+          "name": "IMD Gramin Krishi Mausam Seva (GKMS) Agro Advisory",
+          "url": "https://agromet.imd.gov.in/"
         }
       ],
       "quiz": [
         {
           "question": {
-            "en": "Why does light evening irrigation help protect crops on a frosty night?",
-            "hi": "पाले वाली रात में शाम की हल्की सिंचाई फसल को कैसे बचाती है?",
-            "mr": "थंडीच्या रात्री संध्याकाळचे हलके पाणी पिकाला कसे वाचवते?"
+            "en": "Why should you avoid weeding or tilling soil just before a freezing night?",
+            "hi": "पाले वाली रात से ठीक पहले खेत की निराई-गुड़ाई करने से क्यों बचना चाहिए?",
+            "mr": "थंडीच्या रात्रीपूर्वी लगेचच कोळपणी किंवा नांगरणी करणे का टाळावे?"
           },
           "options": {
             "en": [
-              "Moist soil stores more heat and releases it overnight",
-              "It freezes roots solid",
-              "It turns clouds away"
+              "Loose dry soil blocks deep sun warmth from reaching the surface",
+              "Tilling turns plants blue overnight",
+              "Weeds always double crop warmth"
             ],
             "hi": [
-              "गीली मिट्टी ज़्यादा गर्मी रखती है और रात में छोड़ती है",
-              "जड़ों को जमा देती है",
-              "बादल हटा देती है"
+              "ढीली सूखी मिट्टी नीचे की गर्मी ऊपर आने से रोकती है",
+              "गुड़ाई करने से पौधे रात भर नीले रहते हैं",
+              "खरपतवार हमेशा गर्मी दोगुनी करते हैं"
             ],
             "mr": [
-              "ओलसर माती अधिक उब साठवते आणि रात्री सोडते",
-              "मुळे गोठवते",
-              "ढग हटवते"
+              "भुसभुशीत कोरड्या मातीमुळे खालची उष्णता वर येत नाही",
+              "कोळपणीमुळे पाने रात्रीत निळी पडतात",
+              "तणांमुळे शेतात दुप्पट उब निर्माण होते"
             ]
           },
           "correctIndex": 0,
           "explanation": {
-            "en": "Moist soil has higher heat capacity and warms the air near plants overnight.",
-            "hi": "नमी वाली मिट्टी में गर्मी रोकने की क्षमता ज़्यादा होती है।",
-            "mr": "ओलसर मातीत उष्णता साठवण्याची क्षमता जास्त असते."
+            "en": "FAO guides note firm, moist, undisturbed soil stores and releases more daytime heat.",
+            "hi": "FAO के अनुसार पक्की व नमी वाली मिट्टी अधिक गर्मी सहेजकर रात में छोड़ती है।",
+            "mr": "FAO नुसार न हलवलेली घट्ट ओलसर माती दिवसाची उष्णता जास्त साठवते."
           }
         },
         {
           "question": {
-            "en": "What does FAO research say when comparing smoke alone with water or covers?",
-            "hi": "अकेले धुएं की तुलना में सिंचाई और ढकने के बारे में FAO शोध क्या कहता है?",
-            "mr": "फक्त धुराच्या तुलनेत पाणी व आच्छादनाबद्दल FAO अभ्यास काय सांगतो?"
+            "en": "You get a Red frost warning at 4 PM with canal water ready. What is best tonight?",
+            "hi": "शाम 4 बजे लाल चेतावनी मिलती है और पानी उपलब्ध है। सबसे बेहतर क्या करें?",
+            "mr": "संध्याकाळी 4 वाजता लाल इशारा आला आणि पाणी उपलब्ध आहे. सर्वोत्तम उपाय कोणता?"
           },
           "options": {
             "en": [
-              "Smoke alone traps little outgoing heat compared with covers or irrigation",
-              "Smoke is always 10 times stronger",
-              "Covers cool plants down"
+              "Give light irrigation and cover tender nurseries before sunset",
+              "Till the soil deeply right at midnight",
+              "Wait until noon tomorrow before checking"
             ],
             "hi": [
-              "अकेला धुआं सिंचाई या ढकने की तुलना में बहुत कम गर्मी रोकता है",
-              "धुआं हमेशा 10 गुना बेहतर है",
-              "ढकने से पौधे ठंडे होते हैं"
+              "सूर्यास्त से पहले हल्की सिंचाई करें और नाज़ुक पौधे ढकें",
+              "आधी रात को खेत की गहरी जुताई करें",
+              "कल दोपहर तक कुछ भी न करें"
             ],
             "mr": [
-              "फक्त धूर हा आच्छादन किंवा पाण्याच्या तुलनेत खूप कमी उब अडवतो",
-              "धूर नेहमी 10 पट प्रभावी असतो",
-              "झाकल्याने रोपे थंड होतात"
+              "सूर्यास्तापूर्वी हलके पाणी द्या आणि कोवळी रोपे झाकून घ्या",
+              "मध्यरात्री शेताची खोल नांगरणी करा",
+              "उद्या दुपारपर्यंत काहीही करू नका"
             ]
           },
           "correctIndex": 0,
           "explanation": {
-            "en": "FAO evaluations found smoke particles provide little protection compared with water or covers.",
-            "hi": "FAO के अनुसार अकेला धुआं बाहर जाती गर्मी को बहुत कम रोक पाता है।",
-            "mr": "FAO नुसार एकट्या धुरामुळे बाहेर जाणारी उब फारशी अडवली जात नाही."
+            "en": "ICAR and IMD recommend light irrigation and covering nurseries before freezing nightfall.",
+            "hi": "ICAR और IMD शाम को हल्की सिंचाई और नर्सरी ढकने की सलाह देते हैं।",
+            "mr": "ICAR आणि IMD संध्याकाळी हलके पाणी देऊन रोपे झाकण्याचा सल्ला देतात."
           }
         },
         {
           "question": {
-            "en": "How do straw or cloth covers help nurseries at night?",
-            "hi": "पुआल या कपड़े से ढकना रात में नर्सरी की मदद कैसे करता है?",
-            "mr": "रात्री रोपवाटिका पेंढ्याने किंवा कापडाने झाकल्याने काय फायदा होतो?"
+            "en": "Between straw covers, light irrigation, and smoke fires alone, which works best?",
+            "hi": "पुआल से ढकना, हल्की सिंचाई और केवल धुएं में कौन अधिक असरदार है?",
+            "mr": "आच्छादन, हलके पाणी आणि फक्त धूर यांपैकी कोणते उपाय जास्त खात्रीशीर आहेत?"
           },
           "options": {
             "en": [
-              "They trap outgoing ground heat around young plants",
-              "They replace sunlight",
-              "They add fertilizer"
+              "Light irrigation and crop covers work more reliably than smoke alone",
+              "Burning plastic waste saves crops safely",
+              "Smoke fires alone lock in heat for days"
             ],
             "hi": [
-              "पौधों के आसपास ज़मीन की गर्मी रोके रखते हैं",
-              "धूप की जगह लेते हैं",
-              "खाद डालते हैं"
+              "अकेले धुएं से ज़्यादा भरोसेमंद हल्की सिंचाई और फसल ढकना हैं",
+              "प्लास्टिक जलाना सबसे सुरक्षित तरीका है",
+              "अकेला धुआं कई दिनों तक गर्मी रोकता है"
             ],
             "mr": [
-              "रोपांभोवती जमिनीतील उब अडवून ठेवतात",
-              "सूर्यप्रकाशाची जागा घेतात",
-              "खत देतात"
+              "फक्त धुरापेक्षा हलके पाणी आणि पीक झाकणे अधिक खात्रीशीर आहे",
+              "प्लॅस्टिक जाळणे हा सर्वात सुरक्षित उपाय आहे",
+              "फक्त धूर अनेक दिवस उब टिकवतो"
             ]
           },
           "correctIndex": 0,
           "explanation": {
-            "en": "Covers act as a physical barrier reducing radiative and cold-air heat loss.",
-            "hi": "आवरण पौधों के पास से गर्मी को बाहर निकलने से रोकता है।",
-            "mr": "आच्छादन रोपांभोवतीची उष्णता बाहेर जाण्यापासून अडवते."
+            "en": "FAO trials show water and physical covers outperform smoke alone, without harmful fumes.",
+            "hi": "FAO के अनुसार सिंचाई और भौतिक आवरण अकेले धुएं से बेहतर काम करते हैं।",
+            "mr": "FAO अभ्यासानुसार पाणी आणि आच्छादन हे एकट्या धुरापेक्षा अधिक प्रभावी ठरतात."
           }
         }
       ]
@@ -575,40 +583,53 @@
     {
       "id": "sensitive_stages",
       "reviewed_by_expert": false,
+      "related_glossary_ids": [
+        "tillering",
+        "boot",
+        "heading",
+        "flowering",
+        "milk",
+        "dough",
+        "bloom",
+        "flowers",
+        "new_flush",
+        "fruit_round_orange",
+        "tree_wood"
+      ],
       "title": {
         "en": "Why growth stage changes frost risk",
-        "hi": "फसल की अवस्था से पाले का खतरा कैसे बदलता है",
-        "mr": "पिकाच्या अवस्थेनुसार थंडीचा धोका कसा बदलतो"
+        "hi": "फसल की अवस्था बदलने पर पाले का खतरा क्यों बदलता है",
+        "mr": "पीक अवस्थेनुसार थंडीचा धोका का बदलतो"
       },
       "points": {
         "en": [
-          "The exact same cold night can be safe at one stage and dangerous at another.",
-          "In wheat, tillering tolerates down to -11.1°C (2 hours), while heading and flowering are injured at -1.1°C.",
-          "In apple, dormant silver tip tolerates -9.4°C (10% bud kill), while pink, bloom, and petal fall drop to -2.2°C.",
-          "In citrus, new leaf flush (-2.2°C) is much more sensitive than mature tree wood (-3.3°C to -6.7°C)."
+          "The exact same cold night harms one growth stage badly while another stays fine.",
+          "Young tillering wheat survives near -11.1°C, whereas flowering heads suffer at -1.1°C.",
+          "In citrus trees, flowers freeze first, then soft new flush, then fruit, then wood.",
+          "Picking the true field stage below helps you avoid false alarms or missed warnings."
         ],
         "hi": [
-          "एक ही ठंडी रात एक अवस्था में सुरक्षित और दूसरी अवस्था में खतरनाक हो सकती है।",
-          "गेहूं में कल्ले फूटने की अवस्था -11.1°C (2 घंटे) सह सकती है, पर बाली और फूल आने पर -1.1°C पर नुकसान होता है।",
-          "सेब में सिल्वर टिप -9.4°C सह सकता है, जबकि गुलाबी कली व फूल आने पर सीमा -2.2°C हो जाती है।",
-          "नींबू वर्गीय में नई पत्तियां (-2.2°C) पुरानी टहनी (-3.3°C से -6.7°C) से ज़्यादा नाज़ुक होती हैं।"
+          "एक ही ठंडी रात एक अवस्था को नुकसान करती है और दूसरी बचती है।",
+          "कल्ले फूटता गेहूं -11.1°C तक सहता है, पर फूल आने पर -1.1°C खतरनाक है।",
+          "नींबू वर्गीय पेड़ों में पहले फूल, फिर नई पत्तियां व फल जल्दी जमते हैं।",
+          "नीचे शब्दकोश से सही अवस्था पहचानें ताकि चेतावनी बिल्कुल सटीक मिले।"
         ],
         "mr": [
-          "तीच थंडीची रात्र एका अवस्थेत सुरक्षित तर दुसऱ्या अवस्थेत धोकादायक असू शकते.",
-          "गव्हाची फुटवा अवस्था -11.1°C (2 तास) सहन करू शकते, पण ओंबी व फुलोरा अवस्थेत -1.1°C वर इजा होते.",
-          "सफरचंदात सिल्व्हर टिप -9.4°C सहन करते, पण बहर अवस्थेत मर्यादा -2.2°C वर येते.",
-          "लिंबूवर्गीय पिकांत नवी कोवळी पालवी (-2.2°C) पक्क्या खोडापेक्षा (-3.3°C ते -6.7°C) जास्त नाजूक असते."
+          "तीच थंड रात्र एका अवस्थेचे नुकसान करते, तर दुसऱ्या अवस्थेत पीक सुरक्षित राहते.",
+          "फुटवा गहू -11.1°C सहन करतो, पण फुलोऱ्यात -1.1°C वरच मोठा धोका असतो.",
+          "लिंबूवर्गीय झाडांत आधी फुले, मग कोवळी पालवी, नंतर फळे आणि शेवटी खोड बाधित होते.",
+          "खालील शब्दकोशातून अचूक अवस्था ओळखा जेणेकरून इशारा चुकणार नाही."
         ]
       },
       "do_tonight": {
-        "en": "Always check the growth stage in your field before running tonight's frost plan.",
-        "hi": "आज रात की योजना चलाने से पहले खेत में फसल की सही अवस्था ज़रूर देखें।",
-        "mr": "आज रात्रीचा आराखडा तपासण्यापूर्वी शेतातील पिकाची नेमकी अवस्था नक्की पहा."
+        "en": "Walk a few rows today to verify which stage or plant part shows most.",
+        "hi": "खेत की दो-तीन कतारें देखकर पक्का करें कि ज़्यादातर पौधे किस अवस्था में हैं।",
+        "mr": "आज शेतातील काही ओळी पाहून पिकाची मुख्य अवस्था नक्की कोणती ते तपासा."
       },
       "remember": {
-        "en": "Open flowers and tender new shoots are almost always the most frost-sensitive.",
-        "hi": "खुले फूल और नई कोमल कोंपलें लगभग हमेशा सबसे ज़्यादा संवेदनशील होती हैं।",
-        "mr": "उमललेली फुले आणि नवी कोवळी पालवी नेहमीच सर्वात जास्त नाजूक असतात."
+        "en": "Once wheat heads or fruit blossoms open, cold tolerance drops sharply.",
+        "hi": "बाली या फूल निकलते ही फसल की ठंड सहने की ताकत तेज़ी से घटती है।",
+        "mr": "ओंबी किंवा फुले बाहेर येताच पिकाची थंडी सहनशक्ती झपाट्याने कमी होते."
       },
       "sources": [
         {
@@ -616,103 +637,103 @@
           "url": "https://cropwatch.unl.edu/wheat-freeze-damage-2015"
         },
         {
-          "name": "MSU Extension, Critical Spring Temperatures (Apple)",
-          "url": "https://www.canr.msu.edu/apples/weather/critical-spring-temperatures"
+          "name": "TNAU Agritech Portal, Wheat Critical Stages",
+          "url": "https://agritech.tnau.ac.in/agriculture/agri_irrigationmgt_criticalstage.html"
         },
         {
-          "name": "UF/IFAS Citrus Industry, Nov 2020, Cold protection",
-          "url": "https://crec.ifas.ufl.edu/media/crecifasufledu/extension/extension-publications/2020/2020_nov_cold.pdf"
+          "name": "UGA Extension, Freeze Injury in Citrus",
+          "url": "https://fieldreport.caes.uga.edu/publications/B1589/freeze-injury-and-protection-in-georgia-citrus/"
         }
       ],
       "quiz": [
         {
           "question": {
-            "en": "In wheat, which stage has the highest frost sensitivity (-1.1°C)?",
-            "hi": "गेहूं की कौन सी अवस्था पाले के प्रति सबसे ज़्यादा संवेदनशील (-1.1°C) है?",
-            "mr": "गव्हाची कोणती अवस्था थंडीला सर्वात जास्त संवेदनशील (-1.1°C) असते?"
+            "en": "Wheat drops to -2°C for 3 hours. Field A is tillering; Field B is flowering. What happens?",
+            "hi": "गेहूं में 3 घंटे -2°C रहता है। खेत A में कल्ले हैं, खेत B में फूल। क्या होगा?",
+            "mr": "गव्हात 3 तास -2°C तापमान होते. शेत A मध्ये फुटवा आणि B मध्ये फुलोरा आहे. काय होईल?"
           },
           "options": {
             "en": [
-              "Heading and flowering",
-              "Tillering (-11.1°C)",
-              "Dry seed in storage"
+              "Flowering Field B hits Red risk while tillering Field A stays safe",
+              "Tillering Field A dies while flowering Field B stays Green",
+              "Both fields face equal risk at every stage"
             ],
             "hi": [
-              "बाली निकलना और फूल आना",
-              "कल्ले फूटने की अवस्था (-11.1°C)",
-              "गोदाम में सूखा दाना"
+              "फूल वाला खेत B लाल खतरे में है, पर कल्ले वाला A सुरक्षित रहता है",
+              "कल्ले वाला खेत A सूखता है और फूल वाला B हरा रहता है",
+              "हर अवस्था में दोनों खेतों को बराबर खतरा रहता है"
             ],
             "mr": [
-              "ओंबी व फुलोरा अवस्था",
-              "फुटवा अवस्था (-11.1°C)",
-              "गोदामातील कोरडे धान्य"
+              "फुलोऱ्यातील शेत B लाल धोक्यात येते, तर फुटव्यातील शेत A सुरक्षित राहते",
+              "फुटव्याचे शेत A खराब होते आणि फुलोऱ्याचे B हिरवे राहते",
+              "सर्व अवस्थांमध्ये दोन्ही शेतांना सारखाच धोका असतो"
             ]
           },
           "correctIndex": 0,
           "explanation": {
-            "en": "Heading and flowering wheat can be injured around -1.1°C, far warmer than tillering (-11.1°C).",
-            "hi": "बाली और फूल आने पर -1.1°C पर नुकसान हो सकता है, जबकि कल्ले फूटने पर सीमा -11.1°C है।",
-            "mr": "ओंबी व फुलोरा अवस्थेत -1.1°C वर इजा होते, तर फुटवा अवस्थेत -11.1°C मर्यादा असते."
+            "en": "Flowering limit is -1.1°C, far warmer than tillering's hardy -11.1°C limit.",
+            "hi": "फूल आने की सीमा -1.1°C है, जबकि कल्ले की अवस्था -11.1°C तक सहती है।",
+            "mr": "फुलोरा मर्यादा -1.1°C आहे, तर फुटवा अवस्था -11.1°C पर्यंत तग धरते."
           }
         },
         {
           "question": {
-            "en": "At -3.0°C, how does apple risk differ between silver tip and bloom?",
-            "hi": "-3.0°C पर सेब की सिल्वर टिप और फूल अवस्था में क्या अंतर है?",
-            "mr": "-3.0°C तापमानात सफरचंदाच्या सिल्व्हर टिप आणि बहर अवस्थेत काय फरक असतो?"
+            "en": "Which part of a citrus tree gets injured by cold fastest according to extension guides?",
+            "hi": "नींबू वर्गीय पेड़ का कौन सा हिस्सा ठंड में सबसे जल्दी खराब होता है?",
+            "mr": "लिंबूवर्गीय झाडाचा कोणता भाग थंडीत सर्वात लवकर खराब होतो?"
           },
           "options": {
             "en": [
-              "Silver tip (-9.4°C limit) is safe, while bloom (-2.2°C limit) is in danger",
-              "Both are identical",
-              "Silver tip freezes first"
+              "Open flowers first, followed by soft new leaf flush",
+              "Thick mature tree wood freezes before anything else",
+              "Hardened trunks die before new leaves"
             ],
             "hi": [
-              "सिल्वर टिप (-9.4°C सीमा) सुरक्षित है, जबकि फूल (-2.2°C सीमा) खतरे में है",
-              "दोनों बराबर हैं",
-              "सिल्वर टिप पहले जमती है"
+              "सबसे पहले खुले फूल, फिर नई कोमल पत्तियां",
+              "सबसे पहले मोटी पक्की लकड़ी जमती है",
+              "नई पत्तियों से पहले मोटा तना मरता है"
             ],
             "mr": [
-              "सिल्व्हर टिप (-9.4°C मर्यादा) सुरक्षित राहते, पण बहर (-2.2°C मर्यादा) धोक्यात येतो",
-              "दोन्ही सारख्याच असतात",
-              "सिल्व्हर टिप आधी गोठते"
+              "सर्वात आधी उमललेली फुले, त्यानंतर कोवळी नवी पालवी",
+              "सर्वात आधी पक्के जाड खोड गोठते",
+              "नव्या पानांपूर्वीच पक्के खोड मरते"
             ]
           },
           "correctIndex": 0,
           "explanation": {
-            "en": "Apple bloom reaches 10% bud kill at -2.2°C, whereas silver tip endures down to -9.4°C.",
-            "hi": "सेब के फूल -2.2°C पर प्रभावित होते हैं, जबकि सिल्वर टिप -9.4°C तक सह सकती है।",
-            "mr": "सफरचंदाचा बहर -2.2°C वर बाधित होतो, तर सिल्व्हर टिप -9.4°C पर्यंत टिकते."
+            "en": "Citrus vulnerability runs flowers > new flush > fruit > hardened wood.",
+            "hi": "खतरे का क्रम: फूल, फिर नई पत्तियां, फिर फल और सबसे बाद में पक्की लकड़ी।",
+            "mr": "धोक्याचा क्रम: फुले, मग कोवळी पालवी, फळे आणि शेवटी पक्के खोड असा आहे."
           }
         },
         {
           "question": {
-            "en": "In citrus, which part is damaged at a warmer freezing temperature?",
-            "hi": "नींबू वर्गीय फसल में कौन सा हिस्सा जल्दी ठंड से प्रभावित होता है?",
-            "mr": "लिंबूवर्गीय पिकात कोणता भाग लवकर थंडीने बाधित होतो?"
+            "en": "What should you do right before running a frost check in Crop Setup?",
+            "hi": "ऐप में फसल जांच चलाने से ठीक पहले आपको क्या करना चाहिए?",
+            "mr": "अ‍ॅपमध्ये तपासणी करण्यापूर्वी शेतात जाऊन काय पहावे?"
           },
           "options": {
             "en": [
-              "New leaf flush (-2.2°C)",
-              "Mature tree wood",
-              "Deep underground roots"
+              "Look at a few rows to pick the true stage showing in your field",
+              "Guess the earliest stage to keep results cheerful",
+              "Leave the stage blank for flowering wheat"
             ],
             "hi": [
-              "नई कोमल पत्तियां (-2.2°C)",
-              "पेड़ की पक्की टहनी",
-              "गहरी जड़ें"
+              "खेत की कुछ कतारें देखकर सही मौजूदा अवस्था चुनें",
+              "खुश रहने के लिए सबसे शुरुआती अवस्था चुन लें",
+              "फूल आते गेहूं के लिए अवस्था खाली छोड़ दें"
             ],
             "mr": [
-              "नवी कोवळी पालवी (-2.2°C)",
-              "झाडाचे पक्के खोड",
-              "खोलवरची मुळे"
+              "शेतातील काही ओळी पाहून खरी चालू अवस्था निवडावी",
+              "चांगल्या निकालासाठी कोणतीही जुनी अवस्था निवडावी",
+              "फुलोऱ्यातील गव्हासाठी अवस्था रिकामी ठेवावी"
             ]
           },
           "correctIndex": 0,
           "explanation": {
-            "en": "New leaf flush begins to suffer injury at -2.2°C, before mature wood (-3.3°C to -6.7°C).",
-            "hi": "नई पत्तियां -2.2°C पर ही प्रभावित होने लगती हैं।",
-            "mr": "नवी कोवळी पालवी -2.2°C वरच बाधित होऊ लागते."
+            "en": "Matching the exact field stage gives the true threshold from crop data.",
+            "hi": "सही अवस्था चुनने से फसल के लिए सटीक तापमान सीमा लागू होती है।",
+            "mr": "अचूक अवस्था निवडल्यास पिकासाठी नेमकी थंडीची मर्यादा वापरली जाते."
           }
         }
       ]
@@ -727,33 +748,33 @@
       },
       "points": {
         "en": [
-          "Do not cut crops the next morning—leaves may still look green before injury shows.",
-          "Extension guides advise waiting 3 to 5 days for damaged tissue to turn brown, black, or water-soaked.",
-          "Split stems or buds to check if inner growing tissue is still firm and green or white.",
-          "Wait to prune until frost risk passes; outer dead leaves shield inner buds."
+          "Do not plow or cut crops at sunrise; frozen leaves can still look green.",
+          "Wait three to five warm days so real injury shows brown or mushy patches.",
+          "Split wheat stems or scrape citrus bark lightly to check if inner wood stays green.",
+          "Avoid rushing into chemical sprays; ask your local Krishi Vigyan Kendra before deciding."
         ],
         "hi": [
-          "अगली सुबह ही फसल न काटें—असली नुकसान दिखने में समय लगता है।",
-          "विशेषज्ञ 3 से 5 दिन रुकने की सलाह देते हैं, जब खराब हिस्से भूरे या काले दिखें।",
-          "तने का सिरा या कली खोलकर देखें कि अंदर का भाग हरा/सफेद और मज़बूत है।",
-          "ठंड बीतने तक छंटाई न करें; सूखे पत्ते अंदर की कलियां बचाते हैं।"
+          "सुबह होते ही फसल न काटें; जमा हुआ पत्ता पहले हरा दिखता है।",
+          "असली नुकसान देखने के लिए 3 से 5 गर्म दिन रुकें, फिर भूरे धब्बे दिखेंगे।",
+          "गेहूं का तना खोलकर या पेड़ की छाल हल्की खुरचकर देखें कि अंदर हरा है।",
+          "जल्दबाज़ी में रासायनिक छिड़काव न करें; फैसले से पहले KVK से पूछें।"
         ],
         "mr": [
-          "दुसऱ्याच सकाळी घाईने पीक कापण्याचा किंवा उपटण्याचा निर्णय घेऊ नका—खरी इजा दिसायला वेळ लागतो.",
-          "तज्ज्ञांच्या सल्ल्यानुसार 3 ते 5 दिवस थांबा; बाधित भाग तपकिरी, काळे किंवा ओलसर पडलेले स्पष्ट दिसतात.",
-          "शेंडा किंवा कळी उघडून आतील भाग अजून हिरवा/पांढरा आणि टणक आहे का ते तपासा.",
-          "पुढील थंडीचा धोका टळेपर्यंत छाटणी करू नका; बाहेरील सुकलेली पाने पुढच्या थंडीपासून आतील कळ्यांचे रक्षण करतात."
+          "सकाळी लगेच पीक कापू किंवा नांगरू नका; गोठलेली पाने आधी हिरवीच दिसतात.",
+          "खरे नुकसान समजण्यासाठी 3 ते 5 उबदार दिवस थांबा; बाधित भाग तपकिरी होतो.",
+          "गव्हाचे खोड चिरून किंवा साल थोडी खरवडून आतील भाग हिरवा आहे का पहा.",
+          "घाईने रासायनिक फवारणी करू नका; निर्णयापूर्वी जवळच्या KVK शी बोला."
         ]
       },
       "do_tonight": {
-        "en": "If frost hit last night, note the coldest patch and wait 3 to 5 days before acting.",
-        "hi": "पाला पड़ा हो तो सबसे ठंडा हिस्सा लिखें और 3 से 5 दिन बाद जांच करें।",
-        "mr": "काल रात्री दव पडला असल्यास सर्वात थंड भाग नोंदवा आणि 3 ते 5 दिवसांनी तपासणी करून निर्णय घ्या."
+        "en": "If frost hit last night, mark the coldest spot and re-check after 3 warm days.",
+        "hi": "कल पाला पड़ा हो तो सबसे ठंडी जगह नोट करें और 3 दिन बाद जांचें।",
+        "mr": "काल दव पडला असल्यास सर्वात थंड भाग नोंदवा आणि 3 दिवसांनी पुन्हा पहा."
       },
       "remember": {
-        "en": "For serious damage, contact your local Krishi Vigyan Kendra (KVK) before making major changes.",
-        "hi": "गंभीर नुकसान पर बड़े फैसले से पहले अपने नजदीकी कृषि विज्ञान केंद्र (KVK) से पूछें।",
-        "mr": "गंभीर नुकसानीत मोठा बदल करण्यापूर्वी जवळच्या कृषी विज्ञान केंद्राचा (KVK) सल्ला घ्या."
+        "en": "For serious crop injury, contact your local Krishi Vigyan Kendra before making big changes.",
+        "hi": "गंभीर नुकसान होने पर बड़े बदलाव से पहले स्थानीय KVK से सलाह लें।",
+        "mr": "मोठ्या नुकसानीत कोणताही मोठा निर्णय घेण्यापूर्वी स्थानिक KVK चा सल्ला घ्या."
       },
       "sources": [
         {
@@ -761,240 +782,256 @@
           "url": "https://cropwatch.unl.edu/2022/premature-frost-damage-crops/"
         },
         {
-          "name": "FAO, Frost Protection: fundamentals, practice, and economics (Vol. 1)",
-          "url": "https://www.fao.org/4/y7223e/y7223e00.pdf"
-        }
-      ],
-      "quiz": [
-        {
-          "question": {
-            "en": "How long should you wait after a frost to judge full crop injury?",
-            "hi": "पाले के बाद फसल के पूरे नुकसान का सही अंदाज़ा लगाने के लिए कितने दिन रुकना चाहिए?",
-            "mr": "थंडीच्या तडाख्यानंतर पिकाचे पूर्ण नुकसान तपासण्यासाठी किती दिवस थांबावे?"
-          },
-          "options": {
-            "en": [
-              "3 to 5 days",
-              "Only 10 minutes",
-              "6 months"
-            ],
-            "hi": [
-              "3 से 5 दिन",
-              "केवल 10 मिनट",
-              "6 महीने"
-            ],
-            "mr": [
-              "3 ते 5 दिवस",
-              "फक्त 10 मिनिटे",
-              "6 महिने"
-            ]
-          },
-          "correctIndex": 0,
-          "explanation": {
-            "en": "Extension guides recommend waiting 3 to 5 days for brown or water-soaked symptoms to appear.",
-            "hi": "खराब हिस्सों के साफ दिखने के लिए 3 से 5 दिन इंतज़ार करने की सलाह दी जाती है।",
-            "mr": "नुकसान स्पष्ट दिसण्यासाठी 3 ते 5 दिवस थांबण्याचा सल्ला दिला जातो."
-          }
+          "name": "UNL CropWatch, Wheat Freeze Damage",
+          "url": "https://cropwatch.unl.edu/wheat-freeze-damage-2015"
         },
         {
-          "question": {
-            "en": "Why should you avoid pruning damaged tree branches right after one frost?",
-            "hi": "एक बार पाला पड़ने के तुरंत बाद सूखी टहनियां क्यों नहीं काटनी चाहिए?",
-            "mr": "एकाच थंडीनंतर लगेच बाधित फांद्या का छाटू नयेत?"
-          },
-          "options": {
-            "en": [
-              "Dead outer leaves buffer inner buds against another cold night",
-              "Pruning stops all rain",
-              "Branches heal in one hour"
-            ],
-            "hi": [
-              "बाहरी सूखे पत्ते अगली ठंडी रात से अंदर की कलियों को बचाते हैं",
-              "छंटाई से बारिश रुकती है",
-              "टहनियां एक घंटे में ठीक हो जाती हैं"
-            ],
-            "mr": [
-              "बाहेरील सुकलेली पाने पुढच्या थंडीपासून आतील कळ्यांचे रक्षण करतात",
-              "छाटणीमुळे पाऊस थांबतो",
-              "फांद्या एका तासात बऱ्या होतात"
-            ]
-          },
-          "correctIndex": 0,
-          "explanation": {
-            "en": "Damaged outer growth buffers inner buds and prevents tender regrowth before winter ends.",
-            "hi": "बाहरी पत्ते अगली ठंड से बचाव करते हैं और समय से पहले नई कोमल बढ़वार रोकते हैं।",
-            "mr": "बाहेरील पाने पुढच्या थंडीपासून संरक्षण देतात आणि अकाली कोवळी वाढ टाळतात."
-          }
+          "name": "UGA Extension, Freeze Injury in Citrus",
+          "url": "https://fieldreport.caes.uga.edu/publications/B1589/freeze-injury-and-protection-in-georgia-citrus/"
         },
         {
-          "question": {
-            "en": "What does a healthy inside growing point look like when split open?",
-            "hi": "सही हालत में तने या कली का अंदरूनी हिस्सा कैसा दिखता है?",
-            "mr": "निरोगी पिकाचा आतील शेंडा किंवा कळी उघडल्यावर कशी दिसते?"
-          },
-          "options": {
-            "en": [
-              "Firm and green or white",
-              "Dark brown and mushy",
-              "Dry black powder"
-            ],
-            "hi": [
-              "मज़बूत और हरा या सफेद",
-              "गहरा भूरा और पिलपिला",
-              "काला सूखा पाउडर"
-            ],
-            "mr": [
-              "टणक आणि हिरवा किंवा पांढरा",
-              "गडद तपकिरी आणि मऊसर",
-              "काळी कोरडी भुकटी"
-            ]
-          },
-          "correctIndex": 0,
-          "explanation": {
-            "en": "Healthy inner growing tissue stays firm and green or white, while dead tissue turns brown or mushy.",
-            "hi": "स्वस्थ अंदरूनी भाग मज़बूत और हरा/सफेद रहता है।",
-            "mr": "निरोगी आतील भाग टणक आणि हिरवा किंवा पांढरा राहतो."
-          }
-        }
-      ]
-    },
-    {
-      "id": "app_limits",
-      "reviewed_by_expert": false,
-      "title": {
-        "en": "What this app cannot do",
-        "hi": "यह ऐप क्या नहीं कर सकता (ईमानदार सीमाएं)",
-        "mr": "हे अ‍ॅप काय करू शकत नाही (प्रामाणिक मर्यादा)"
-      },
-      "points": {
-        "en": [
-          "Forecasts cover your wider area, not your exact field—low-lying pockets can be colder.",
-          "Most threshold numbers are reference values from outside India and still need local validation for Indian varieties.",
-          "It gives weather frost guidance only, not spray or chemical recommendations.",
-          "It is guidance only: for serious crop problems, contact your local Krishi Vigyan Kendra (KVK)."
-        ],
-        "hi": [
-          "मौसम अनुमान पूरे इलाके का होता है, ठीक आपके खेत का नहीं—निचले हिस्से ज़्यादा ठंडे हो सकते हैं।",
-          "ज़्यादातर तापमान सीमाएं भारत के बाहर के शोध से हैं और भारतीय किस्मों के लिए जांच बाकी है।",
-          "यह ऐप कोई कीटनाशक या रासायनिक दवा की मात्रा नहीं बताता।",
-          "यह केवल मार्गदर्शन है: गंभीर समस्या होने पर अपने नजदीकी कृषि विज्ञान केंद्र (KVK) से मिलें।"
-        ],
-        "mr": [
-          "हवामान अंदाज संपूर्ण भागाचा असतो, नेमक्या शेताचा नाही—सखल भाग अधिक थंड असू शकतात.",
-          "बहुतेक तापमान मर्यादा भारताबाहेरील संशोधनावर आधारित असून भारतीय वाणांसाठी पडताळणी बाकी आहे.",
-          "हे अ‍ॅप कोणतीही रासायनिक फवारणी किंवा औषधाचे प्रमाण सुचवत नाही.",
-          "ही केवळ मार्गदर्शनासाठी माहिती आहे: गंभीर समस्येसाठी जवळच्या कृषी विज्ञान केंद्राशी (KVK) संपर्क साधा."
-        ]
-      },
-      "do_tonight": {
-        "en": "Pair the app's risk check with a look at your own field and local IMD or KVK advisories.",
-        "hi": "ऐप की जानकारी के साथ अपने खेत की हालत और स्थानीय IMD या KVK सलाह भी देखें।",
-        "mr": "अ‍ॅपच्या माहितीसोबत तुमच्या शेताची प्रत्यक्ष स्थिती आणि स्थानिक IMD किंवा KVK सल्लाही पहा."
-      },
-      "remember": {
-        "en": "When required data is missing or stale, the app always shows Grey instead of guessing.",
-        "hi": "जब ज़रूरी डेटा न हो या पुराना हो, तो यह ऐप अंदाज़ा लगाने के बजाय हमेशा ग्रे दिखाता है।",
-        "mr": "आवश्यक माहिती नसल्यास किंवा जुनी असल्यास अ‍ॅप अंदाजाऐवजी नेहमी ग्रे दाखवतो."
-      },
-      "sources": [
-        {
-          "name": "IMD Gramin Krishi Mausam Seva (GKMS) Agromet Advisories",
-          "url": "https://agromet.imd.gov.in/"
-        },
-        {
-          "name": "ICAR Indian Farming, Frost Management during crop production in winter season",
+          "name": "ICAR Indian Farming, Frost Management in Winter",
           "url": "https://epubs.icar.org.in/index.php/IndFarm/article/view/54588"
         }
       ],
       "quiz": [
         {
           "question": {
-            "en": "Why should you check low-lying corners even when the forecast looks mild?",
-            "hi": "मौसम सामान्य दिखने पर भी खेत के निचले कोने क्यों देखने चाहिए?",
-            "mr": "हवामान अंदाज सौम्य असतानाही शेताचे सखल कोपरे का तपासावेत?"
+            "en": "Frost hit your field last night, yet leaves look green at 8 AM. What should you do?",
+            "hi": "कल रात पाला पड़ा, पर सुबह 8 बजे पत्ते हरे दिख रहे हैं। क्या करना चाहिए?",
+            "mr": "काल रात्री दव पडला पण सकाळी 8 वाजता पाने हिरवी दिसतात. तुम्ही काय करावे?"
           },
           "options": {
             "en": [
-              "Area forecasts can miss colder low-lying pockets",
-              "Apps always add 10°C",
-              "Low corners stay warmer"
+              "Wait 3 to 5 warm days before judging true crop damage",
+              "Cut down the entire crop before noon",
+              "Prune off all branches immediately at 8 AM"
             ],
             "hi": [
-              "इलाके का अनुमान निचले ठंडे हिस्सों को नहीं पकड़ पाता",
-              "ऐप हमेशा 10°C जोड़ता है",
-              "निचले हिस्से गर्म रहते हैं"
+              "असली नुकसान जांचने से पहले 3 से 5 गर्म दिन रुकें",
+              "दोपहर से पहले पूरी फसल काट दें",
+              "सुबह 8 बजे ही सारी डालियां छांट दें"
             ],
             "mr": [
-              "भागाच्या अंदाजात सखल थंड भाग पकडले जात नाहीत",
-              "अ‍ॅप नेहमी 10°C जोडतो",
-              "सखल भाग उबदार राहतात"
+              "खरी इजा समजण्यासाठी 3 ते 5 उबदार दिवस थांबावे",
+              "दुपारपूर्वी संपूर्ण पीक कापून टाकावे",
+              "सकाळी 8 वाजताच सर्व फांद्या छाटाव्यात"
             ]
           },
           "correctIndex": 0,
           "explanation": {
-            "en": "Forecasts represent the wider area, so low-lying fields can still get colder.",
-            "hi": "अनुमान पूरे क्षेत्र का होता है, इसलिए निचले खेत अधिक ठंडे हो सकते हैं।",
-            "mr": "अंदाज संपूर्ण भागाचा असल्यामुळे सखल शेते अधिक थंड होऊ शकतात."
+            "en": "True discoloration and limp tissue take 3 to 5 days after a freeze to show.",
+            "hi": "पाले के 3 से 5 दिन बाद ही खराब हिस्सों का रंग और नुकसान साफ़ दिखता है।",
+            "mr": "थंडीनंतर 3 ते 5 दिवसांनी बाधित भागाचा रंग व खरी इजा स्पष्ट दिसते."
           }
         },
         {
           "question": {
-            "en": "What is true about most crop thresholds in this app?",
-            "hi": "इस ऐप की ज़्यादातर फसल सीमाओं के बारे में क्या सच है?",
-            "mr": "या अ‍ॅपमधील बहुतेक पीक मर्यादांबाबत काय खरे आहे?"
+            "en": "After a few warm days, how can you test if a wheat stem or citrus branch survived?",
+            "hi": "कुछ दिन बाद गेहूं का तना या नींबू की डाली बची है या नहीं, कैसे जांचें?",
+            "mr": "काही उबदार दिवसांनी गव्हाचे खोड किंवा झाडाची फांदी जिवंत आहे का कसे तपासावे?"
           },
           "options": {
             "en": [
-              "They are reference values pending validation for Indian varieties",
-              "They replace all KVK experts",
-              "They are random guesses"
+              "Split a stem or scrape bark lightly to see firm green tissue",
+              "Spray random chemicals right away",
+              "Check only whether outer leaves feel dry"
             ],
             "hi": [
-              "ये संदर्भ मान हैं, भारतीय किस्मों के लिए जांच बाकी है",
-              "ये सभी KVK विशेषज्ञों की जगह लेते हैं",
-              "ये मनमाने अंदाज़े हैं"
+              "तना खोलकर या छाल हल्की खुरचकर अंदर हरा मज़बूत हिस्सा देखें",
+              "तुरंत बिना पूछे कोई भी दवा छिड़क दें",
+              "केवल बाहरी सूखे पत्ते छूकर मान लें"
             ],
             "mr": [
-              "त्या संदर्भ किंमती असून भारतीय वाणांसाठी पडताळणी बाकी आहे",
-              "त्या सर्व KVK तज्ज्ञांची जागा घेतात",
-              "ते अंदाजे आकडे आहेत"
+              "खोड चिरून किंवा साल थोडी खरवडून आतील हिरवा टणक भाग पहावा",
+              "लगेच कोणत्याही रसायनाची फवारणी करावी",
+              "फक्त बाहेरील सुकलेली पाने पाहून ठरवावे"
             ]
           },
           "correctIndex": 0,
           "explanation": {
-            "en": "The thresholds are published reference values pending local ICAR/KVK validation.",
-            "hi": "ये प्रकाशित संदर्भ मान हैं जिनकी स्थानीय स्तर पर पुष्टि बाकी है।",
-            "mr": "या प्रकाशित संदर्भ किंमती असून स्थानिक पडताळणी बाकी आहे."
+            "en": "Live inner heads stay firm green/yellow-green, while dead wood turns brown.",
+            "hi": "जीवित अंदरूनी भाग हरा और मज़बूत दिखता है, जबकि मृत हिस्सा भूरा पड़ जाता है।",
+            "mr": "जिवंत आतील भाग टणक हिरवा राहतो, तर मृत भाग तपकिरी होतो."
           }
         },
         {
           "question": {
-            "en": "Who should you contact for serious crop frost problems?",
-            "hi": "फसल में गंभीर पाला समस्या होने पर किससे संपर्क करना चाहिए?",
-            "mr": "पिकाचे गंभीर नुकसान झाल्यास कोणाशी संपर्क साधावा?"
+            "en": "Your field looks badly damaged after 4 days. Who should you consult first?",
+            "hi": "4 दिन बाद खेत में बड़ा नुकसान दिखे, तो सबसे पहले किससे सलाह लेनी चाहिए?",
+            "mr": "4 दिवसांनी शेतात मोठे नुकसान दिसल्यास सर्वात आधी कोणाचा सल्ला घ्यावा?"
           },
           "options": {
             "en": [
               "Your local Krishi Vigyan Kendra (KVK)",
-              "A random social media page",
-              "Wait until next year"
+              "Unverified rumors on social media",
+              "Wait until next season without checking"
             ],
             "hi": [
-              "अपने नजदीकी कृषि विज्ञान केंद्र (KVK)",
-              "किसी अनजान सोशल मीडिया पेज से",
-              "अगले साल तक रुकें"
+              "अपना नजदीकी कृषि विज्ञान केंद्र (KVK)",
+              "सोशल मीडिया की अनजान अफवाहें",
+              "बिना जांचे अगले मौसम तक रुकें"
             ],
             "mr": [
-              "जवळच्या कृषी विज्ञान केंद्राशी (KVK)",
-              "अनोळखी सोशल मीडिया पेजशी",
-              "पुढच्या वर्षापर्यंत थांबावे"
+              "जवळचे कृषी विज्ञान केंद्र (KVK)",
+              "सोशल मीडियावरील अफवा",
+              "न तपासता पुढील हंगामापर्यंत थांबावे"
             ]
           },
           "correctIndex": 0,
           "explanation": {
-            "en": "Local KVK scientists give verified advice suited to your variety and district.",
-            "hi": "स्थानीय KVK वैज्ञानिक आपकी किस्म और जिले के अनुसार सही सलाह देते हैं।",
-            "mr": "स्थानिक KVK तज्ज्ञ तुमच्या वाणाप्रमाणे व जिल्ह्याप्रमाणे योग्य सल्ला देतात."
+            "en": "Local KVK specialists can inspect field recovery and guide next crop decisions.",
+            "hi": "स्थानीय KVK वैज्ञानिक आपकी फसल देखकर आगे का सही मार्गदर्शन दे सकते हैं।",
+            "mr": "स्थानिक KVK तज्ज्ञ पिकाची पाहणी करून पुढील योग्य सल्ला देऊ शकतात."
+          }
+        }
+      ]
+    },
+    {
+      "id": "forecast_vs_field",
+      "reviewed_by_expert": false,
+      "title": {
+        "en": "Tonight's forecast and your field",
+        "hi": "आज रात का मौसम अनुमान और आपका खेत",
+        "mr": "आज रात्रीचा हवामान अंदाज आणि तुमचे शेत"
+      },
+      "points": {
+        "en": [
+          "A district forecast describes a wide area, not one exact acre.",
+          "Weather stations measure air at shelter height, while low leaves cool below shelter air.",
+          "Cold air flows into low valleys and corners, creating colder pockets inside your farm.",
+          "Pair this app with your own field check and local IMD or KVK advisories."
+        ],
+        "hi": [
+          "जिले का मौसम अनुमान बड़े इलाके का होता है, किसी एक खेत का नहीं।",
+          "मौसम केंद्र ज़मीन से ऊपर नापता है, पर नीचे के पत्ते ज़्यादा ठंडे होते हैं।",
+          "निचले हिस्सों में ठंडी हवा भरती है, जिससे खेत ज़्यादा ठंडा होता है।",
+          "ऐप के साथ अपने खेत और स्थानीय IMD या KVK सलाह भी ज़रूर देखें।"
+        ],
+        "mr": [
+          "जिल्ह्याचा अंदाज मोठ्या भागासाठी असतो, एखाद्या नेमक्या शेतासाठी नाही.",
+          "हवामान केंद्र उंचीवर तापमान मोजते, पण जमिनीलगतची पाने अधिक थंड असतात.",
+          "सखल कोपऱ्यात थंड हवा साचल्याने शेत अंदाजापेक्षा जास्त थंड असू शकते.",
+          "अ‍ॅपसोबत शेताची प्रत्यक्ष पाहणी आणि स्थानिक IMD किंवा KVK सल्ला नक्की पहा."
+        ]
+      },
+      "do_tonight": {
+        "en": "If your lowest field sits just 1°C or 2°C above danger, treat tonight cautiously.",
+        "hi": "यदि आपका निचला खेत खतरे से सिर्फ 1°C-2°C ऊपर दिखे, तो सावधान रहें।",
+        "mr": "तुमचे सखल शेत धोक्यापेक्षा फक्त 1°C-2°C वर दिसल्यास आज रात्री सावध रहा."
+      },
+      "remember": {
+        "en": "This is a forecast, not a guarantee; check local IMD and KVK updates.",
+        "hi": "यह मौसम अनुमान है, गारंटी नहीं; स्थानीय IMD और KVK जानकारी भी देखें।",
+        "mr": "हा हवामान अंदाज आहे, हमी नाही; स्थानिक IMD व KVK सल्लाही पहा."
+      },
+      "sources": [
+        {
+          "name": "FAO, Frost Protection Fundamentals (Ch. 1)",
+          "url": "https://www.fao.org/4/y7223e/y7223e07.htm"
+        },
+        {
+          "name": "FAO, Recommended Methods of Frost Protection (Ch. 2)",
+          "url": "https://www.fao.org/4/y7223e/y7223e08.htm"
+        },
+        {
+          "name": "FAO, Active Protection Methods (Ch. 7)",
+          "url": "https://www.fao.org/4/y7223e/y7223e0d.htm"
+        },
+        {
+          "name": "IMD Gramin Krishi Mausam Seva (GKMS) Agro Advisory",
+          "url": "https://agromet.imd.gov.in/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "The forecast says 2°C for your block, yet your low plot drops near 0°C. Why?",
+            "hi": "इलाके का अनुमान 2°C बताता है, फिर भी आपका निचला खेत 0°C कैसे पहुंचा?",
+            "mr": "भागाचा अंदाज 2°C असतानाही तुमचे सखल शेत 0°C पर्यंत का गेले?"
+          },
+          "options": {
+            "en": [
+              "Area forecasts miss cold pockets where dense air drains downhill",
+              "Weather forecasts always add 5°C by mistake",
+              "Higher hills are always colder than hollows"
+            ],
+            "hi": [
+              "बड़े इलाके के अनुमान में निचले ठंडे हिस्से नहीं दिखते",
+              "मौसम अनुमान हमेशा गलती से 5°C जोड़ता है",
+              "ऊंची पहाड़ी हमेशा गड्ढे से ज़्यादा ठंडी होती है"
+            ],
+            "mr": [
+              "मोठ्या भागाच्या अंदाजात सखल थंड भाग पकडले जात नाहीत",
+              "हवामान अंदाज नेहमी चुकीने 5°C जास्त दाखवतो",
+              "उंच भाग नेहमी सखल भागापेक्षा थंड असतो"
+            ]
+          },
+          "correctIndex": 0,
+          "explanation": {
+            "en": "Forecasts cover a wide grid, whereas cold air pools inside low spots.",
+            "hi": "अनुमान बड़े क्षेत्र का होता है, जबकि ठंडी हवा निचले खेतों में भरती है।",
+            "mr": "अंदाज मोठ्या क्षेत्राचा असतो, तर थंड हवा सखल भागात साचून राहते."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can leaf surfaces near the ground be colder than a weather shelter thermometer?",
+            "hi": "ज़मीन के पास की पत्तियां मौसम केंद्र के थर्मामीटर से ज़्यादा ठंडी क्यों हो सकती हैं?",
+            "mr": "जमिनीजवळील पाने हवामान केंद्राच्या तापमानापेक्षा जास्त थंड का असू शकतात?"
+          },
+          "options": {
+            "en": [
+              "Weather stations sit above crop level where air is slightly warmer",
+              "Leaves create ice inside at 15°C",
+              "Thermometers are buried deep underground"
+            ],
+            "hi": [
+              "मौसम केंद्र फसल से ऊपर होते हैं जहां हवा थोड़ी गर्म होती है",
+              "पत्तियां 15°C पर भी बर्फ बनाती हैं",
+              "थर्मामीटर ज़मीन के बहुत नीचे गाड़े जाते हैं"
+            ],
+            "mr": [
+              "हवामान केंद्रे पिकापेक्षा उंच असतात जिथे हवा थोडी उबदार असते",
+              "पाने 15°C वरही बर्फ तयार करतात",
+              "तापमापक जमिनीखाली गाडलेला असतो"
+            ]
+          },
+          "correctIndex": 0,
+          "explanation": {
+            "en": "On clear calm nights, air cools sharpest right next to soil and crop leaves.",
+            "hi": "शांत साफ रात में सबसे अधिक ठंडक ज़मीन और पत्तों के ठीक पास होती है।",
+            "mr": "शांत निरभ्र रात्री सर्वात जास्त थंडावा जमीन आणि पानांजवळ असतो."
+          }
+        },
+        {
+          "question": {
+            "en": "Along with this app's forecast check, what should a farmer also review?",
+            "hi": "इस ऐप की जांच के साथ किसान को और क्या देखना चाहिए?",
+            "mr": "या अ‍ॅपच्या तपासणीसोबत शेतकऱ्याने आणखी काय पहावे?"
+          },
+          "options": {
+            "en": [
+              "Local IMD Agromet or KVK advisories and your own lowest patch",
+              "Only last summer's rain total",
+              "Nothing else, because forecasts are a 100% guarantee"
+            ],
+            "hi": [
+              "स्थानीय IMD या KVK सलाह और अपने खेत का सबसे निचला हिस्सा",
+              "केवल पिछली गर्मी की बारिश का आंकड़ा",
+              "कुछ नहीं, क्योंकि मौसम अनुमान 100% गारंटी है"
+            ],
+            "mr": [
+              "स्थानिक IMD किंवा KVK सल्ला आणि तुमच्या शेतातील सखल भाग",
+              "फक्त गेल्या उन्हाळ्यातील पावसाची नोंद",
+              "इतर काहीही नाही, कारण अंदाज 100% हमी असतो"
+            ]
+          },
+          "correctIndex": 0,
+          "explanation": {
+            "en": "Forecasts are guidance only; pair them with IMD/KVK updates and field inspection.",
+            "hi": "अनुमान मार्गदर्शन हैं; इन्हें स्थानीय सलाह और खेत जांच के साथ इस्तेमाल करें।",
+            "mr": "अंदाज हे मार्गदर्शन आहे; ते स्थानिक सल्ला आणि शेताच्या पाहणीसह वापरावे."
           }
         }
       ]

@@ -198,5 +198,7 @@
   "glossary_below": "से नीचे",
   "glossary_bud_kill_10": "10% कली नुकसान",
   "glossary_bud_kill_90": "90% कली नुकसान",
-  "glossary_extreme_word": "गंभीर"
+  "glossary_extreme_word": "गंभीर",
+  "lesson_related_glossary": "शब्दकोश में अवस्था के शब्द देखें",
+  "forecast_honest_note": "यह एक पूर्वानुमान है, गारंटी नहीं। ग्रे का मतलब डेटा पूरा न होना है, सुरक्षित होना नहीं। अपने स्थानीय KVK या IMD सलाह से ज़रूर जांचें।"
 }

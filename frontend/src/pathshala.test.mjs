@@ -54,6 +54,29 @@ test("every lesson, quiz question, and glossary term has en, hi, mr text and req
   assert.equal(Array.isArray(content.lessons), true);
   assert.equal(content.lessons.length, 7);
 
+  const expectedLessonIds = [
+    "what_is_frost",
+    "radiation_frost",
+    "reading_colors",
+    "tonight_actions",
+    "sensitive_stages",
+    "after_frost",
+    "forecast_vs_field",
+  ];
+  assert.deepEqual(
+    content.lessons.map((l) => l.id),
+    expectedLessonIds
+  );
+  assert.equal(
+    content.lessons.some(
+      (l) =>
+        l.id === "app_limits" ||
+        String(l.title?.en || "").toLowerCase().includes("what this app cannot do")
+    ),
+    false,
+    "Old 'What this app cannot do' lesson must be removed"
+  );
+
   for (const lesson of content.lessons) {
     assert.ok(lesson.id, "lesson missing id");
     assert.equal(lesson.reviewed_by_expert, false);
@@ -71,6 +94,16 @@ test("every lesson, quiz question, and glossary term has en, hi, mr text and req
       );
       for (const pt of lesson.points[lang]) {
         assert.ok(String(pt).trim(), `${lesson.id} empty point in ${lang}`);
+        const sentences = String(pt)
+          .split(/[.।]+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        for (const s of sentences) {
+          assert.ok(
+            countWords(s) <= 15,
+            `${lesson.id} (${lang}) point sentence exceeds 15 words (${countWords(s)}): ${s}`
+          );
+        }
       }
       assert.ok(
         lesson.do_tonight?.[lang]?.trim(),
@@ -159,6 +192,8 @@ test("every lesson, quiz question, and glossary term has en, hi, mr text and req
     "glossary_local_name",
     "glossary_danger_label",
     "glossary_non_india_tag",
+    "lesson_related_glossary",
+    "forecast_honest_note",
   ];
   for (const key of requiredGlossaryKeys) {
     assert.ok(i18nEn[key]?.trim(), `en.json missing ${key}`);
@@ -169,6 +204,18 @@ test("every lesson, quiz question, and glossary term has en, hi, mr text and req
     i18nEn.glossary_danger_label,
     "Danger temperature used by this app (from the crop data)"
   );
+  assert.equal(
+    i18nEn.forecast_honest_note,
+    "This is a forecast, not a guarantee. Grey means not enough data, not safe. Check with your local KVK or IMD advisory."
+  );
+
+  // Confirm Lesson 5 links only to real glossary entries.
+  const glossaryIds = new Set(content.glossary.map((g) => g.id));
+  const stageLesson = content.lessons.find((l) => l.id === "sensitive_stages");
+  assert.ok(Array.isArray(stageLesson?.related_glossary_ids) && stageLesson.related_glossary_ids.length > 0);
+  for (const gid of stageLesson.related_glossary_ids) {
+    assert.ok(glossaryIds.has(gid), `sensitive_stages unknown glossary link ${gid}`);
+  }
 });
 
 test("every lesson and glossary entry has at least one source with a URL", () => {
@@ -350,11 +397,13 @@ test("Learn link, glossary '?' help, runtime danger lookup, and store never chan
   const bootsMatches = filterGlossary(content.glossary, "swollen", "en");
   assert.ok(bootsMatches.some((g) => g.id === "boot"));
 
-  // Confirm FrostPlan Learn link only calls onOpenLesson and CropSetup '?' only opens glossary modal.
+  // Confirm FrostPlan & Learn show the forecast honest note, Learn link only calls onOpenLesson,
+  // and CropSetup '?' only opens the glossary modal without altering risk color.
   const frostPlanSrc = fs.readFileSync(
     path.join(HERE, "pages", "FrostPlan.jsx"),
     "utf8"
   );
+  assert.match(frostPlanSrc, /t\.forecast_honest_note/);
   assert.match(frostPlanSrc, /getLessonIdForResult\(status\)\s*&&\s*onOpenLesson/);
   assert.match(
     frostPlanSrc,
@@ -370,5 +419,6 @@ test("Learn link, glossary '?' help, runtime danger lookup, and store never chan
   assert.match(cropSetupSrc, /<GlossaryCardBody/);
 
   const learnSrc = fs.readFileSync(path.join(HERE, "pages", "Learn.jsx"), "utf8");
+  assert.match(learnSrc, /t\.forecast_honest_note/);
   assert.match(learnSrc, /<GlossaryCardBody/);
 });
