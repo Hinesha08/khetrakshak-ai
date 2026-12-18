@@ -187,5 +187,16 @@
   "glossary_search_label": "पीक किंवा अवस्थेचे नाव शोधा",
   "glossary_search_placeholder": "उदा. फुलोरा, फुटवा, नवी पालवी...",
   "glossary_no_results": "जुळणारा शब्द सापडला नाही.",
-  "glossary_term_help": "अर्थ पहा"
+  "glossary_term_help": "अर्थ पहा",
+  "glossary_what_it_means": "याचा अर्थ",
+  "glossary_what_you_see": "शेतात काय दिसते",
+  "glossary_why_cold_matters": "आता थंडी का महत्त्वाची आहे",
+  "glossary_local_name": "प्रचलित नाव",
+  "glossary_danger_label": "या अ‍ॅपमधील धोक्याचे तापमान (पीक माहितीनुसार)",
+  "glossary_non_india_tag": "भारताबाहेरील संदर्भ स्रोतावरून",
+  "glossary_hours_unit": "तास",
+  "glossary_below": "खाली",
+  "glossary_bud_kill_10": "10% कळी नुकसान",
+  "glossary_bud_kill_90": "90% कळी नुकसान",
+  "glossary_extreme_word": "तीव्र"
 }

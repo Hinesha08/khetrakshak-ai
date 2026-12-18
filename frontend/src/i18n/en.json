@@ -186,5 +186,16 @@
   "glossary_search_label": "Search stage or crop terms",
   "glossary_search_placeholder": "Type flowering, tillering, new flush...",
   "glossary_no_results": "No matching term found.",
-  "glossary_term_help": "Explain term"
+  "glossary_term_help": "Explain term",
+  "glossary_what_it_means": "What it means",
+  "glossary_what_you_see": "What you see in the field",
+  "glossary_why_cold_matters": "Why cold matters now",
+  "glossary_local_name": "Local name",
+  "glossary_danger_label": "Danger temperature used by this app (from the crop data)",
+  "glossary_non_india_tag": "Reference source from outside India",
+  "glossary_hours_unit": "hrs",
+  "glossary_below": "below",
+  "glossary_bud_kill_10": "10% bud kill",
+  "glossary_bud_kill_90": "90% bud kill",
+  "glossary_extreme_word": "extreme"
 }

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { DISTRICTS } from "../config";
 import pathshalaData from "../data/pathshala_content.json";
+import GlossaryCardBody from "../components/GlossaryCardBody";
 import {
   CropIcon,
   IconAlert,
@@ -458,10 +459,11 @@ export default function CropSetup({
                 <h3 className="panel-title">
                   {glossaryEntry.term?.[language] || glossaryEntry.term?.en}
                 </h3>
-                <p className="panel-body">
-                  {glossaryEntry.definition?.[language] ||
-                    glossaryEntry.definition?.en}
-                </p>
+                <GlossaryCardBody
+                  entry={glossaryEntry}
+                  language={language}
+                  t={t}
+                />
               </div>
               <button
                 type="button"

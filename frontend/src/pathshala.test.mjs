@@ -5,6 +5,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import {
   filterGlossary,
+  getGlossaryDangerInfo,
   getLessonIdForResult,
   loadPathshalaProgress,
   resetMemoryProgress,
@@ -26,6 +27,15 @@ const sharedContent = JSON.parse(
 );
 const thresholds = JSON.parse(
   fs.readFileSync(path.join(REPO_ROOT, "data", "crop_thresholds.json"), "utf8")
+);
+const i18nEn = JSON.parse(
+  fs.readFileSync(path.join(HERE, "i18n", "en.json"), "utf8")
+);
+const i18nHi = JSON.parse(
+  fs.readFileSync(path.join(HERE, "i18n", "hi.json"), "utf8")
+);
+const i18nMr = JSON.parse(
+  fs.readFileSync(path.join(HERE, "i18n", "mr.json"), "utf8")
 );
 
 function countWords(text) {
@@ -99,14 +109,66 @@ test("every lesson, quiz question, and glossary term has en, hi, mr text and req
   assert.ok(content.glossary.length > 0);
   for (const entry of content.glossary) {
     assert.ok(entry.id, "glossary entry missing id");
+    assert.ok(
+      entry.source_region === "India" || entry.source_region === "non-India",
+      `${entry.id} missing valid source_region`
+    );
+
     for (const lang of LANGS) {
       assert.ok(entry.term?.[lang]?.trim(), `${entry.id} missing term.${lang}`);
       assert.ok(
-        entry.definition?.[lang]?.trim(),
-        `${entry.id} missing definition.${lang}`
+        entry.what_it_means?.[lang]?.trim(),
+        `${entry.id} missing what_it_means.${lang}`
       );
+      assert.ok(
+        entry.what_you_see?.[lang]?.trim(),
+        `${entry.id} missing what_you_see.${lang}`
+      );
+
+      if (entry.why_cold_matters) {
+        assert.ok(
+          entry.why_cold_matters?.[lang]?.trim(),
+          `${entry.id} missing why_cold_matters.${lang}`
+        );
+      }
+
+      // Max 15 words per sentence in plain glossary explanations.
+      for (const field of ["what_it_means", "what_you_see", "why_cold_matters"]) {
+        const text = entry[field]?.[lang];
+        if (!text) continue;
+        const sentences = String(text)
+          .split(/[.।]+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        for (const s of sentences) {
+          const words = countWords(s);
+          assert.ok(
+            words <= 15,
+            `${entry.id}.${field}.${lang} sentence exceeds 15 words (${words}): ${s}`
+          );
+        }
+      }
     }
   }
+
+  // Ensure glossary UI labels exist in en, hi, mr.
+  const requiredGlossaryKeys = [
+    "glossary_what_it_means",
+    "glossary_what_you_see",
+    "glossary_why_cold_matters",
+    "glossary_local_name",
+    "glossary_danger_label",
+    "glossary_non_india_tag",
+  ];
+  for (const key of requiredGlossaryKeys) {
+    assert.ok(i18nEn[key]?.trim(), `en.json missing ${key}`);
+    assert.ok(i18nHi[key]?.trim(), `hi.json missing ${key}`);
+    assert.ok(i18nMr[key]?.trim(), `mr.json missing ${key}`);
+  }
+  assert.equal(
+    i18nEn.glossary_danger_label,
+    "Danger temperature used by this app (from the crop data)"
+  );
 });
 
 test("every lesson and glossary entry has at least one source with a URL", () => {
@@ -125,6 +187,27 @@ test("every lesson and glossary entry has at least one source with a URL", () =>
     for (const src of entry.sources) {
       assert.ok(src.name?.trim(), `${entry.id} source missing name`);
       assert.match(src.url || "", /^https?:\/\/.+/, `${entry.id} source missing URL`);
+    }
+  }
+});
+
+test("no temperature digits appear inside glossary explanation text", () => {
+  for (const entry of content.glossary) {
+    for (const lang of LANGS) {
+      for (const field of [
+        "term",
+        "what_it_means",
+        "what_you_see",
+        "why_cold_matters",
+      ]) {
+        const val = entry[field]?.[lang];
+        if (!val) continue;
+        assert.equal(
+          /\d|°/.test(val),
+          false,
+          `Unexpected digit or degree symbol in glossary ${entry.id}.${field}.${lang}: ${val}`
+        );
+      }
     }
   }
 });
@@ -189,7 +272,12 @@ test("no forbidden pesticide, dose, or chemical measurement terms appear in any 
   }
   for (const entry of content.glossary) {
     for (const lang of LANGS) {
-      allStrings.push(entry.term[lang], entry.definition[lang]);
+      allStrings.push(
+        entry.term[lang],
+        entry.what_it_means[lang],
+        entry.what_you_see[lang],
+        entry.why_cold_matters?.[lang] || ""
+      );
     }
   }
 
@@ -223,12 +311,29 @@ test("every active crop and stage/part/category term in crop_thresholds.json has
   }
 });
 
-test("Learn link, glossary '?' help, and Pathshala store never change or decide risk color", () => {
+test("Learn link, glossary '?' help, runtime danger lookup, and store never change risk color", () => {
   // getLessonIdForResult only maps a status to a lesson ID (never returns or mutates a status).
   assert.equal(getLessonIdForResult("red"), "tonight_actions");
   assert.equal(getLessonIdForResult("yellow"), "reading_colors");
   assert.equal(getLessonIdForResult("green"), null);
   assert.equal(getLessonIdForResult("grey"), null);
+
+  // Runtime danger threshold reads directly from crop_thresholds.json.
+  assert.equal(
+    getGlossaryDangerInfo("flowering", thresholds, i18nEn),
+    "-1.1°C (2 hrs)"
+  );
+  assert.equal(
+    getGlossaryDangerInfo("bloom", thresholds, i18nEn),
+    "10% bud kill: -2.2°C | 90% bud kill: -3.9°C (0.5 hrs)"
+  );
+  assert.equal(
+    getGlossaryDangerInfo("flowers", thresholds, i18nEn),
+    i18nEn.setup_needs_expert_review
+  );
+  assert.ok(
+    getGlossaryDangerInfo("potato", thresholds, i18nEn).includes("0°C")
+  );
 
   // Quiz score persistence works in-memory when localStorage is absent.
   resetMemoryProgress();
@@ -242,6 +347,8 @@ test("Learn link, glossary '?' help, and Pathshala store never change or decide 
   // Glossary search matches localized terms without altering thresholds.
   const floweringMatches = filterGlossary(content.glossary, "flowering", "en");
   assert.ok(floweringMatches.some((g) => g.id === "flowering"));
+  const bootsMatches = filterGlossary(content.glossary, "swollen", "en");
+  assert.ok(bootsMatches.some((g) => g.id === "boot"));
 
   // Confirm FrostPlan Learn link only calls onOpenLesson and CropSetup '?' only opens glossary modal.
   const frostPlanSrc = fs.readFileSync(
@@ -249,7 +356,10 @@ test("Learn link, glossary '?' help, and Pathshala store never change or decide 
     "utf8"
   );
   assert.match(frostPlanSrc, /getLessonIdForResult\(status\)\s*&&\s*onOpenLesson/);
-  assert.match(frostPlanSrc, /onClick=\{\(\)\s*=>\s*onOpenLesson\(getLessonIdForResult\(status\)\)\}/);
+  assert.match(
+    frostPlanSrc,
+    /onClick=\{\(\)\s*=>\s*onOpenLesson\(getLessonIdForResult\(status\)\)\}/
+  );
 
   const cropSetupSrc = fs.readFileSync(
     path.join(HERE, "pages", "CropSetup.jsx"),
@@ -257,4 +367,8 @@ test("Learn link, glossary '?' help, and Pathshala store never change or decide 
   );
   assert.match(cropSetupSrc, /className="stage-help-btn"/);
   assert.match(cropSetupSrc, /onClick=\{\(\)\s*=>\s*setGlossaryTermId\(stage\.id\)\}/);
+  assert.match(cropSetupSrc, /<GlossaryCardBody/);
+
+  const learnSrc = fs.readFileSync(path.join(HERE, "pages", "Learn.jsx"), "utf8");
+  assert.match(learnSrc, /<GlossaryCardBody/);
 });

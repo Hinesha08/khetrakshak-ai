@@ -9,6 +9,7 @@ import {
   IconSprout,
 } from "../components/Icons";
 import pathshalaData from "../data/pathshala_content.json";
+import GlossaryCardBody from "../components/GlossaryCardBody";
 import {
   filterGlossary,
   loadPathshalaProgress,
@@ -319,13 +320,11 @@ export default function Learn({
             <div className="glossary-list">
               {filteredGlossary.map((entry) => {
                 const termText = entry.term?.[language] || entry.term?.en;
-                const defText =
-                  entry.definition?.[language] || entry.definition?.en;
                 const src = entry.sources?.[0];
                 return (
                   <article key={entry.id} className="light-frost-panel glossary-card">
                     <h3 className="light-panel__title">{termText}</h3>
-                    <p className="light-panel__body">{defText}</p>
+                    <GlossaryCardBody entry={entry} language={language} t={t} />
                     {src && (
                       <a
                         className="glossary-card__src"

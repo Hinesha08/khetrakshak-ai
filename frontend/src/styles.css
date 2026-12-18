@@ -1490,6 +1490,46 @@ summary:focus-visible,
   padding: 14px;
 }
 
+.glossary-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.glossary-detail-line {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.4;
+}
+
+.glossary-danger-box {
+  margin-top: 4px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(123, 216, 255, 0.16);
+  border: 1px solid rgba(15, 61, 76, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.glossary-danger-box__label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.glossary-danger-box__val {
+  font-size: 0.98rem;
+}
+
+.glossary-region-note {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  opacity: 0.78;
+}
+
 .glossary-card__src {
   display: inline-block;
   margin-top: 6px;
