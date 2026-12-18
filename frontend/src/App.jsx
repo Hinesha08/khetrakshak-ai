@@ -163,6 +163,7 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [serverError, setServerError] = useState(null); // null | "timeout" | "http" | "unreachable"
   const [hasAnimatedTemp, setHasAnimatedTemp] = useState(false);
+  const [activeLessonId, setActiveLessonId] = useState(null);
 
   // NOTE: Hindi and Marathi translations must be reviewed by a native speaker before the demo.
   const t = TRANSLATIONS[language] || TRANSLATIONS.en;
@@ -329,6 +330,7 @@ export default function App() {
           <CropSetup
             thresholdsData={catalog}
             mode={mode}
+            language={language}
             cropsFallbackNotice={cropsFallbackNotice}
             selection={selection}
             onChangeSelection={setSelection}
@@ -350,12 +352,22 @@ export default function App() {
             onRetryRequest={() => runLiveRequest(selection)}
             onRetrySetup={() => setPage("setup")}
             onSwitchToDemo={() => handleSwitchMode("demo")}
+            onOpenLesson={(lessonId) => {
+              setActiveLessonId(lessonId);
+              setPage("learn");
+            }}
             t={t}
           />
         )}
 
         {page === "learn" && (
-          <Learn onBackHome={() => setPage("home")} t={t} />
+          <Learn
+            language={language}
+            initialLessonId={activeLessonId}
+            onClearInitialLesson={() => setActiveLessonId(null)}
+            onBackHome={() => setPage("home")}
+            t={t}
+          />
         )}
 
         {page === "about" && (

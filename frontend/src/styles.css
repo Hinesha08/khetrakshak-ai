@@ -780,6 +780,34 @@ summary:focus-visible,
   opacity: 0.85;
 }
 
+.stage-chip-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.stage-help-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: rgba(232, 246, 255, 0.1);
+  color: var(--frost-cyan);
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.glossary-modal-src {
+  margin: 12px 0 0;
+  font-size: 0.88rem;
+}
+
+.glossary-modal-src a {
+  color: var(--frost-cyan);
+}
+
 .step-nav {
   margin-top: 16px;
   display: flex;
@@ -1230,6 +1258,245 @@ summary:focus-visible,
   .cost-inputs-row {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+/* Kisan Pathshala: Lessons, Quiz, Glossary */
+.pathshala-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lesson-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  color: var(--frost);
+  cursor: pointer;
+  min-height: 68px;
+}
+
+.lesson-card__num {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--frost-cyan);
+  color: var(--ink-dark);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lesson-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 2px;
+}
+
+.lesson-card__title {
+  font-weight: 700;
+  font-size: 1.04rem;
+}
+
+.lesson-card__meta {
+  font-size: 0.86rem;
+  color: rgba(232, 246, 255, 0.78);
+}
+
+.lesson-done-pill {
+  color: var(--risk-green);
+  display: inline-flex;
+}
+
+.lesson-detail__top {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.review-pill {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 200, 61, 0.16);
+  border: 1px solid rgba(255, 200, 61, 0.45);
+  color: #ffe394;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.lesson-points {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+.lesson-points li {
+  margin-bottom: 6px;
+}
+
+.lesson-callout {
+  padding: 10px 12px;
+  border-radius: 12px;
+  margin-top: 8px;
+  font-size: 0.96rem;
+}
+
+.lesson-callout--action {
+  background: rgba(123, 216, 255, 0.14);
+  border: 1px solid rgba(123, 216, 255, 0.35);
+}
+
+.lesson-callout--remember {
+  background: rgba(233, 185, 73, 0.14);
+  border: 1px solid rgba(233, 185, 73, 0.35);
+}
+
+.lesson-sources {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(232, 246, 255, 0.16);
+  font-size: 0.88rem;
+}
+
+.lesson-sources__label {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.lesson-sources ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.lesson-sources a {
+  color: var(--frost-cyan);
+  word-break: break-word;
+}
+
+.quiz-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.quiz-item__q {
+  margin: 0 0 8px;
+  font-weight: 700;
+  color: var(--ink-dark);
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quiz-opt {
+  min-height: 44px;
+  padding: 8px 12px;
+  text-align: left;
+  border-radius: 10px;
+  border: 1.5px solid rgba(14, 27, 46, 0.22);
+  background: #ffffff;
+  color: var(--ink-dark);
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quiz-opt--selected {
+  border-color: var(--dusk-teal);
+  background: rgba(123, 216, 255, 0.28);
+}
+
+.quiz-opt--correct {
+  border-color: #1f7a53;
+  background: rgba(52, 178, 123, 0.25);
+}
+
+.quiz-opt--wrong {
+  border-color: #b52b30;
+  background: rgba(229, 72, 77, 0.2);
+}
+
+.quiz-explanation {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-dark-muted);
+}
+
+.quiz-result {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quiz-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #145338;
+}
+
+.btn--glass-dark {
+  background: rgba(14, 27, 46, 0.1);
+  color: var(--ink-dark);
+  border-color: rgba(14, 27, 46, 0.22);
+}
+
+.glossary-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.glossary-search-input {
+  min-height: 46px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--glass-border);
+  background: rgba(232, 246, 255, 0.12);
+  color: var(--frost);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.glossary-search-input::placeholder {
+  color: rgba(232, 246, 255, 0.65);
+}
+
+.glossary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.glossary-card {
+  padding: 14px;
+}
+
+.glossary-card__src {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--dusk-teal);
+  word-break: break-word;
 }
 
 .advice-panel__placeholder {

@@ -1,0 +1,1013 @@
+{
+  "meta": {
+    "reviewed_by_expert": false,
+    "translation_review_note": "Hindi and Marathi lesson, quiz, and glossary text must be reviewed by a native speaker and an agricultural expert before the demo."
+  },
+  "lessons": [
+    {
+      "id": "what_is_frost",
+      "reviewed_by_expert": false,
+      "title": {
+        "en": "What frost is and how it harms crops",
+        "hi": "पाला क्या है और फसल को कैसे नुकसान पहुंचाता है",
+        "mr": "दव / थंडीचा कडाका म्हणजे काय आणि पिकाचे नुकसान कसे होते"
+      },
+      "points": {
+        "en": [
+          "Frost happens when air or plant surfaces cool to 0°C or below and moisture freezes into ice crystals.",
+          "Ice inside or between plant cells pulls water out of cells and can rupture cell walls.",
+          "Some warm-season crops also suffer chilling injury slightly above 0°C (for example potato below 1°C for 4 hours).",
+          "Damage often shows up as water-soaked, darkened, or dried leaves and flowers."
+        ],
+        "hi": [
+          "हवा या पत्तों का तापमान 0°C या नीचे जाने पर नमी बर्फ बनती है, जिसे पाला कहते हैं।",
+          "कोशिकाओं में बर्फ बनने से पानी बाहर खिंचता है और कोशिका की दीवार टूट सकती है।",
+          "कुछ फसलों को 0°C से ऊपर भी नुकसान होता है (जैसे आलू 4 घंटे 1°C से कम पर)।",
+          "नुकसान पर पत्तियां और फूल काले, भीगे या सूखे दिखते हैं।"
+        ],
+        "mr": [
+          "जेव्हा हवा किंवा पानांचे तापमान 0°C किंवा त्याखाली जाते आणि ओलावा बर्फाच्या कणांत बदलतो, तेव्हा दव/हिम पडते.",
+          "पिकांच्या पेशींमध्ये बर्फ तयार झाल्याने पाणी बाहेर ओढले जाते आणि पेशींच्या भिंती तुटू शकतात.",
+          "काही पिकांना 0°C च्या किंचित वरही थंडीची इजा होते, जसे बटाट्याला 4 तास 1°C पेक्षा कमी तापमानात.",
+          "इजा झाल्यास पाने किंवा फुले ओलसर, काळी किंवा सुकल्यासारखी दिसतात."
+        ]
+      },
+      "do_tonight": {
+        "en": "Check tonight's minimum temperature and how many hours it stays near or below 0°C.",
+        "hi": "आज रात न्यूनतम तापमान और 0°C से नीचे के घंटे जांचें।",
+        "mr": "आज रात्रीचे किमान तापमान आणि ते किती तास 0°C जवळ किंवा खाली राहील ते तपासा."
+      },
+      "remember": {
+        "en": "Damage depends on both how cold it gets and how many hours the cold lasts.",
+        "hi": "नुकसान ठंड की तेज़ी और उसके घंटों पर निर्भर है।",
+        "mr": "नुकसान किती थंडी पडली आणि ती किती तास टिकली या दोन्हीवर अवलंबून असते."
+      },
+      "sources": [
+        {
+          "name": "FAO, Frost Protection: fundamentals, practice, and economics (Ch. 1)",
+          "url": "https://www.fao.org/4/y7223e/y7223e07.htm"
+        },
+        {
+          "name": "ICAR Indian Farming, Frost Management during crop production in winter season",
+          "url": "https://epubs.icar.org.in/index.php/IndFarm/article/view/54588"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "When does freezing frost form on plant surfaces?",
+            "hi": "पौधों की सतह पर पाला कब जमता है?",
+            "mr": "पिकांच्या पृष्ठभागावर हिम/दव केव्हा गोठते?"
+          },
+          "options": {
+            "en": ["At 0°C or below", "Only above 15°C", "Only during heavy noon rain"],
+            "hi": ["0°C या उससे नीचे", "केवल 15°C से ऊपर", "केवल दोपहर की तेज़ बारिश में"],
+            "mr": ["0°C किंवा त्याखाली", "फक्त 15°C च्या वर", "फक्त दुपारच्या मुसळधार पावसात"]
+          },
+          "correctIndex": 0,
+          "explanation": {
+            "en": "Water freezes into ice crystals when plant or air temperatures reach 0°C or below.",
+            "hi": "0°C या उससे कम तापमान पर नमी बर्फ के कणों में बदलती है।",
+            "mr": "0°C किंवा त्याखाली तापमानात ओलाव्याचे बर्फाच्या कणांत रूपांतर होते."
+          }
+        },
+        {
+          "question": {
+            "en": "How do ice crystals harm plant cells?",
+            "hi": "बर्फ के कण पौधे की कोशिकाओं को कैसे नुकसान पहुंचाते हैं?",
+            "mr": "बर्फाचे कण पिकांच्या पेशींचे नुकसान कसे करतात?"
+          },
+          "options": {
+            "en": ["They make roots grow faster", "They draw out water and can rupture cells", "They add extra nitrogen"],
+            "hi": ["जड़ें तेज़ी से बढ़ाते हैं", "पानी खींचकर कोशिकाएं तोड़ सकते हैं", "नाइट्रोजन बढ़ाते हैं"],
+            "mr": ["मुळे वेगाने वाढवतात", "पाणी ओढून पेशी फोडू शकतात", "नत्र वाढवतात"]
+          },
+          "correctIndex": 1,
+          "explanation": {
+            "en": "Ice pulls moisture out of cells and can rupture cell walls.",
+            "hi": "बर्फ कोशिकाओं से नमी खींचती है और उनकी दीवार टूट सकती है।",
+            "mr": "बर्फ पेशींमधील ओलावा ओढून पेशींच्या भिंती तोडू शकते."
+          }
+        },
+        {
+          "question": {
+            "en": "What decides how severe frost injury is?",
+            "hi": "पाले से होने वाला नुकसान किस बात पर निर्भर करता है?",
+            "mr": "थंडीमुळे होणारे नुकसान कशावर अवलंबून असते?"
+          },
+          "options": {
+            "en": ["Both lowest temperature and duration in hours", "Only afternoon wind", "Only seed color"],
+            "hi": ["न्यूनतम तापमान और ठंड के घंटे दोनों", "केवल दोपहर की हवा", "केवल बीज का रंग"],
+            "mr": ["किमान तापमान आणि थंडीचे तास दोन्ही", "फक्त दुपारचा वारा", "फक्त बियाण्याचा रंग"]
+          },
+          "correctIndex": 0,
+          "explanation": {
+            "en": "Both how low the temperature falls and how many hours it stays cold matter.",
+            "hi": "तापमान कितना गिरता है और कितने घंटे ठंड रहती है, दोनों मायने रखते हैं।",
+            "mr": "तापमान किती खाली जाते आणि किती तास थंडी राहते हे दोन्ही महत्त्वाचे असते."
+          }
+        }
+      ]
+    },
+    {
+      "id": "radiation_frost",
+      "reviewed_by_expert": false,
+      "title": {
+        "en": "Radiation frost and clear, calm nights",
+        "hi": "साफ और शांत रात में पाला (रेडिएशन फ्रॉस्ट)",
+        "mr": "निरभ्र आणि शांत रात्री पडणारी थंडी"
+      },
+      "points": {
+        "en": [
+          "Radiation frost happens on clear, calm winter nights when there are no clouds to trap heat.",
+          "Without clouds, warmth from the soil and crop leaves escapes quickly into the night sky.",
+          "With little or no wind, cold heavy air settles near the ground instead of mixing with warmer air above.",
+          "Low-lying fields and hollows collect cold air and can be colder than the area weather forecast."
+        ],
+        "hi": [
+          "रेडिएशन फ्रॉस्ट साफ और शांत सर्द रातों में होता है जब बादल गर्मी को रोक नहीं पाते।",
+          "बादल न होने से मिट्टी और पत्तियों की गर्मी तेज़ी से आसमान में निकल जाती है।",
+          "हवा शांत होने पर ठंडी और भारी हवा ज़मीन के पास बैठ जाती है और ऊपर की गर्म हवा से नहीं मिलती।",
+          "निचले खेतों में ठंडी हवा जमा होती है, इसलिए वे इलाके के अनुमान से ज़्यादा ठंडे हो सकते हैं।"
+        ],
+        "mr": [
+          "निरभ्र आणि वारा नसलेल्या थंडीच्या रात्री ढग नसल्याने उष्णता अडवली जात नाही.",
+          "ढग नसल्यास जमिनीतील आणि पानांतील उब वेगाने आकाशात निघून जाते.",
+          "वारा शांत असल्यामुळे थंड आणि जड हवा जमिनीलगत साचते आणि वरच्या उबदार हवेशी मिसळत नाही.",
+          "सखल भागातील शेतांत थंड हवा साचते, त्यामुळे ती भागाच्या अंदाजापेक्षा अधिक थंड होऊ शकतात."
+        ]
+      },
+      "do_tonight": {
+        "en": "If tonight's sky is clear and wind is calm, inspect low-lying patches of your field first.",
+        "hi": "अगर आज रात आसमान साफ और हवा शांत है, तो खेत के निचले हिस्सों पर खास ध्यान दें।",
+        "mr": "आज रात्री आकाश निरभ्र आणि वारा शांत असल्यास शेताच्या सखल भागांकडे आधी लक्ष द्या."
+      },
+      "remember": {
+        "en": "Weather forecasts cover a whole area; low-lying fields can dip colder right before sunrise.",
+        "hi": "मौसम अनुमान पूरे इलाके का होता है; निचले खेत भोर से पहले ज़्यादा ठंडे हो सकते हैं।",
+        "mr": "हवामान अंदाज संपूर्ण भागाचा असतो; सखल शेते पहाटेपूर्वी अधिक थंड होऊ शकतात."
+      },
+      "sources": [
+        {
+          "name": "FAO, Frost Protection: fundamentals, practice, and economics (Ch. 1)",
+          "url": "https://www.fao.org/4/y7223e/y7223e07.htm"
+        },
+        {
+          "name": "IMD Gramin Krishi Mausam Seva (GKMS) Agromet Advisories",
+          "url": "https://agromet.imd.gov.in/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which night weather brings the biggest risk of radiation frost?",
+            "hi": "रेडिएशन फ्रॉस्ट का खतरा किस तरह की रात में सबसे ज़्यादा होता है?",
+            "mr": "कोणत्या रात्री थंडी साचण्याचा धोका सर्वाधिक असतो?"
+          },
+          "options": {
+            "en": ["Clear sky and calm wind", "Thick clouds and strong wind", "Warm rainy night"],
+            "hi": ["साफ आसमान और शांत हवा", "घने बादल और तेज़ हवा", "गर्म बारिश वाली रात"],
+            "mr": ["निरभ्र आकाश आणि शांत वारा", "दाट ढग आणि जोरदार वारा", "उबदार पावसाळी रात्र"]
+          },
+          "correctIndex": 0,
+          "explanation": {
+            "en": "Clear skies let heat escape fast, and calm air lets cold air pool near the ground.",
+            "hi": "साफ आसमान में गर्मी निकल जाती है और शांत हवा में ठंडी हवा ज़मीन पर बैठती है।",
+            "mr": "निरभ्र आकाशात उब निघून जाते आणि शांत हवेत थंड हवा जमिनीजवळ साचते."
+          }
+        },
+        {
+          "question": {
+            "en": "Which part of a farm usually gets coldest on a calm frosty night?",
+            "hi": "शांत ठंडी रात में खेत का कौन सा हिस्सा सबसे ज़्यादा ठंडा होता है?",
+            "mr": "शांत थंडीच्या रात्री शेताचा कोणता भाग सर्वात थंड होतो?"
+          },
+          "options": {
+            "en": ["Low-lying hollows", "Hilltops", "Middle of a warm shed"],
+            "hi": ["निचले हिस्से और गड्ढे", "ऊंची पहाड़ी", "बंद गर्म कमरा"],
+            "mr": ["सखल भाग आणि खड्डे", "उंच टेकडी", "बंद उबदार गोठा"]
+          },
+          "correctIndex": 0,
+          "explanation": {
+            "en": "Dense cold air drains downward and pools in low-lying fields.",
+            "hi": "भारी ठंडी हवा नीचे बहकर निचले खेतों में जमा हो जाती है।",
+            "mr": "जड थंड हवा खाली वाहत जाऊन सखल भागात साचते."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can an area forecast feel warmer than your exact field?",
+            "hi": "इलाके का तापमान अनुमान आपके खेत से थोड़ा गर्म क्यों लग सकता है?",
+            "mr": "भागाचा अंदाज तुमच्या नेमक्या शेतापेक्षा उबदार का वाटू शकतो?"
+          },
+          "options": {
+            "en": ["Forecasts are area-wide, while low-lying fields pool cold air", "Thermometers double in sunlight", "Clouds add frost"],
+            "hi": ["अनुमान पूरे इलाके का होता है, निचले खेत ज़्यादा ठंडे हो सकते हैं", "धूप में नंबर दोगुने होते हैं", "बादल पाला बढ़ाते हैं"],
+            "mr": ["अंदाज संपूर्ण भागाचा असतो, तर सखल शेतांत थंड हवा साचते", "उन्हात आकडे दुप्पट होतात", "ढग थंडी वाढवतात"]
+          },
+          "correctIndex": 0,
+          "explanation": {
+            "en": "Local low-lying fields often cool more than the wider area average.",
+            "hi": "निचले खेत पूरे इलाके के औसत से ज़्यादा ठंडे हो सकते हैं।",
+            "mr": "सखल शेते संपूर्ण भागाच्या सरासरीपेक्षा अधिक थंड होऊ शकतात."
+          }
+        }
+      ]
+    },
+    {
+      "id": "reading_colors",
+      "reviewed_by_expert": false,
+      "title": {
+        "en": "Reading Red, Yellow, Green, and Grey",
+        "hi": "लाल, पीला, हरा और ग्रे रंग का मतलब",
+        "mr": "लाल, पिवळा, हिरवा आणि ग्रे रंगाचा अर्थ"
+      },
+      "points": {
+        "en": [
+          "Code compares hourly temperatures against published crop thresholds and duration rules.",
+          "Red means the forecast reaches or drops below the danger threshold for the required hours.",
+          "Yellow means the lowest temperature is within 2°C above the threshold, or hits it for fewer hours than required.",
+          "Green means temperatures stay comfortably above the limit; Grey means data is missing or over 12 hours old."
+        ],
+        "hi": [
+          "कोड हर घंटे के तापमान की तुलना प्रकाशित फसल सीमा और समय नियम से करता है।",
+          "लाल का मतलब है कि तापमान ज़रूरी घंटों तक खतरे की सीमा पर या उससे नीचे जाता है।",
+          "पीले का मतलब है कि तापमान सीमा से 2°C के भीतर है, या कम समय के लिए सीमा छूता है।",
+          "हरा सुरक्षित स्थिति दिखाता है; ग्रे का मतलब है कि डेटा अधूरा या 12 घंटे से पुराना है।"
+        ],
+        "mr": [
+          "तासागणिक तापमान आणि पिकाच्या मर्यादेची तुलना करून कोड रंग ठरवतो.",
+          "लाल म्हणजे आवश्यक तासांपर्यंत तापमान धोक्याच्या मर्यादेवर किंवा खाली जाते.",
+          "पिवळा म्हणजे किमान तापमान मर्यादेच्या 2°C जवळ आहे, किंवा कमी तास मर्यादेखाली राहते.",
+          "हिरवा म्हणजे सुरक्षित; ग्रे म्हणजे माहिती अपुरी आहे किंवा 12 तासांपेक्षा जुनी आहे."
+        ]
+      },
+      "do_tonight": {
+        "en": "If you see Grey, fix the missing location, stage, or fresh forecast instead of guessing.",
+        "hi": "अगर ग्रे दिखे, तो अंदाज़ा लगाने के बजाय जगह, अवस्था या ताज़ा मौसम दोबारा जांचें।",
+        "mr": "ग्रे दिसल्यास अंदाजावर न राहता ठिकाण, अवस्था किंवा ताजे हवामान पुन्हा तपासा."
+      },
+      "remember": {
+        "en": "AI only explains the facts; only verified code and thresholds decide the color.",
+        "hi": "AI केवल जानकारी समझाता है; रंग हमेशा कोड और फसल सीमा से तय होता है।",
+        "mr": "AI फक्त माहिती समजावून सांगते; रंग नेहमी कोड आणि मर्यादेवरूनच ठरतो."
+      },
+      "sources": [
+        {
+          "name": "FAO, Frost Protection: fundamentals, practice, and economics (Ch. 1)",
+          "url": "https://www.fao.org/4/y7223e/y7223e07.htm"
+        },
+        {
+          "name": "UNL CropWatch, Wheat Freeze Damage (threshold and duration principles)",
+          "url": "https://cropwatch.unl.edu/wheat-freeze-damage-2015"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does Grey mean in KhetRakshak AI?",
+            "hi": "खेत रक्षक AI में ग्रे रंग का क्या मतलब है?",
+            "mr": "शेत रक्षक AI मध्ये ग्रे रंगाचा अर्थ काय?"
+          },
+          "options": {
+            "en": ["Required data is missing or stale, so we do not guess", "Crop is 100% safe", "Rain is guaranteed"],
+            "hi": ["ज़रूरी डेटा कम या पुराना है, इसलिए अंदाज़ा नहीं लगाया गया", "फसल पूरी तरह सुरक्षित है", "बारिश पक्की है"],
+            "mr": ["आवश्यक माहिती अपुरी किंवा जुनी आहे, त्यामुळे अंदाज नाही", "पीक पूर्ण सुरक्षित आहे", "पाऊस नक्की पडेल"]
+          },
+          "correctIndex": 0,
+          "explanation": {
+            "en": "Grey means missing crop, stage, location, or a forecast older than 12 hours.",
+            "hi": "ग्रे का अर्थ है फसल, अवस्था, जगह कम होना या 12 घंटे से पुराना पूर्वानुमान।",
+            "mr": "ग्रे म्हणजे पीक, अवस्था, ठिकाण अपुरे असणे किंवा 12 तासांपेक्षा जुना अंदाज."
+          }
+        },
+        {
+          "question": {
+            "en": "When does Yellow appear?",
+            "hi": "पीला रंग कब दिखता है?",
+            "mr": "पिवळा रंग केव्हा दिसतो?"
+          },
+          "options": {
+            "en": ["Within 2°C above the threshold, or below it for too few hours", "Only above 25°C", "When the server is turned off"],
+            "hi": ["सीमा से 2°C ऊपर के भीतर, या कम घंटों के लिए सीमा से नीचे", "केवल 25°C से ऊपर", "सर्वर बंद होने पर"],
+            "mr": ["मर्यादेच्या 2°C आत, किंवा आवश्यक तासांपेक्षा कमी वेळ मर्यादेखाली", "फक्त 25°C च्या वर", "सर्व्हर बंद असताना"]
+          },
+          "correctIndex": 0,
+          "explanation": {
+            "en": "Yellow warns when temperatures come within 2°C of the threshold or dip below briefly.",
+            "hi": "तापमान सीमा के 2°C करीब आने या कम समय नीचे जाने पर पीला रंग आता है।",
+            "mr": "तापमान मर्यादेच्या 2°C जवळ आल्यास किंवा थोडा वेळ खाली गेल्यास पिवळा रंग येतो."
+          }
+        },
+        {
+          "question": {
+            "en": "Who decides the Red, Yellow, Green, or Grey color?",
+            "hi": "लाल, पीला, हरा या ग्रे रंग कौन तय करता है?",
+            "mr": "लाल, पिवळा, हिरवा किंवा ग्रे रंग कोण ठरवतो?"
+          },
+          "options": {
+            "en": ["Deterministic code using crop thresholds", "AI guessing without numbers", "Random choice"],
+            "hi": ["फसल सीमाओं के आधार पर कोड", "बिना आंकड़ों के AI का अंदाज़ा", "कोई भी बिना नियम का चुनाव"],
+            "mr": ["पिकांच्या मर्यादेवर आधारित कोड", "आकड्यांशिवाय AI चा अंदाज", "अंदाजे निवड"]
+          },
+          "correctIndex": 0,
+          "explanation": {
+            "en": "Code decides the color strictly from crop thresholds; AI only explains those facts.",
+            "hi": "रंग हमेशा कोड तय करता है; AI केवल उन्हीं आंकड़ों को समझाता है।",
+            "mr": "रंग नेहमी कोड ठरवतो; AI फक्त त्या माहितीचे स्पष्टीकरण देते."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tonight_actions",
+      "reviewed_by_expert": false,
+      "title": {
+        "en": "Tonight's actions: irrigation, cover, and smoke",
+        "hi": "आज रात के उपाय: सिंचाई, ढकना और धुआं",
+        "mr": "आज रात्रीचे उपाय: पाणी, आच्छादन आणि धूर"
+      },
+      "points": {
+        "en": [
+          "Light evening irrigation: moist soil holds more daytime heat and releases warmth slowly at night (ICAR and IMD advisories).",
+          "Crop covers and mulching: straw, cloth, or polythene covers over nurseries and young plants trap outgoing heat.",
+          "Smoke / smudging: ICAR and IMD list upwind smoky fires as a traditional method, though FAO studies find smoke alone traps little heat compared with water or covers.",
+          "No chemical sprays are needed in this guide—physical warmth and cover come first."
+        ],
+        "hi": [
+          "हल्की सिंचाई: गीली मिट्टी दिन की गर्मी सोखती है और रात को धीरे छोड़ती है (ICAR/IMD)।",
+          "ढकना: नर्सरी व छोटे पौधों को पुआल, कपड़ा या पॉलीथीन से ढकने पर गर्मी रुकती है।",
+          "धुआं: ICAR व IMD पारंपरिक धुआं बताते हैं, पर FAO के अनुसार पानी व आवरण अधिक असरदार हैं।",
+          "इसमें किसी रसायन की ज़रूरत नहीं—भौतिक बचाव पहले है।"
+        ],
+        "mr": [
+          "संध्याकाळी हलके पाणी: ओलसर माती दिवसाची उष्णता साठवून रात्री हळूहळू बाहेर सोडते (ICAR व IMD सल्ला).",
+          "पीक झाकणे व आच्छादन: रोपवाटिका किंवा लहान रोपे पेंढा, कापड किंवा प्लॅस्टिकने झाकल्यास उब टिकून राहते.",
+          "धूर करणे: ICAR व IMD वाऱ्याच्या दिशेने धूर करणे हा पारंपरिक उपाय सांगतात, पण FAO अभ्यासानुसार पाणी व आच्छादन एकट्या धुरापेक्षा अधिक प्रभावी आहेत.",
+          "या मार्गदर्शिकेत कोणत्याही रसायनाची गरज नाही—भौतिक उब आणि आच्छादन महत्त्वाचे आहे."
+        ]
+      },
+      "do_tonight": {
+        "en": "On a Red warning, prefer light irrigation where water is available and cover tender plants before sunset.",
+        "hi": "लाल चेतावनी पर पानी हो तो हल्की सिंचाई करें और शाम से पहले नाज़ुक पौधे ढकें।",
+        "mr": "लाल धोक्यावर पाणी उपलब्ध असल्यास संध्याकाळी हलके पाणी द्या आणि सूर्यास्तापूर्वी नाजूक रोपे झाका."
+      },
+      "remember": {
+        "en": "Never burn plastics or harmful materials; keep any fires safely away from dry thatch or sheds.",
+        "hi": "प्लास्टिक न जलाएं; आग को सूखे छप्पर और शेड से दूर रखें।",
+        "mr": "प्लॅस्टिक किंवा घातक वस्तू जाळू नका; आग कोरड्या गवतापासून व गोठ्यापासून दूर ठेवा."
+      },
+      "sources": [
+        {
+          "name": "ICAR Indian Farming, Frost Management during crop production in winter season",
+          "url": "https://epubs.icar.org.in/index.php/IndFarm/article/view/54588"
+        },
+        {
+          "name": "IMD Gramin Krishi Mausam Seva (GKMS) Agromet Advisories",
+          "url": "https://agromet.imd.gov.in/"
+        },
+        {
+          "name": "FAO, Frost Protection: fundamentals, practice, and economics (Vol. 1)",
+          "url": "https://www.fao.org/4/y7223e/y7223e00.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Why does light evening irrigation help protect crops on a frosty night?",
+            "hi": "पाले वाली रात में शाम की हल्की सिंचाई फसल को कैसे बचाती है?",
+            "mr": "थंडीच्या रात्री संध्याकाळचे हलके पाणी पिकाला कसे वाचवते?"
+          },
+          "options": {
+            "en": ["Moist soil stores more heat and releases it overnight", "It freezes roots solid", "It turns clouds away"],
+            "hi": ["गीली मिट्टी ज़्यादा गर्मी रखती है और रात में छोड़ती है", "जड़ों को जमा देती है", "बादल हटा देती है"],
+            "mr": ["ओलसर माती अधिक उब साठवते आणि रात्री सोडते", "मुळे गोठवते", "ढग हटवते"]
+          },
+          "correctIndex": 0,
+          "explanation": {
+            "en": "Moist soil has higher heat capacity and warms the air near plants overnight.",
+            "hi": "नमी वाली मिट्टी में गर्मी रोकने की क्षमता ज़्यादा होती है।",
+            "mr": "ओलसर मातीत उष्णता साठवण्याची क्षमता जास्त असते."
+          }
+        },
+        {
+          "question": {
+            "en": "What does FAO research say when comparing smoke alone with water or covers?",
+            "hi": "अकेले धुएं की तुलना में सिंचाई और ढकने के बारे में FAO शोध क्या कहता है?",
+            "mr": "फक्त धुराच्या तुलनेत पाणी व आच्छादनाबद्दल FAO अभ्यास काय सांगतो?"
+          },
+          "options": {
+            "en": ["Smoke alone traps little outgoing heat compared with covers or irrigation", "Smoke is always 10 times stronger", "Covers cool plants down"],
+            "hi": ["अकेला धुआं सिंचाई या ढकने की तुलना में बहुत कम गर्मी रोकता है", "धुआं हमेशा 10 गुना बेहतर है", "ढकने से पौधे ठंडे होते हैं"],
+            "mr": ["फक्त धूर हा आच्छादन किंवा पाण्याच्या तुलनेत खूप कमी उब अडवतो", "धूर नेहमी 10 पट प्रभावी असतो", "झाकल्याने रोपे थंड होतात"]
+          },
+          "correctIndex": 0,
+          "explanation": {
+            "en": "FAO evaluations found smoke particles provide little protection compared with water or covers.",
+            "hi": "FAO के अनुसार अकेला धुआं बाहर जाती गर्मी को बहुत कम रोक पाता है।",
+            "mr": "FAO नुसार एकट्या धुरामुळे बाहेर जाणारी उब फारशी अडवली जात नाही."
+          }
+        },
+        {
+          "question": {
+            "en": "How do straw or cloth covers help nurseries at night?",
+            "hi": "पुआल या कपड़े से ढकना रात में नर्सरी की मदद कैसे करता है?",
+            "mr": "रात्री रोपवाटिका पेंढ्याने किंवा कापडाने झाकल्याने काय फायदा होतो?"
+          },
+          "options": {
+            "en": ["They trap outgoing ground heat around young plants", "They replace sunlight", "They add fertilizer"],
+            "hi": ["पौधों के आसपास ज़मीन की गर्मी रोके रखते हैं", "धूप की जगह लेते हैं", "खाद डालते हैं"],
+            "mr": ["रोपांभोवती जमिनीतील उब अडवून ठेवतात", "सूर्यप्रकाशाची जागा घेतात", "खत देतात"]
+          },
+          "correctIndex": 0,
+          "explanation": {
+            "en": "Covers act as a physical barrier reducing radiative and cold-air heat loss.",
+            "hi": "आवरण पौधों के पास से गर्मी को बाहर निकलने से रोकता है।",
+            "mr": "आच्छादन रोपांभोवतीची उष्णता बाहेर जाण्यापासून अडवते."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sensitive_stages",
+      "reviewed_by_expert": false,
+      "title": {
+        "en": "Why growth stage changes frost risk",
+        "hi": "फसल की अवस्था से पाले का खतरा कैसे बदलता है",
+        "mr": "पिकाच्या अवस्थेनुसार थंडीचा धोका कसा बदलतो"
+      },
+      "points": {
+        "en": [
+          "The exact same cold night can be safe at one stage and dangerous at another.",
+          "In wheat, tillering tolerates down to -11.1°C (2 hours), while heading and flowering are injured at -1.1°C.",
+          "In apple, dormant silver tip tolerates -9.4°C (10% bud kill), while pink, bloom, and petal fall drop to -2.2°C.",
+          "In citrus, new leaf flush (-2.2°C) is much more sensitive than mature tree wood (-3.3°C to -6.7°C)."
+        ],
+        "hi": [
+          "एक ही ठंडी रात एक अवस्था में सुरक्षित और दूसरी अवस्था में खतरनाक हो सकती है।",
+          "गेहूं में कल्ले फूटने की अवस्था -11.1°C (2 घंटे) सह सकती है, पर बाली और फूल आने पर -1.1°C पर नुकसान होता है।",
+          "सेब में सिल्वर टिप -9.4°C सह सकता है, जबकि गुलाबी कली व फूल आने पर सीमा -2.2°C हो जाती है।",
+          "नींबू वर्गीय में नई पत्तियां (-2.2°C) पुरानी टहनी (-3.3°C से -6.7°C) से ज़्यादा नाज़ुक होती हैं।"
+        ],
+        "mr": [
+          "तीच थंडीची रात्र एका अवस्थेत सुरक्षित तर दुसऱ्या अवस्थेत धोकादायक असू शकते.",
+          "गव्हाची फुटवा अवस्था -11.1°C (2 तास) सहन करू शकते, पण ओंबी व फुलोरा अवस्थेत -1.1°C वर इजा होते.",
+          "सफरचंदात सिल्व्हर टिप -9.4°C सहन करते, पण बहर अवस्थेत मर्यादा -2.2°C वर येते.",
+          "लिंबूवर्गीय पिकांत नवी कोवळी पालवी (-2.2°C) पक्क्या खोडापेक्षा (-3.3°C ते -6.7°C) जास्त नाजूक असते."
+        ]
+      },
+      "do_tonight": {
+        "en": "Always check the growth stage in your field before running tonight's frost plan.",
+        "hi": "आज रात की योजना चलाने से पहले खेत में फसल की सही अवस्था ज़रूर देखें।",
+        "mr": "आज रात्रीचा आराखडा तपासण्यापूर्वी शेतातील पिकाची नेमकी अवस्था नक्की पहा."
+      },
+      "remember": {
+        "en": "Open flowers and tender new shoots are almost always the most frost-sensitive.",
+        "hi": "खुले फूल और नई कोमल कोंपलें लगभग हमेशा सबसे ज़्यादा संवेदनशील होती हैं।",
+        "mr": "उमललेली फुले आणि नवी कोवळी पालवी नेहमीच सर्वात जास्त नाजूक असतात."
+      },
+      "sources": [
+        {
+          "name": "UNL CropWatch, Wheat Freeze Damage",
+          "url": "https://cropwatch.unl.edu/wheat-freeze-damage-2015"
+        },
+        {
+          "name": "MSU Extension, Critical Spring Temperatures (Apple)",
+          "url": "https://www.canr.msu.edu/apples/weather/critical-spring-temperatures"
+        },
+        {
+          "name": "UF/IFAS Citrus Industry, Nov 2020, Cold protection",
+          "url": "https://crec.ifas.ufl.edu/media/crecifasufledu/extension/extension-publications/2020/2020_nov_cold.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In wheat, which stage has the highest frost sensitivity (-1.1°C)?",
+            "hi": "गेहूं की कौन सी अवस्था पाले के प्रति सबसे ज़्यादा संवेदनशील (-1.1°C) है?",
+            "mr": "गव्हाची कोणती अवस्था थंडीला सर्वात जास्त संवेदनशील (-1.1°C) असते?"
+          },
+          "options": {
+            "en": ["Heading and flowering", "Tillering (-11.1°C)", "Dry seed in storage"],
+            "hi": ["बाली निकलना और फूल आना", "कल्ले फूटने की अवस्था (-11.1°C)", "गोदाम में सूखा दाना"],
+            "mr": ["ओंबी व फुलोरा अवस्था", "फुटवा अवस्था (-11.1°C)", "गोदामातील कोरडे धान्य"]
+          },
+          "correctIndex": 0,
+          "explanation": {
+            "en": "Heading and flowering wheat can be injured around -1.1°C, far warmer than tillering (-11.1°C).",
+            "hi": "बाली और फूल आने पर -1.1°C पर नुकसान हो सकता है, जबकि कल्ले फूटने पर सीमा -11.1°C है।",
+            "mr": "ओंबी व फुलोरा अवस्थेत -1.1°C वर इजा होते, तर फुटवा अवस्थेत -11.1°C मर्यादा असते."
+          }
+        },
+        {
+          "question": {
+            "en": "At -3.0°C, how does apple risk differ between silver tip and bloom?",
+            "hi": "-3.0°C पर सेब की सिल्वर टिप और फूल अवस्था में क्या अंतर है?",
+            "mr": "-3.0°C तापमानात सफरचंदाच्या सिल्व्हर टिप आणि बहर अवस्थेत काय फरक असतो?"
+          },
+          "options": {
+            "en": ["Silver tip (-9.4°C limit) is safe, while bloom (-2.2°C limit) is in danger", "Both are identical", "Silver tip freezes first"],
+            "hi": ["सिल्वर टिप (-9.4°C सीमा) सुरक्षित है, जबकि फूल (-2.2°C सीमा) खतरे में है", "दोनों बराबर हैं", "सिल्वर टिप पहले जमती है"],
+            "mr": ["सिल्व्हर टिप (-9.4°C मर्यादा) सुरक्षित राहते, पण बहर (-2.2°C मर्यादा) धोक्यात येतो", "दोन्ही सारख्याच असतात", "सिल्व्हर टिप आधी गोठते"]
+          },
+          "correctIndex": 0,
+          "explanation": {
+            "en": "Apple bloom reaches 10% bud kill at -2.2°C, whereas silver tip endures down to -9.4°C.",
+            "hi": "सेब के फूल -2.2°C पर प्रभावित होते हैं, जबकि सिल्वर टिप -9.4°C तक सह सकती है।",
+            "mr": "सफरचंदाचा बहर -2.2°C वर बाधित होतो, तर सिल्व्हर टिप -9.4°C पर्यंत टिकते."
+          }
+        },
+        {
+          "question": {
+            "en": "In citrus, which part is damaged at a warmer freezing temperature?",
+            "hi": "नींबू वर्गीय फसल में कौन सा हिस्सा जल्दी ठंड से प्रभावित होता है?",
+            "mr": "लिंबूवर्गीय पिकात कोणता भाग लवकर थंडीने बाधित होतो?"
+          },
+          "options": {
+            "en": ["New leaf flush (-2.2°C)", "Mature tree wood", "Deep underground roots"],
+            "hi": ["नई कोमल पत्तियां (-2.2°C)", "पेड़ की पक्की टहनी", "गहरी जड़ें"],
+            "mr": ["नवी कोवळी पालवी (-2.2°C)", "झाडाचे पक्के खोड", "खोलवरची मुळे"]
+          },
+          "correctIndex": 0,
+          "explanation": {
+            "en": "New leaf flush begins to suffer injury at -2.2°C, before mature wood (-3.3°C to -6.7°C).",
+            "hi": "नई पत्तियां -2.2°C पर ही प्रभावित होने लगती हैं।",
+            "mr": "नवी कोवळी पालवी -2.2°C वरच बाधित होऊ लागते."
+          }
+        }
+      ]
+    },
+    {
+      "id": "after_frost",
+      "reviewed_by_expert": false,
+      "title": {
+        "en": "After a frost: wait and check carefully",
+        "hi": "पाला पड़ने के बाद: धैर्य रखें और सही जांच करें",
+        "mr": "थंडीच्या तडाख्यानंतर: थोडे थांबा आणि नीट तपासा"
+      },
+      "points": {
+        "en": [
+          "Do not cut crops the next morning—leaves may still look green before injury shows.",
+          "Extension guides advise waiting 3 to 5 days for damaged tissue to turn brown, black, or water-soaked.",
+          "Split stems or buds to check if inner growing tissue is still firm and green or white.",
+          "Wait to prune until frost risk passes; outer dead leaves shield inner buds."
+        ],
+        "hi": [
+          "अगली सुबह ही फसल न काटें—असली नुकसान दिखने में समय लगता है।",
+          "विशेषज्ञ 3 से 5 दिन रुकने की सलाह देते हैं, जब खराब हिस्से भूरे या काले दिखें।",
+          "तने का सिरा या कली खोलकर देखें कि अंदर का भाग हरा/सफेद और मज़बूत है।",
+          "ठंड बीतने तक छंटाई न करें; सूखे पत्ते अंदर की कलियां बचाते हैं।"
+        ],
+        "mr": [
+          "दुसऱ्याच सकाळी घाईने पीक कापण्याचा किंवा उपटण्याचा निर्णय घेऊ नका—खरी इजा दिसायला वेळ लागतो.",
+          "तज्ज्ञांच्या सल्ल्यानुसार 3 ते 5 दिवस थांबा; बाधित भाग तपकिरी, काळे किंवा ओलसर पडलेले स्पष्ट दिसतात.",
+          "शेंडा किंवा कळी उघडून आतील भाग अजून हिरवा/पांढरा आणि टणक आहे का ते तपासा.",
+          "पुढील थंडीचा धोका टळेपर्यंत छाटणी करू नका; बाहेरील सुकलेली पाने पुढच्या थंडीपासून आतील कळ्यांचे रक्षण करतात."
+        ]
+      },
+      "do_tonight": {
+        "en": "If frost hit last night, note the coldest patch and wait 3 to 5 days before acting.",
+        "hi": "पाला पड़ा हो तो सबसे ठंडा हिस्सा लिखें और 3 से 5 दिन बाद जांच करें।",
+        "mr": "काल रात्री दव पडला असल्यास सर्वात थंड भाग नोंदवा आणि 3 ते 5 दिवसांनी तपासणी करून निर्णय घ्या."
+      },
+      "remember": {
+        "en": "For serious damage, contact your local Krishi Vigyan Kendra (KVK) before making major changes.",
+        "hi": "गंभीर नुकसान पर बड़े फैसले से पहले अपने नजदीकी कृषि विज्ञान केंद्र (KVK) से पूछें।",
+        "mr": "गंभीर नुकसानीत मोठा बदल करण्यापूर्वी जवळच्या कृषी विज्ञान केंद्राचा (KVK) सल्ला घ्या."
+      },
+      "sources": [
+        {
+          "name": "UNL CropWatch, Premature Frost Damage to Crops",
+          "url": "https://cropwatch.unl.edu/2022/premature-frost-damage-crops/"
+        },
+        {
+          "name": "FAO, Frost Protection: fundamentals, practice, and economics (Vol. 1)",
+          "url": "https://www.fao.org/4/y7223e/y7223e00.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "How long should you wait after a frost to judge full crop injury?",
+            "hi": "पाले के बाद फसल के पूरे नुकसान का सही अंदाज़ा लगाने के लिए कितने दिन रुकना चाहिए?",
+            "mr": "थंडीच्या तडाख्यानंतर पिकाचे पूर्ण नुकसान तपासण्यासाठी किती दिवस थांबावे?"
+          },
+          "options": {
+            "en": ["3 to 5 days", "Only 10 minutes", "6 months"],
+            "hi": ["3 से 5 दिन", "केवल 10 मिनट", "6 महीने"],
+            "mr": ["3 ते 5 दिवस", "फक्त 10 मिनिटे", "6 महिने"]
+          },
+          "correctIndex": 0,
+          "explanation": {
+            "en": "Extension guides recommend waiting 3 to 5 days for brown or water-soaked symptoms to appear.",
+            "hi": "खराब हिस्सों के साफ दिखने के लिए 3 से 5 दिन इंतज़ार करने की सलाह दी जाती है।",
+            "mr": "नुकसान स्पष्ट दिसण्यासाठी 3 ते 5 दिवस थांबण्याचा सल्ला दिला जातो."
+          }
+        },
+        {
+          "question": {
+            "en": "Why should you avoid pruning damaged tree branches right after one frost?",
+            "hi": "एक बार पाला पड़ने के तुरंत बाद सूखी टहनियां क्यों नहीं काटनी चाहिए?",
+            "mr": "एकाच थंडीनंतर लगेच बाधित फांद्या का छाटू नयेत?"
+          },
+          "options": {
+            "en": ["Dead outer leaves buffer inner buds against another cold night", "Pruning stops all rain", "Branches heal in one hour"],
+            "hi": ["बाहरी सूखे पत्ते अगली ठंडी रात से अंदर की कलियों को बचाते हैं", "छंटाई से बारिश रुकती है", "टहनियां एक घंटे में ठीक हो जाती हैं"],
+            "mr": ["बाहेरील सुकलेली पाने पुढच्या थंडीपासून आतील कळ्यांचे रक्षण करतात", "छाटणीमुळे पाऊस थांबतो", "फांद्या एका तासात बऱ्या होतात"]
+          },
+          "correctIndex": 0,
+          "explanation": {
+            "en": "Damaged outer growth buffers inner buds and prevents tender regrowth before winter ends.",
+            "hi": "बाहरी पत्ते अगली ठंड से बचाव करते हैं और समय से पहले नई कोमल बढ़वार रोकते हैं।",
+            "mr": "बाहेरील पाने पुढच्या थंडीपासून संरक्षण देतात आणि अकाली कोवळी वाढ टाळतात."
+          }
+        },
+        {
+          "question": {
+            "en": "What does a healthy inside growing point look like when split open?",
+            "hi": "सही हालत में तने या कली का अंदरूनी हिस्सा कैसा दिखता है?",
+            "mr": "निरोगी पिकाचा आतील शेंडा किंवा कळी उघडल्यावर कशी दिसते?"
+          },
+          "options": {
+            "en": ["Firm and green or white", "Dark brown and mushy", "Dry black powder"],
+            "hi": ["मज़बूत और हरा या सफेद", "गहरा भूरा और पिलपिला", "काला सूखा पाउडर"],
+            "mr": ["टणक आणि हिरवा किंवा पांढरा", "गडद तपकिरी आणि मऊसर", "काळी कोरडी भुकटी"]
+          },
+          "correctIndex": 0,
+          "explanation": {
+            "en": "Healthy inner growing tissue stays firm and green or white, while dead tissue turns brown or mushy.",
+            "hi": "स्वस्थ अंदरूनी भाग मज़बूत और हरा/सफेद रहता है।",
+            "mr": "निरोगी आतील भाग टणक आणि हिरवा किंवा पांढरा राहतो."
+          }
+        }
+      ]
+    },
+    {
+      "id": "app_limits",
+      "reviewed_by_expert": false,
+      "title": {
+        "en": "What this app cannot do",
+        "hi": "यह ऐप क्या नहीं कर सकता (ईमानदार सीमाएं)",
+        "mr": "हे अ‍ॅप काय करू शकत नाही (प्रामाणिक मर्यादा)"
+      },
+      "points": {
+        "en": [
+          "Forecasts cover your wider area, not your exact field—low-lying pockets can be colder.",
+          "Most threshold numbers are reference values from outside India and still need local validation for Indian varieties.",
+          "It gives weather frost guidance only, not spray or chemical recommendations.",
+          "It is guidance only: for serious crop problems, contact your local Krishi Vigyan Kendra (KVK)."
+        ],
+        "hi": [
+          "मौसम अनुमान पूरे इलाके का होता है, ठीक आपके खेत का नहीं—निचले हिस्से ज़्यादा ठंडे हो सकते हैं।",
+          "ज़्यादातर तापमान सीमाएं भारत के बाहर के शोध से हैं और भारतीय किस्मों के लिए जांच बाकी है।",
+          "यह ऐप कोई कीटनाशक या रासायनिक दवा की मात्रा नहीं बताता।",
+          "यह केवल मार्गदर्शन है: गंभीर समस्या होने पर अपने नजदीकी कृषि विज्ञान केंद्र (KVK) से मिलें।"
+        ],
+        "mr": [
+          "हवामान अंदाज संपूर्ण भागाचा असतो, नेमक्या शेताचा नाही—सखल भाग अधिक थंड असू शकतात.",
+          "बहुतेक तापमान मर्यादा भारताबाहेरील संशोधनावर आधारित असून भारतीय वाणांसाठी पडताळणी बाकी आहे.",
+          "हे अ‍ॅप कोणतीही रासायनिक फवारणी किंवा औषधाचे प्रमाण सुचवत नाही.",
+          "ही केवळ मार्गदर्शनासाठी माहिती आहे: गंभीर समस्येसाठी जवळच्या कृषी विज्ञान केंद्राशी (KVK) संपर्क साधा."
+        ]
+      },
+      "do_tonight": {
+        "en": "Pair the app's risk check with a look at your own field and local IMD or KVK advisories.",
+        "hi": "ऐप की जानकारी के साथ अपने खेत की हालत और स्थानीय IMD या KVK सलाह भी देखें।",
+        "mr": "अ‍ॅपच्या माहितीसोबत तुमच्या शेताची प्रत्यक्ष स्थिती आणि स्थानिक IMD किंवा KVK सल्लाही पहा."
+      },
+      "remember": {
+        "en": "When required data is missing or stale, the app always shows Grey instead of guessing.",
+        "hi": "जब ज़रूरी डेटा न हो या पुराना हो, तो यह ऐप अंदाज़ा लगाने के बजाय हमेशा ग्रे दिखाता है।",
+        "mr": "आवश्यक माहिती नसल्यास किंवा जुनी असल्यास अ‍ॅप अंदाजाऐवजी नेहमी ग्रे दाखवतो."
+      },
+      "sources": [
+        {
+          "name": "IMD Gramin Krishi Mausam Seva (GKMS) Agromet Advisories",
+          "url": "https://agromet.imd.gov.in/"
+        },
+        {
+          "name": "ICAR Indian Farming, Frost Management during crop production in winter season",
+          "url": "https://epubs.icar.org.in/index.php/IndFarm/article/view/54588"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Why should you check low-lying corners even when the forecast looks mild?",
+            "hi": "मौसम सामान्य दिखने पर भी खेत के निचले कोने क्यों देखने चाहिए?",
+            "mr": "हवामान अंदाज सौम्य असतानाही शेताचे सखल कोपरे का तपासावेत?"
+          },
+          "options": {
+            "en": ["Area forecasts can miss colder low-lying pockets", "Apps always add 10°C", "Low corners stay warmer"],
+            "hi": ["इलाके का अनुमान निचले ठंडे हिस्सों को नहीं पकड़ पाता", "ऐप हमेशा 10°C जोड़ता है", "निचले हिस्से गर्म रहते हैं"],
+            "mr": ["भागाच्या अंदाजात सखल थंड भाग पकडले जात नाहीत", "अ‍ॅप नेहमी 10°C जोडतो", "सखल भाग उबदार राहतात"]
+          },
+          "correctIndex": 0,
+          "explanation": {
+            "en": "Forecasts represent the wider area, so low-lying fields can still get colder.",
+            "hi": "अनुमान पूरे क्षेत्र का होता है, इसलिए निचले खेत अधिक ठंडे हो सकते हैं।",
+            "mr": "अंदाज संपूर्ण भागाचा असल्यामुळे सखल शेते अधिक थंड होऊ शकतात."
+          }
+        },
+        {
+          "question": {
+            "en": "What is true about most crop thresholds in this app?",
+            "hi": "इस ऐप की ज़्यादातर फसल सीमाओं के बारे में क्या सच है?",
+            "mr": "या अ‍ॅपमधील बहुतेक पीक मर्यादांबाबत काय खरे आहे?"
+          },
+          "options": {
+            "en": ["They are reference values pending validation for Indian varieties", "They replace all KVK experts", "They are random guesses"],
+            "hi": ["ये संदर्भ मान हैं, भारतीय किस्मों के लिए जांच बाकी है", "ये सभी KVK विशेषज्ञों की जगह लेते हैं", "ये मनमाने अंदाज़े हैं"],
+            "mr": ["त्या संदर्भ किंमती असून भारतीय वाणांसाठी पडताळणी बाकी आहे", "त्या सर्व KVK तज्ज्ञांची जागा घेतात", "ते अंदाजे आकडे आहेत"]
+          },
+          "correctIndex": 0,
+          "explanation": {
+            "en": "The thresholds are published reference values pending local ICAR/KVK validation.",
+            "hi": "ये प्रकाशित संदर्भ मान हैं जिनकी स्थानीय स्तर पर पुष्टि बाकी है।",
+            "mr": "या प्रकाशित संदर्भ किंमती असून स्थानिक पडताळणी बाकी आहे."
+          }
+        },
+        {
+          "question": {
+            "en": "Who should you contact for serious crop frost problems?",
+            "hi": "फसल में गंभीर पाला समस्या होने पर किससे संपर्क करना चाहिए?",
+            "mr": "पिकाचे गंभीर नुकसान झाल्यास कोणाशी संपर्क साधावा?"
+          },
+          "options": {
+            "en": ["Your local Krishi Vigyan Kendra (KVK)", "A random social media page", "Wait until next year"],
+            "hi": ["अपने नजदीकी कृषि विज्ञान केंद्र (KVK)", "किसी अनजान सोशल मीडिया पेज से", "अगले साल तक रुकें"],
+            "mr": ["जवळच्या कृषी विज्ञान केंद्राशी (KVK)", "अनोळखी सोशल मीडिया पेजशी", "पुढच्या वर्षापर्यंत थांबावे"]
+          },
+          "correctIndex": 0,
+          "explanation": {
+            "en": "Local KVK scientists give verified advice suited to your variety and district.",
+            "hi": "स्थानीय KVK वैज्ञानिक आपकी किस्म और जिले के अनुसार सही सलाह देते हैं।",
+            "mr": "स्थानिक KVK तज्ज्ञ तुमच्या वाणाप्रमाणे व जिल्ह्याप्रमाणे योग्य सल्ला देतात."
+          }
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "wheat",
+      "term": { "en": "Wheat", "hi": "गेहूं", "mr": "गहू" },
+      "definition": {
+        "en": "Major winter (rabi) cereal crop. Cold tolerance drops sharply from tillering (-11.1°C) to heading and flowering (-1.1°C).",
+        "hi": "रबी की प्रमुख अनाज फसल। कल्ले फूटने (-11.1°C) की तुलना में बाली और फूल आने (-1.1°C) पर ठंड का खतरा बहुत बढ़ जाता है।",
+        "mr": "प्रमुख रब्बी धान्य पीक. फुटवा अवस्थेपेक्षा (-11.1°C) ओंबी आणि फुलोरा अवस्थेत (-1.1°C) थंडीचा धोका खूप वाढतो."
+      },
+      "sources": [{ "name": "UNL CropWatch, Wheat Freeze Damage", "url": "https://cropwatch.unl.edu/wheat-freeze-damage-2015" }]
+    },
+    {
+      "id": "tillering",
+      "term": { "en": "Tillering (wheat)", "hi": "कल्ले फूटने की अवस्था (गेहूं)", "mr": "फुटवा अवस्था (गहू)" },
+      "definition": {
+        "en": "Early leafy stage when side shoots grow near the soil surface and the growing point stays low and hardy (threshold -11.1°C for 2 hours).",
+        "hi": "शुरुआती पत्तेदार अवस्था जब पौधे से नए कल्ले निकलते हैं और बढ़ता सिरा ज़मीन के पास सुरक्षित रहता है (सीमा -11.1°C, 2 घंटे)।",
+        "mr": "सुरुवातीची पानं वाढण्याची अवस्था जेव्हा खोडाशेजारून नवीन फुटवे येतात आणि शेंडा जमिनीलगत सुरक्षित असतो (मर्यादा -11.1°C, 2 तास)."
+      },
+      "sources": [{ "name": "UNL CropWatch, Wheat Freeze Damage", "url": "https://cropwatch.unl.edu/wheat-freeze-damage-2015" }]
+    },
+    {
+      "id": "boot",
+      "term": { "en": "Boot (wheat)", "hi": "गाभा / बूट अवस्था (गेहूं)", "mr": "गर्भ अवस्था / बूट (गहू)" },
+      "definition": {
+        "en": "The developing wheat ear swells inside the top leaf sheath just before emerging (threshold -2.2°C for 2 hours).",
+        "hi": "बाली बाहर निकलने से ठीक पहले सबसे ऊपर के पत्ते के खोल के अंदर फूलने की अवस्था (सीमा -2.2°C, 2 घंटे)।",
+        "mr": "ओंबी बाहेर येण्यापूर्वीच वरच्या पानाच्या आवरणात फुगण्याची अवस्था (मर्यादा -2.2°C, 2 तास)."
+      },
+      "sources": [{ "name": "University of Missouri IPM, Wheat growth stages and freeze injury", "url": "https://ipm.missouri.edu/croppest/2017/3/Understanding_Wheat_Growth_Stages_for_Estimating_Wheat_Freeze_Injury/" }]
+    },
+    {
+      "id": "heading",
+      "term": { "en": "Heading (wheat)", "hi": "बाली निकलना (गेहूं)", "mr": "ओंबी बाहेर येणे (गहू)" },
+      "definition": {
+        "en": "The wheat ear pushes out of the leaf sheath and becomes exposed to night air (threshold -1.1°C for 2 hours).",
+        "hi": "जब बाली पत्ते के खोल से बाहर निकल आती है और सीधी ठंडी हवा के संपर्क में आती है (सीमा -1.1°C, 2 घंटे)।",
+        "mr": "जेव्हा ओंबी पानाच्या आवरणातून बाहेर येते आणि थंड हवेच्या संपर्कात येते (मर्यादा -1.1°C, 2 तास)."
+      },
+      "sources": [{ "name": "UNL CropWatch, Wheat Freeze Damage", "url": "https://cropwatch.unl.edu/wheat-freeze-damage-2015" }]
+    },
+    {
+      "id": "flowering",
+      "term": { "en": "Flowering (wheat)", "hi": "फूल आना (गेहूं)", "mr": "फुलोरा अवस्था (गहू)" },
+      "definition": {
+        "en": "Pollination stage when delicate anthers appear on the wheat head; frost here causes severe sterility and empty grains (threshold -1.1°C for 2 hours).",
+        "hi": "परागण की नाज़ुक अवस्था जब बाली पर छोटे फूल आते हैं; इस समय पाले से दाने नहीं बनते (सीमा -1.1°C, 2 घंटे)।",
+        "mr": "परागीभवनाची नाजूक अवस्था जेव्हा ओंबीवर फुले दिसतात; या वेळी थंडीने दाणे भरत नाहीत (मर्यादा -1.1°C, 2 तास)."
+      },
+      "sources": [{ "name": "UNL CropWatch, Wheat Freeze Damage", "url": "https://cropwatch.unl.edu/wheat-freeze-damage-2015" }]
+    },
+    {
+      "id": "milk",
+      "term": { "en": "Milk / grain filling (wheat)", "hi": "दूधिया अवस्था / दाना भरना (गेहूं)", "mr": "दाणा दुधात भरणे (गहू)" },
+      "definition": {
+        "en": "Early grain filling when developing kernels hold milky fluid inside (threshold -2.2°C for 2 hours).",
+        "hi": "दाना भरने की शुरुआती अवस्था जब कच्चे दाने में दूधिया रस भरा होता है (सीमा -2.2°C, 2 घंटे)।",
+        "mr": "दाणे भरण्याची सुरुवातीची अवस्था जेव्हा कोवळ्या दाण्यात दुधासारखा रस असतो (मर्यादा -2.2°C, 2 तास)."
+      },
+      "sources": [{ "name": "Virginia Tech Extension SPES-840", "url": "https://www.pubs.ext.vt.edu/SPES/spes-840-spring-freeze-in-virginia-wheat.html" }]
+    },
+    {
+      "id": "dough",
+      "term": { "en": "Dough / grain filling (wheat)", "hi": "नरम दाना अवस्था (गेहूं)", "mr": "नरम दाणा अवस्था (गहू)" },
+      "definition": {
+        "en": "Later grain filling when the milky grain turns soft and dough-like before ripening (threshold -2.2°C for 2 hours).",
+        "hi": "दाना भरने की बाद की अवस्था जब दूधिया दाना पकने से पहले नरम आटे जैसा हो जाता है (सीमा -2.2°C, 2 घंटे)।",
+        "mr": "दाणे भरण्याची पुढची अवस्था जेव्हा दाणा पिकण्यापूर्वी मऊ पिठासारखा होतो (मर्यादा -2.2°C, 2 तास)."
+      },
+      "sources": [{ "name": "Virginia Tech Extension SPES-840", "url": "https://www.pubs.ext.vt.edu/SPES/spes-840-spring-freeze-in-virginia-wheat.html" }]
+    },
+    {
+      "id": "apple",
+      "term": { "en": "Apple", "hi": "सेब", "mr": "सफरचंद" },
+      "definition": {
+        "en": "Temperate fruit tree whose frost risk rises steeply during spring bud swelling and blossom time.",
+        "hi": "पहाड़ी क्षेत्रों की फल फसल, जिसमें वसंत में कलियां खुलने और फूल आने के समय पाले का खतरा सबसे ज़्यादा होता है।",
+        "mr": "थंड प्रदेशातील फळपीक, ज्यात वसंत ऋतूत कळ्या फुटताना आणि बहरताना थंडीचा धोका सर्वाधिक असतो."
+      },
+      "sources": [{ "name": "MSU Extension, Critical Spring Temperatures", "url": "https://www.canr.msu.edu/apples/weather/critical-spring-temperatures" }]
+    },
+    {
+      "id": "silver_tip",
+      "term": { "en": "Silver tip (apple)", "hi": "सिल्वर टिप (सेब)", "mr": "सिल्व्हर टिप (सफरचंद)" },
+      "definition": {
+        "en": "First spring swelling when bud scales part slightly to show silvery hairs (10% bud-kill at -9.4°C).",
+        "hi": "वसंत में कली फूलने की पहली अवस्था जब ऊपरी सिरे पर चांदी जैसा रोआं दिखता है (10% नुकसान -9.4°C पर)।",
+        "mr": "वसंत ऋतूत कळी फुगण्याची पहिली अवस्था जेव्हा टोकावर चंदेरी लव दिसते (10% नुकसान -9.4°C वर)."
+      },
+      "sources": [{ "name": "MSU Extension, Critical Spring Temperatures", "url": "https://www.canr.msu.edu/apples/weather/critical-spring-temperatures" }]
+    },
+    {
+      "id": "green_tip",
+      "term": { "en": "Green tip (apple)", "hi": "ग्रीन टिप (सेब)", "mr": "ग्रीन टिप (सफरचंद)" },
+      "definition": {
+        "en": "A small green leaf tip peeks out from the swollen bud (10% bud-kill at -7.8°C).",
+        "hi": "फूली हुई कली के सिरे से पहली हरी पत्ती की नोक दिखाई देने की अवस्था (10% नुकसान -7.8°C पर)।",
+        "mr": "फुगलेल्या कळीच्या टोकातून पहिली हिरवी टोकदार पालवी दिसण्याची अवस्था (10% नुकसान -7.8°C वर)."
+      },
+      "sources": [{ "name": "MSU Extension, Critical Spring Temperatures", "url": "https://www.canr.msu.edu/apples/weather/critical-spring-temperatures" }]
+    },
+    {
+      "id": "half_inch_green",
+      "term": { "en": "Half-inch green (apple)", "hi": "आधा इंच हरी कली (सेब)", "mr": "अर्धा इंच हिरवी कळी (सफरचंद)" },
+      "definition": {
+        "en": "About half an inch (1.2 cm) of green leaf tissue extends out of the bud (10% bud-kill at -5.0°C).",
+        "hi": "कली से लगभग आधा इंच हरी पत्तियां बाहर निकल आने की अवस्था (10% नुकसान -5.0°C पर)।",
+        "mr": "कळीतून सुमारे अर्धा इंच हिरवी पाने बाहेर येण्याची अवस्था (10% नुकसान -5.0°C वर)."
+      },
+      "sources": [{ "name": "MSU Extension, Critical Spring Temperatures", "url": "https://www.canr.msu.edu/apples/weather/critical-spring-temperatures" }]
+    },
+    {
+      "id": "tight_cluster",
+      "term": { "en": "Tight cluster (apple)", "hi": "गुच्छा अवस्था / टाइट क्लस्टर (सेब)", "mr": "घट्ट कळ्यांचा गुच्छ (सफरचंद)" },
+      "definition": {
+        "en": "Flower buds appear together in a tight green cluster before separating (10% bud-kill at -2.8°C).",
+        "hi": "अनेक फूल कलियां अलग होने से पहले एक साथ छोटे गुच्छे में दिखने की अवस्था (10% नुकसान -2.8°C पर)।",
+        "mr": "फुलकळ्या वेगळ्या होण्यापूर्वी एका घट्ट हिरव्या गुच्छात दिसण्याची अवस्था (10% नुकसान -2.8°C वर)."
+      },
+      "sources": [{ "name": "MSU Extension, Critical Spring Temperatures", "url": "https://www.canr.msu.edu/apples/weather/critical-spring-temperatures" }]
+    },
+    {
+      "id": "pink",
+      "term": { "en": "Pink (apple)", "hi": "गुलाबी कली (सेब)", "mr": "गुलाबी कळी (सफरचंद)" },
+      "definition": {
+        "en": "Unopened flower buds separate and show pink petals right before bloom (10% bud-kill at -2.2°C).",
+        "hi": "फूल खिलने से ठीक पहले कलियां अलग होकर गुलाबी पंखुड़ियां दिखाने लगती हैं (10% नुकसान -2.2°C पर)।",
+        "mr": "फुलण्यापूर्वी कळ्या वेगळ्या होऊन गुलाबी पाकळ्या दिसण्याची अवस्था (10% नुकसान -2.2°C वर)."
+      },
+      "sources": [{ "name": "Purdue, Freeze damage (Facts for Fancy Fruit)", "url": "https://fff.hort.purdue.edu/?p=3113" }]
+    },
+    {
+      "id": "bloom",
+      "term": { "en": "Bloom (apple)", "hi": "फूल आना / बौर (सेब)", "mr": "फुलोरा / बहर (सफरचंद)" },
+      "definition": {
+        "en": "Full blossom when apple flowers are open for pollination and are highly frost sensitive (10% bud-kill at -2.2°C).",
+        "hi": "जब सेब के फूल पूरी तरह खिल जाते हैं और पाले के प्रति बहुत संवेदनशील होते हैं (10% नुकसान -2.2°C पर)।",
+        "mr": "जेव्हा सफरचंदाची फुले पूर्ण उमलतात आणि थंडीला अत्यंत संवेदनशील असतात (10% नुकसान -2.2°C वर)."
+      },
+      "sources": [{ "name": "Purdue, Freeze damage (Facts for Fancy Fruit)", "url": "https://fff.hort.purdue.edu/?p=3113" }]
+    },
+    {
+      "id": "petal_fall",
+      "term": { "en": "Petal fall (apple)", "hi": "पंखुड़ी झड़ना (सेब)", "mr": "पाकळ्या गळणे (सफरचंद)" },
+      "definition": {
+        "en": "Flower petals drop after pollination, leaving tiny developing fruitlets exposed (10% bud-kill at -2.2°C).",
+        "hi": "परागण के बाद फूलों की पंखुड़ियां झड़ जाती हैं और छोटे फल बनने लगते हैं (10% नुकसान -2.2°C पर)।",
+        "mr": "परागीभवनानंतर पाकळ्या गळतात आणि लहान फळे धरू लागतात (10% नुकसान -2.2°C वर)."
+      },
+      "sources": [{ "name": "MSU Extension, Critical Spring Temperatures", "url": "https://www.canr.msu.edu/apples/weather/critical-spring-temperatures" }]
+    },
+    {
+      "id": "potato",
+      "term": { "en": "Potato", "hi": "आलू", "mr": "बटाटा" },
+      "definition": {
+        "en": "Frost-sensitive winter tuber crop; foliage suffers severe damage below 0°C or below 1°C for 4+ hours.",
+        "hi": "पाले के प्रति संवेदनशील सर्दियों की कंद फसल; 0°C से नीचे या 4 घंटे से ज़्यादा 1°C से कम तापमान में पत्तियों को भारी नुकसान होता है।",
+        "mr": "थंडीला संवेदनशील कंद पीक; 0°C खाली किंवा 4 तासांहून अधिक वेळ 1°C खाली राहिल्यास पानांचे मोठे नुकसान होते."
+      },
+      "sources": [{ "name": "Indian Farming, Frosting Effect on Potato and its management (CPRI)", "url": "https://epubs.icar.org.in/index.php/IndFarm/article/view/49947" }]
+    },
+    {
+      "id": "citrus",
+      "term": { "en": "Citrus (orange / mandarin / lemon)", "hi": "नींबू वर्गीय (संतरा / किन्नू / नींबू)", "mr": "लिंबूवर्गीय (संत्रा / मोसंबी / लिंबू)" },
+      "definition": {
+        "en": "Evergreen fruit trees where cold sensitivity varies by plant part—new flush and fruit are damaged more easily than woody branches.",
+        "hi": "सदाबहार फलदार पेड़ जिनमें नई कोमल पत्तियां और फल पक्की टहनियों की तुलना में ठंड से जल्दी प्रभावित होते हैं।",
+        "mr": "सदाहरित फळझाडे ज्यात पक्क्या खोडापेक्षा नवी पालवी आणि फळे थंडीमुळे लवकर बाधित होतात."
+      },
+      "sources": [{ "name": "UF/IFAS Citrus Industry, Nov 2020, Cold protection", "url": "https://crec.ifas.ufl.edu/media/crecifasufledu/extension/extension-publications/2020/2020_nov_cold.pdf" }]
+    },
+    {
+      "id": "flowers",
+      "term": { "en": "Flowers / blossom (citrus)", "hi": "फूल / बौर (नींबू वर्गीय)", "mr": "फुले / बहर (लिंबूवर्गीय)" },
+      "definition": {
+        "en": "Open citrus blossoms; sources note flowers are the most frost-susceptible part, though local ICAR threshold numbers are still under expert review.",
+        "hi": "नींबू वर्गीय पेड़ों के खुले फूल; यह सबसे संवेदनशील हिस्सा माना जाता है, पर भारतीय मानकों की विशेषज्ञ जांच अभी बाकी है।",
+        "mr": "लिंबूवर्गीय झाडांची उमललेली फुले; हा भाग सर्वात नाजूक मानला जातो, पण स्थानिक मर्यादांची तज्ज्ञ तपासणी बाकी आहे."
+      },
+      "sources": [{ "name": "UC ANR, Frost Protection for Citrus", "url": "https://ucanr.edu/blog/real-dirt/article/frost-protection-citrus-1" }]
+    },
+    {
+      "id": "new_flush",
+      "term": { "en": "New leaf flush (citrus)", "hi": "नई कोमल पत्तियां (नींबू वर्गीय)", "mr": "नवी कोवळी पालवी (लिंबूवर्गीय)" },
+      "definition": {
+        "en": "Soft, newly emerged shoots and leaves on citrus trees that lack cold hardiness (injured at -2.2°C).",
+        "hi": "पेड़ पर निकली नई मुलायम पत्तियां और कोंपलें जो ठंड सहने में कमजोर होती हैं (-2.2°C पर नुकसान)।",
+        "mr": "झाडावर नुकतीच फुटलेली मऊ कोवळी पाने जी थंडी सहन करू शकत नाहीत (-2.2°C वर इजा)."
+      },
+      "sources": [{ "name": "UF/IFAS Citrus Industry, Nov 2020, Cold protection", "url": "https://crec.ifas.ufl.edu/media/crecifasufledu/extension/extension-publications/2020/2020_nov_cold.pdf" }]
+    },
+    {
+      "id": "fruit_round_orange",
+      "term": { "en": "Fruit (round oranges)", "hi": "फल (संतरा / किन्नू)", "mr": "फळे (संत्रा / मोसंबी)" },
+      "definition": {
+        "en": "Maturing citrus fruit on the tree; prolonged cold (-2.2°C for 4 hours) begins freezing internal juice segments.",
+        "hi": "पेड़ पर लगा संतरा या किन्नू फल; लगातार 4 घंटे -2.2°C रहने पर अंदर का रस जमने से नुकसान शुरू होता है।",
+        "mr": "झाडावरील संत्री किंवा मोसंबी फळे; सलग 4 तास -2.2°C तापमान राहिल्यास आतील रस गोठून नुकसान सुरू होते."
+      },
+      "sources": [{ "name": "UF/IFAS Citrus Industry, Nov 2020, Cold protection", "url": "https://crec.ifas.ufl.edu/media/crecifasufledu/extension/extension-publications/2020/2020_nov_cold.pdf" }]
+    },
+    {
+      "id": "tree_wood",
+      "term": { "en": "Mature tree wood (citrus)", "hi": "पेड़ की पक्की टहनी (नींबू वर्गीय)", "mr": "झाडाचे पक्के खोड (लिंबूवर्गीय)" },
+      "definition": {
+        "en": "Hardened woody limbs and trunks of mature citrus trees; wood tolerates colder nights (-3.3°C to -6.7°C for 4 hours) than leaves or fruit.",
+        "hi": "पेड़ की सख्त व पक्की लकड़ी वाली टहनियां, जो पत्तियों और फलों से ज़्यादा ठंड (-3.3°C से -6.7°C, 4 घंटे) सह सकती हैं।",
+        "mr": "झाडाच्या पक्क्या लाकडी फांद्या व खोड, जे पाने व फळांपेक्षा अधिक थंडी (-3.3°C ते -6.7°C, 4 तास) सहन करतात."
+      },
+      "sources": [{ "name": "UGA Extension, Freeze injury and protection in Georgia citrus", "url": "https://fieldreport.caes.uga.edu/publications/B1589/freeze-injury-and-protection-in-georgia-citrus/" }]
+    },
+    {
+      "id": "sugarcane",
+      "term": { "en": "Sugarcane", "hi": "गन्ना", "mr": "ऊस" },
+      "definition": {
+        "en": "Tall perennial grass crop; light frost between 0°C and -2.0°C can nick buds, while colder freezes (-2.0°C and below) kill leaves and growing points.",
+        "hi": "लंबी गन्ना फसल; 0°C से -2.0°C के बीच हल्का पाला कलियों को छू सकता है और -2.0°C से नीचे पत्तियां व ऊपरी भाग खराब हो सकता है।",
+        "mr": "उसाचे पीक; 0°C ते -2.0°C दरम्यान हलक्या थंडीने कळ्यांना इजा होऊ शकते आणि -2.0°C खाली पाने व शेंडा खराब होतो."
+      },
+      "sources": [{ "name": "Indian Farming, Minimizing the Effect of Frost in sugarcane crop", "url": "https://epubs.icar.org.in/index.php/IndFarm/article/view/76317" }]
+    },
+    {
+      "id": "mango",
+      "term": { "en": "Mango", "hi": "आम", "mr": "आंबा" },
+      "definition": {
+        "en": "Tropical fruit crop; flowers and small fruit are chill-sensitive, while mature trees tolerate brief mild frost.",
+        "hi": "उष्णकटिबंधीय फल फसल; इसके फूल और छोटे फल हल्की ठंड से भी प्रभावित होते हैं, जबकि बड़ा पेड़ अधिक ठंड सह लेता है।",
+        "mr": "उष्णकटिबंधीय फळपीक; आंब्याचा मोहर व लहान फळे थंडीला संवेदनशील असतात, तर मोठे झाड थोडी थंडी सहन करते."
+      },
+      "sources": [{ "name": "UF/IFAS, Mango growing in the Florida home landscape (MG216)", "url": "https://ask.ifas.ufl.edu/mg216" }]
+    },
+    {
+      "id": "young_tree",
+      "term": { "en": "Young tree (mango)", "hi": "छोटा पौधा / नया पेड़ (आम)", "mr": "लहान झाड (आंबा)" },
+      "definition": {
+        "en": "Newly planted or young mango trees with thin bark that can suffer severe injury around -1.1°C.",
+        "hi": "नया लगाया गया या छोटा आम का पौधा जिसकी पतली छाल -1.1°C के आसपास गंभीर रूप से क्षतिग्रस्त हो सकती है।",
+        "mr": "नवीन लावलेले किंवा लहान आंब्याचे झाड ज्याची पातळ साल -1.1°C च्या आसपास गंभीर बाधित होऊ शकते."
+      },
+      "sources": [{ "name": "UF/IFAS, Mango growing in the Florida home landscape (MG216)", "url": "https://ask.ifas.ufl.edu/mg216" }]
+    },
+    {
+      "id": "flowering_fruit_set",
+      "term": { "en": "Flowers and fruit set (mango)", "hi": "बौर और छोटे फल बनना (आम)", "mr": "मोहर आणि फळधारणा (आंबा)" },
+      "definition": {
+        "en": "Blossom and tiny initial fruit formation stage; chilling below 4.4°C can injure mango flowers and reduce fruit set.",
+        "hi": "आम में बौर आने और छोटे फल बनने की अवस्था; 4.4°C से नीचे ठंड लगने पर फल लगने में कमी आ सकती है।",
+        "mr": "आंब्याला मोहर येण्याची व लहान फळे धरण्याची अवस्था; 4.4°C खाली थंडी गेल्यास फळधारणा घटू शकते."
+      },
+      "sources": [{ "name": "UF/IFAS HS1499, temperature ranges for tropical fruit crops", "url": "https://ask.ifas.ufl.edu/publication/HS1499/pdf" }]
+    },
+    {
+      "id": "mature_tree",
+      "term": { "en": "Mature tree (mango)", "hi": "पूरी तरह बढ़ा पेड़ (आम)", "mr": "मोठे / पक्के झाड (आंबा)" },
+      "definition": {
+        "en": "Established adult mango trees with thicker canopies and woody trunks that tolerate brief drops near -3.9°C with leaf injury.",
+        "hi": "पूरी तरह बड़ा हो चुका आम का पेड़ जो -3.9°C तक की छोटी ठंड पत्तियों के हल्के नुकसान के साथ सह सकता है।",
+        "mr": "पूर्ण वाढलेले आंब्याचे झाड जे पानांच्या थोड्या नुकसानीसह -3.9°C पर्यंतची अल्प थंडी सहन करू शकते."
+      },
+      "sources": [{ "name": "UF/IFAS, Mango growing in the Florida home landscape (MG216)", "url": "https://ask.ifas.ufl.edu/mg216" }]
+    }
+  ]
+}

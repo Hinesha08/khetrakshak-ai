@@ -4,6 +4,7 @@ import DemoSheet from "../components/DemoSheet";
 import {
   FrostedWindowIcon,
   IconAlert,
+  IconBook,
   IconPin,
   IconRefresh,
   IconSprout,
@@ -12,6 +13,7 @@ import NightDial from "../components/NightDial";
 import RiskBadge from "../components/RiskBadge";
 import WhyBox from "../components/WhyBox";
 import { shouldShowCostEstimate } from "../costEstimate";
+import { getLessonIdForResult } from "../pathshalaStore";
 
 export default function FrostPlan({
   mode,
@@ -24,6 +26,7 @@ export default function FrostPlan({
   onRetryRequest,
   onRetrySetup,
   onSwitchToDemo,
+  onOpenLesson,
   t,
 }) {
   if (isLoading) {
@@ -200,6 +203,17 @@ export default function FrostPlan({
           <WhyBox result={result} t={t} />
 
           {shouldShowCostEstimate(status) && <CostEstimateBox t={t} />}
+
+          {getLessonIdForResult(status) && onOpenLesson && (
+            <button
+              type="button"
+              className="btn btn--glass btn--full"
+              onClick={() => onOpenLesson(getLessonIdForResult(status))}
+            >
+              <IconBook size={18} />
+              <span>{t.learn_more_action}</span>
+            </button>
+          )}
         </>
       )}
 

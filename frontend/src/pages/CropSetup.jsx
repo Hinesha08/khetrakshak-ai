@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import { DISTRICTS } from "../config";
+import pathshalaData from "../data/pathshala_content.json";
 import {
   CropIcon,
   IconAlert,
   IconArrowLeft,
   IconArrowRight,
+  IconHelp,
   IconLock,
   IconPin,
   IconSprout,
@@ -20,6 +22,7 @@ function getCropStages(crop) {
 export default function CropSetup({
   thresholdsData,
   mode,
+  language = "en",
   cropsFallbackNotice,
   selection,
   onChangeSelection,
@@ -29,6 +32,11 @@ export default function CropSetup({
 }) {
   const [step, setStep] = useState(0); // 0 = Location, 1 = Crop, 2 = Stage
   const [gpsStatus, setGpsStatus] = useState("idle");
+  const [glossaryTermId, setGlossaryTermId] = useState(null);
+
+  const glossaryEntry = glossaryTermId
+    ? (pathshalaData.glossary || []).find((g) => g.id === glossaryTermId) || null
+    : null;
 
   const allCrops = thresholdsData.crops || [];
   const isCropEnabled = (c) =>
@@ -335,39 +343,57 @@ export default function CropSetup({
 
                       if (isLocked) {
                         return (
-                          <button
-                            key={stage.id}
-                            type="button"
-                            disabled
-                            className="stage-chip stage-chip--locked"
-                          >
-                            <IconLock size={14} />
-                            <span>{stageLabel}</span>
-                            <span className="stage-chip__lock-note">
-                              {t.setup_needs_expert_review}
-                            </span>
-                          </button>
+                          <div key={stage.id} className="stage-chip-wrap">
+                            <button
+                              type="button"
+                              disabled
+                              className="stage-chip stage-chip--locked"
+                            >
+                              <IconLock size={14} />
+                              <span>{stageLabel}</span>
+                              <span className="stage-chip__lock-note">
+                                {t.setup_needs_expert_review}
+                              </span>
+                            </button>
+                            <button
+                              type="button"
+                              className="stage-help-btn"
+                              aria-label={`${t.glossary_term_help}: ${stageLabel}`}
+                              onClick={() => setGlossaryTermId(stage.id)}
+                            >
+                              ?
+                            </button>
+                          </div>
                         );
                       }
 
                       return (
-                        <button
-                          key={stage.id}
-                          type="button"
-                          role="radio"
-                          aria-checked={active}
-                          className={`stage-chip ${
-                            active ? "stage-chip--active" : ""
-                          }`}
-                          onClick={() =>
-                            onChangeSelection({
-                              ...selection,
-                              stageId: stage.id,
-                            })
-                          }
-                        >
-                          {stageLabel}
-                        </button>
+                        <div key={stage.id} className="stage-chip-wrap">
+                          <button
+                            type="button"
+                            role="radio"
+                            aria-checked={active}
+                            className={`stage-chip ${
+                              active ? "stage-chip--active" : ""
+                            }`}
+                            onClick={() =>
+                              onChangeSelection({
+                                ...selection,
+                                stageId: stage.id,
+                              })
+                            }
+                          >
+                            {stageLabel}
+                          </button>
+                          <button
+                            type="button"
+                            className="stage-help-btn"
+                            aria-label={`${t.glossary_term_help}: ${stageLabel}`}
+                            onClick={() => setGlossaryTermId(stage.id)}
+                          >
+                            ?
+                          </button>
+                        </div>
                       );
                     })}
                   </div>
@@ -412,6 +438,53 @@ export default function CropSetup({
           </section>
         </div>
       </div>
+
+      {glossaryEntry && (
+        <div
+          className="sheet-backdrop"
+          role="presentation"
+          onClick={() => setGlossaryTermId(null)}
+        >
+          <div
+            className="bottom-sheet"
+            role="dialog"
+            aria-modal="true"
+            aria-label={glossaryEntry.term?.[language] || glossaryEntry.term?.en}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="bottom-sheet__handle" />
+            <div className="bottom-sheet__head">
+              <div>
+                <h3 className="panel-title">
+                  {glossaryEntry.term?.[language] || glossaryEntry.term?.en}
+                </h3>
+                <p className="panel-body">
+                  {glossaryEntry.definition?.[language] ||
+                    glossaryEntry.definition?.en}
+                </p>
+              </div>
+              <button
+                type="button"
+                className="btn-inline"
+                onClick={() => setGlossaryTermId(null)}
+              >
+                {t.demo_close}
+              </button>
+            </div>
+            {glossaryEntry.sources?.[0] && (
+              <p className="glossary-modal-src">
+                <a
+                  href={glossaryEntry.sources[0].url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {glossaryEntry.sources[0].name}
+                </a>
+              </p>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

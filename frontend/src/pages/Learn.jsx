@@ -1,12 +1,233 @@
-import React from "react";
-import { IconBook, IconHome, IconSprout } from "../components/Icons";
+import React, { useEffect, useState } from "react";
+import {
+  IconArrowLeft,
+  IconArrowRight,
+  IconBook,
+  IconCheck,
+  IconHome,
+  IconRefresh,
+  IconSprout,
+} from "../components/Icons";
+import pathshalaData from "../data/pathshala_content.json";
+import {
+  filterGlossary,
+  loadPathshalaProgress,
+  saveQuizProgress,
+} from "../pathshalaStore";
 
-export default function Learn({ onBackHome, t }) {
-  const upcomingTopics = [
-    t.learn_preview_one,
-    t.learn_preview_two,
-    t.learn_preview_three,
-  ];
+export default function Learn({
+  language = "en",
+  initialLessonId = null,
+  onClearInitialLesson,
+  onBackHome,
+  t,
+}) {
+  const [tab, setTab] = useState("lessons"); // "lessons" | "glossary"
+  const [activeLessonId, setActiveLessonId] = useState(initialLessonId);
+  const [glossaryQuery, setGlossaryQuery] = useState("");
+  const [progress, setProgress] = useState(() => loadPathshalaProgress());
+
+  // Quiz state for the currently opened lesson
+  const [answers, setAnswers] = useState({});
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (initialLessonId) {
+      setTab("lessons");
+      setActiveLessonId(initialLessonId);
+      setAnswers({});
+      setSubmitted(false);
+    }
+  }, [initialLessonId]);
+
+  const lessons = pathshalaData.lessons || [];
+  const glossary = pathshalaData.glossary || [];
+  const activeLesson = lessons.find((l) => l.id === activeLessonId) || null;
+  const filteredGlossary = filterGlossary(glossary, glossaryQuery, language);
+
+  const openLesson = (id) => {
+    setActiveLessonId(id);
+    setAnswers({});
+    setSubmitted(false);
+  };
+
+  const closeLesson = () => {
+    setActiveLessonId(null);
+    setAnswers({});
+    setSubmitted(false);
+    onClearInitialLesson?.();
+  };
+
+  const handleSelectOption = (qIdx, optIdx) => {
+    if (submitted) return;
+    setAnswers((prev) => ({ ...prev, [qIdx]: optIdx }));
+  };
+
+  const handleSubmitQuiz = () => {
+    if (!activeLesson) return;
+    const quiz = activeLesson.quiz || [];
+    const score = quiz.reduce(
+      (acc, q, idx) => (answers[idx] === q.correctIndex ? acc + 1 : acc),
+      0
+    );
+    const updated = saveQuizProgress(activeLesson.id, score, quiz.length);
+    setProgress({ completed: updated.completed, bestScores: updated.bestScores });
+    setSubmitted(true);
+  };
+
+  const handleRetryQuiz = () => {
+    setAnswers({});
+    setSubmitted(false);
+  };
+
+  if (activeLesson) {
+    const title = activeLesson.title?.[language] || activeLesson.title?.en;
+    const points = activeLesson.points?.[language] || activeLesson.points?.en || [];
+    const doTonight =
+      activeLesson.do_tonight?.[language] || activeLesson.do_tonight?.en;
+    const remember =
+      activeLesson.remember?.[language] || activeLesson.remember?.en;
+    const quiz = activeLesson.quiz || [];
+    const allAnswered = quiz.every((_, idx) => answers[idx] !== undefined);
+    const currentScore = quiz.reduce(
+      (acc, q, idx) => (answers[idx] === q.correctIndex ? acc + 1 : acc),
+      0
+    );
+
+    return (
+      <div className="page page-learn">
+        <button
+          type="button"
+          className="btn btn--glass"
+          onClick={closeLesson}
+        >
+          <IconArrowLeft size={18} />
+          <span>{t.learn_back_lessons}</span>
+        </button>
+
+        <article className="glass-panel lesson-detail">
+          <div className="lesson-detail__top">
+            <h1 className="page-title">{title}</h1>
+            {activeLesson.reviewed_by_expert === false && (
+              <span className="review-pill">{t.learn_unreviewed_tag}</span>
+            )}
+          </div>
+
+          <ul className="lesson-points">
+            {points.map((pt, idx) => (
+              <li key={idx}>{pt}</li>
+            ))}
+          </ul>
+
+          <div className="lesson-callout lesson-callout--action">
+            <strong>{t.learn_do_tonight}: </strong>
+            <span>{doTonight}</span>
+          </div>
+
+          <div className="lesson-callout lesson-callout--remember">
+            <strong>{t.learn_remember}: </strong>
+            <span>{remember}</span>
+          </div>
+
+          {activeLesson.sources && activeLesson.sources.length > 0 && (
+            <div className="lesson-sources">
+              <div className="lesson-sources__label">{t.why_sources_links}:</div>
+              <ul>
+                {activeLesson.sources.map((src) => (
+                  <li key={src.url}>
+                    <a href={src.url} target="_blank" rel="noreferrer">
+                      {src.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </article>
+
+        {/* 3-Question Quiz */}
+        <section className="light-frost-panel quiz-panel">
+          <h2 className="light-panel__title">{t.quiz_heading}</h2>
+
+          <div className="quiz-questions">
+            {quiz.map((q, qIdx) => {
+              const qText = q.question?.[language] || q.question?.en;
+              const opts = q.options?.[language] || q.options?.en || [];
+              const expText = q.explanation?.[language] || q.explanation?.en;
+              const chosen = answers[qIdx];
+
+              return (
+                <div key={qIdx} className="quiz-item">
+                  <p className="quiz-item__q">
+                    {qIdx + 1}. {qText}
+                  </p>
+                  <div className="quiz-options">
+                    {opts.map((optLabel, oIdx) => {
+                      const isChosen = chosen === oIdx;
+                      const isCorrect = q.correctIndex === oIdx;
+                      let stateClass = "";
+                      if (submitted) {
+                        if (isCorrect) stateClass = "quiz-opt--correct";
+                        else if (isChosen) stateClass = "quiz-opt--wrong";
+                      } else if (isChosen) {
+                        stateClass = "quiz-opt--selected";
+                      }
+
+                      return (
+                        <button
+                          key={oIdx}
+                          type="button"
+                          className={`quiz-opt ${stateClass}`}
+                          aria-pressed={isChosen}
+                          onClick={() => handleSelectOption(qIdx, oIdx)}
+                        >
+                          <span>{optLabel}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {submitted && (
+                    <p className="quiz-explanation">{expText}</p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          {!submitted ? (
+            <button
+              type="button"
+              className="btn btn--cyan btn--large"
+              disabled={!allAnswered}
+              onClick={handleSubmitQuiz}
+            >
+              <span>{t.quiz_submit}</span>
+              <IconArrowRight size={20} />
+            </button>
+          ) : (
+            <div className="quiz-result">
+              <div className="quiz-score">
+                <IconCheck size={22} />
+                <span>
+                  {t.quiz_score_label}: {currentScore} / {quiz.length}
+                </span>
+              </div>
+              <button
+                type="button"
+                className="btn btn--glass-dark"
+                onClick={handleRetryQuiz}
+              >
+                <IconRefresh size={18} />
+                <span>{t.quiz_retry}</span>
+              </button>
+            </div>
+          )}
+        </section>
+      </div>
+    );
+  }
+
+  const completedCount = lessons.filter((l) => progress.completed[l.id]).length;
 
   return (
     <div className="page page-learn">
@@ -15,22 +236,113 @@ export default function Learn({ onBackHome, t }) {
         <h1 className="page-title">{t.learn_title}</h1>
       </div>
 
-      <section className="glass-panel">
-        <div className="learn-badge">
-          <IconSprout size={26} />
-        </div>
-        <h2 className="panel-title">{t.learn_coming_title}</h2>
-        <p className="panel-body">{t.learn_coming_body}</p>
+      <p className="panel-sub">
+        {t.learn_progress_summary}: {completedCount} / {lessons.length}
+      </p>
 
-        <ul className="learn-list">
-          {upcomingTopics.map((topic, idx) => (
-            <li key={idx} className="learn-list__item">
-              <span className="learn-list__num">{idx + 1}</span>
-              <span>{topic}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {/* Lessons / Glossary Switch */}
+      <div className="pathshala-tabs" role="tablist">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "lessons"}
+          className={`step-pill ${tab === "lessons" ? "step-pill--active" : ""}`}
+          onClick={() => setTab("lessons")}
+        >
+          <IconBook size={18} />
+          <span>{t.learn_tab_lessons}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "glossary"}
+          className={`step-pill ${tab === "glossary" ? "step-pill--active" : ""}`}
+          onClick={() => setTab("glossary")}
+        >
+          <IconSprout size={18} />
+          <span>{t.learn_tab_glossary}</span>
+        </button>
+      </div>
+
+      {tab === "lessons" ? (
+        <div className="lesson-list">
+          {lessons.map((lesson, idx) => {
+            const done = Boolean(progress.completed[lesson.id]);
+            const best = progress.bestScores[lesson.id];
+            const totalQ = (lesson.quiz || []).length;
+            const title = lesson.title?.[language] || lesson.title?.en;
+
+            return (
+              <button
+                key={lesson.id}
+                type="button"
+                className="glass-panel lesson-card"
+                onClick={() => openLesson(lesson.id)}
+              >
+                <div className="lesson-card__num">{idx + 1}</div>
+                <div className="lesson-card__body">
+                  <span className="lesson-card__title">{title}</span>
+                  <span className="lesson-card__meta">
+                    {done
+                      ? `${t.quiz_best_score}: ${best}/${totalQ}`
+                      : t.learn_tap_to_read}
+                  </span>
+                </div>
+                {done ? (
+                  <span className="lesson-done-pill">
+                    <IconCheck size={16} />
+                  </span>
+                ) : (
+                  <IconArrowRight size={20} />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      ) : (
+        <section className="glass-panel glossary-panel">
+          <label className="field-label" htmlFor="glossary-search">
+            {t.glossary_search_label}
+          </label>
+          <input
+            id="glossary-search"
+            type="search"
+            className="glossary-search-input"
+            placeholder={t.glossary_search_placeholder}
+            value={glossaryQuery}
+            onChange={(e) => setGlossaryQuery(e.target.value)}
+          />
+
+          {filteredGlossary.length === 0 ? (
+            <p className="panel-sub">{t.glossary_no_results}</p>
+          ) : (
+            <div className="glossary-list">
+              {filteredGlossary.map((entry) => {
+                const termText = entry.term?.[language] || entry.term?.en;
+                const defText =
+                  entry.definition?.[language] || entry.definition?.en;
+                const src = entry.sources?.[0];
+                return (
+                  <article key={entry.id} className="light-frost-panel glossary-card">
+                    <h3 className="light-panel__title">{termText}</h3>
+                    <p className="light-panel__body">{defText}</p>
+                    {src && (
+                      <a
+                        className="glossary-card__src"
+                        href={src.url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {src.name}
+                      </a>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      )}
 
       <button
         type="button"
