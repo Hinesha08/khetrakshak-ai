@@ -24,11 +24,12 @@ This guide explains how to deploy the backend zip (`dist/frost_plan_lambda.zip`)
 1. In your Lambda function, open the **Configuration** tab.
 2. In the left menu, click **Environment variables** -> **Edit** -> **Add environment variable**.
 3. Add **`BEDROCK_MODEL_ID`** with your chosen Bedrock model or inference profile ID (for example `apac.amazon.nova-lite-v1:0`).
-4. **`AWS_REGION`**: Lambda reserves `AWS_REGION` and automatically sets it to the region where your function runs (`ap-south-1` when created in Mumbai), so you do **not** add `AWS_REGION` manually in the console. Our code reads `AWS_REGION` automatically and defaults to `ap-south-1`.
-5. Optional CORS variables (pick **one** place for CORS so you never get duplicate `Access-Control-Allow-Origin` headers):
+4. Optional CORS variables (pick **one** place for CORS so you never get duplicate `Access-Control-Allow-Origin` headers):
    - If the Lambda **Function URL** handles CORS, set `HANDLER_ADDS_CORS` = `false`.
    - If the Python handler adds CORS, leave `HANDLER_ADDS_CORS` = `true` (default) and set `ALLOWED_ORIGIN` = your Amplify website URL.
-6. Click **Save**.
+5. Click **Save**.
+
+> **Do NOT add `AWS_REGION` as an environment variable:** AWS Lambda reserves `AWS_REGION` and sets it automatically from the function's deployment region (such as `ap-south-1`). Attempting to add `AWS_REGION` manually in Lambda Environment variables is rejected by AWS. Our code reads `AWS_REGION` automatically and defaults to `ap-south-1`.
 
 ---
 
