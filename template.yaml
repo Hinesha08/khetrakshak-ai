@@ -1,0 +1,51 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: KhetRakshak AI - local and deployable frost-protection backend (AWS SAM).
+
+Globals:
+  Api:
+    Cors:
+      AllowMethods: "'OPTIONS,POST'"
+      AllowHeaders: "'Content-Type,Authorization'"
+      AllowOrigin: "'http://localhost:5173'"
+  Function:
+    Runtime: python3.13
+    Timeout: 15
+    MemorySize: 256
+
+Resources:
+  CropDataLayer:
+    Type: AWS::Serverless::LayerVersion
+    Properties:
+      LayerName: khetrakshak-crop-data
+      Description: Sourced crop frost threshold tables (crop_thresholds.json).
+      ContentUri: data/
+      CompatibleRuntimes:
+        - python3.12
+        - python3.13
+
+  FrostPlanFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: frost_plan.handler.lambda_handler
+      Description: Evaluates hourly Open-Meteo frost risk and explains facts via Bedrock or code template.
+      Layers:
+        - !Ref CropDataLayer
+      Environment:
+        Variables:
+          BEDROCK_MODEL_ID: ""
+          ALLOWED_ORIGIN: "http://localhost:5173"
+          HANDLER_ADDS_CORS: "true"
+          CROP_DATA_PATH: "/opt/crop_thresholds.json"
+      Events:
+        FrostPlanPost:
+          Type: Api
+          Properties:
+            Path: /frost-plan
+            Method: POST
+
+Outputs:
+  LocalApiEndpoint:
+    Description: Local SAM API endpoint URL for frontend/.env (VITE_API_URL)
+    Value: "http://127.0.0.1:3000/frost-plan"

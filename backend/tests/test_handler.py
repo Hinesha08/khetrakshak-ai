@@ -341,6 +341,47 @@ class TestLambdaHandler(unittest.TestCase):
         self.assertEqual(body["status"], "grey")
         self.assertIn("expert review", body["missing_data_message"].lower())
 
+    def test_api_gateway_proxy_event_returns_engine_color_unchanged(self) -> None:
+        from frost_plan.risk_engine import assess_frost_risk, load_thresholds
+
+        fake_fn = _fake_success_forecast([1.0, -2.5, -3.0, -2.8, 0.5])
+        forecast = fake_fn(31.10, 77.17)
+        expected = assess_frost_risk(
+            crop_id="wheat",
+            stage_id="flowering",
+            hourly_forecast=forecast["readings"],
+            forecast_fetched_at=forecast["forecast_fetched_at"],
+            thresholds_data=load_thresholds(DEFAULT_THRESHOLDS_PATH),
+        )
+
+        api_gw_proxy_event = {
+            "resource": "/frost-plan",
+            "path": "/frost-plan",
+            "httpMethod": "POST",
+            "headers": {"Origin": "http://localhost:5173", "Content-Type": "application/json"},
+            "requestContext": {"resourcePath": "/frost-plan", "httpMethod": "POST", "stage": "Prod"},
+            "isBase64Encoded": False,
+            "body": json.dumps(
+                {
+                    "action": "frost_plan",
+                    "crop": "wheat",
+                    "stage": "flowering",
+                    "latitude": 31.10,
+                    "longitude": 77.17,
+                    "language": "en",
+                }
+            ),
+        }
+
+        with patch.dict(os.environ, {"BEDROCK_MODEL_ID": ""}):
+            resp = lambda_handler(api_gw_proxy_event, None, forecast_fn=fake_fn)
+
+        self.assertEqual(resp["statusCode"], 200)
+        body = json.loads(resp["body"])
+        self.assertEqual(body["status"], expected["status"])
+        self.assertEqual(body["status"], "red")
+        self.assertFalse(body["explanation"]["ai"])
+
 
 if __name__ == "__main__":
     unittest.main()

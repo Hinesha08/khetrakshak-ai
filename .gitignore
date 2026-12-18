@@ -12,6 +12,7 @@ credentials
 node_modules/
 dist/
 build/
+.aws-sam/
 .amplify/
 __pycache__/
 *.pyc
