@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { fetchCropsCatalog, fetchFrostPlan } from "./api";
+import { fetchFrostPlan, loadCropsOrFallback } from "./api";
 import thresholdsData from "./data/crop_thresholds.json";
 import sampleResults from "./data/sample_results.json";
 import {
@@ -169,18 +169,8 @@ export default function App() {
   const t = TRANSLATIONS[language] || TRANSLATIONS.en;
 
   const loadCrops = useCallback(async () => {
-    try {
-      const data = await fetchCropsCatalog();
-      if (data && Array.isArray(data.crops)) {
-        setCatalog(data);
-        setCropsFallbackNotice(false);
-        return;
-      }
-      throw new Error("Invalid crops response");
-    } catch {
-      setCatalog(thresholdsData);
-      setCropsFallbackNotice(true);
-    }
+    const { catalog: nextCatalog } = await loadCropsOrFallback(thresholdsData);
+    setCatalog(nextCatalog);
   }, []);
 
   useEffect(() => {
@@ -220,11 +210,13 @@ export default function App() {
         language,
         district: currentSelection.locationLabel,
       });
+      setCropsFallbackNotice(false);
       setPlanResult({
         ...data,
         district_name: currentSelection.locationLabel || null,
       });
     } catch (err) {
+      setCropsFallbackNotice(true);
       setServerError(err?.code || "unreachable");
     } finally {
       setIsLoading(false);

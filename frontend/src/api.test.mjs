@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import test from "node:test";
-import { ApiRequestError, fetchFrostPlan } from "./api.js";
+import { fileURLToPath } from "node:url";
+import { ApiRequestError, fetchFrostPlan, loadCropsOrFallback } from "./api.js";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
 
 // Provide minimal browser globals for api.js when executed under Node.
 if (typeof globalThis.window === "undefined") {
@@ -85,4 +90,23 @@ test("fetchFrostPlan throws 'http' on server error or invalid missing status", a
   } finally {
     globalThis.fetch = originalFetch;
   }
+});
+
+test("loadCropsOrFallback uses bundled crop list silently without showing offline banner", async () => {
+  const bundled = { crops: [{ id: "wheat" }], coming_soon: [] };
+  const failingFetch = async () => {
+    throw new ApiRequestError("http", "Server returned HTTP 404");
+  };
+
+  const res = await loadCropsOrFallback(bundled, failingFetch);
+  assert.deepEqual(res.catalog, bundled);
+  assert.equal(res.showOfflineBanner, false);
+
+  // Confirm App.jsx only sets cropsFallbackNotice=true when a Live frost_plan request fails.
+  const appSrc = fs.readFileSync(path.join(HERE, "App.jsx"), "utf8");
+  assert.match(appSrc, /loadCropsOrFallback\(thresholdsData\)/);
+  assert.match(
+    appSrc,
+    /catch\s*\(err\)\s*\{\s*setCropsFallbackNotice\(true\);\s*setServerError/
+  );
 });

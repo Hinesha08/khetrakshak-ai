@@ -49,6 +49,26 @@ export function fetchCropsCatalog() {
   return postAction({ action: "crops" });
 }
 
+/**
+ * Load crop dropdown metadata from the backend when available, or fall back
+ * silently to the bundled crop_thresholds.json without showing an offline banner
+ * before any Live assessment request has actually failed.
+ */
+export async function loadCropsOrFallback(
+  fallbackCatalog,
+  fetchFn = fetchCropsCatalog
+) {
+  try {
+    const data = await fetchFn();
+    if (data && Array.isArray(data.crops)) {
+      return { catalog: data, showOfflineBanner: false };
+    }
+  } catch {
+    // Use bundled crop list silently; only Live frost_plan failures show the banner.
+  }
+  return { catalog: fallbackCatalog, showOfflineBanner: false };
+}
+
 export async function fetchFrostPlan({
   crop,
   stage,
