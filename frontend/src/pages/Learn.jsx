@@ -11,14 +11,16 @@ import {
 } from "../components/Icons";
 import pathshalaData from "../data/pathshala_content.json";
 import GlossaryCardBody from "../components/GlossaryCardBody";
+import { filterGlossary } from "../pathshalaStore";
 import {
-  filterGlossary,
-  loadPathshalaProgress,
-  saveQuizProgress,
-} from "../pathshalaStore";
+  GUEST_PROFILE_ID,
+  loadProgressForProfile,
+  saveQuizProgressForProfile,
+} from "../profileStore";
 
 export default function Learn({
   language = "en",
+  profileId = GUEST_PROFILE_ID,
   initialLessonId = null,
   onClearInitialLesson,
   onBackHome,
@@ -27,11 +29,19 @@ export default function Learn({
   const [tab, setTab] = useState("lessons"); // "lessons" | "glossary"
   const [activeLessonId, setActiveLessonId] = useState(initialLessonId);
   const [glossaryQuery, setGlossaryQuery] = useState("");
-  const [progress, setProgress] = useState(() => loadPathshalaProgress());
+  const [progress, setProgress] = useState(() =>
+    loadProgressForProfile(profileId)
+  );
 
   // Quiz state for the currently opened lesson
   const [answers, setAnswers] = useState({});
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    setProgress(loadProgressForProfile(profileId));
+    setAnswers({});
+    setSubmitted(false);
+  }, [profileId]);
 
   useEffect(() => {
     if (initialLessonId) {
@@ -72,7 +82,12 @@ export default function Learn({
       (acc, q, idx) => (answers[idx] === q.correctIndex ? acc + 1 : acc),
       0
     );
-    const updated = saveQuizProgress(activeLesson.id, score, quiz.length);
+    const updated = saveQuizProgressForProfile(
+      profileId,
+      activeLesson.id,
+      score,
+      quiz.length
+    );
     setProgress({ completed: updated.completed, bestScores: updated.bestScores });
     setSubmitted(true);
   };

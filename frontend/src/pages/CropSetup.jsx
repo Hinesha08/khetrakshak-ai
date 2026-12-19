@@ -9,6 +9,7 @@ import {
   searchPlaces,
 } from "../geocode";
 import { TRANSLATIONS } from "../i18n";
+import { applySavedFieldToSelection } from "../profileStore";
 import pathshalaData from "../data/pathshala_content.json";
 import GlossaryCardBody from "../components/GlossaryCardBody";
 import {
@@ -36,6 +37,9 @@ export default function CropSetup({
   onChangeSelection,
   onSubmit,
   onPreviewGrey,
+  recentFields = [],
+  favouriteFields = [],
+  onToggleFavourite,
   t,
 }) {
   const [step, setStep] = useState(0); // 0 = Location, 1 = Crop, 2 = Stage
@@ -43,6 +47,8 @@ export default function CropSetup({
   const [glossaryTermId, setGlossaryTermId] = useState(null);
   const [cropQuery, setCropQuery] = useState("");
   const [showLockedCrops, setShowLockedCrops] = useState(false);
+  const [savedNotice, setSavedNotice] = useState(null); // null | "prefilled" | "unavailable"
+  const [favLimitMsg, setFavLimitMsg] = useState(false);
 
   // Live-only area/village/town geocoding search
   const [placeQuery, setPlaceQuery] = useState("");
@@ -186,6 +192,7 @@ export default function CropSetup({
       stageId: nextStage,
     };
     onChangeSelection(nextSelection);
+    setSavedNotice(null);
 
     if (cropStages.length === 0) {
       // Crops without stages (Potato, Sugarcane) skip step 3 straight to the Frost Plan.
@@ -193,6 +200,35 @@ export default function CropSetup({
     } else {
       setStep(2);
     }
+  };
+
+  const handleSelectSavedField = (savedField) => {
+    const res = applySavedFieldToSelection(savedField, thresholdsData);
+    onChangeSelection(res.selection);
+    setFavLimitMsg(false);
+    if (!res.ok) {
+      setSavedNotice("unavailable");
+      setStep(1);
+      return;
+    }
+    setSavedNotice("prefilled");
+    const chosenCrop = allEnabledCrops.find((c) => c.id === res.selection.cropId);
+    const hasStages = chosenCrop && getCropStages(chosenCrop).length > 0;
+    setStep(hasStages ? 2 : 1);
+  };
+
+  const isSelectionSavedFav = favouriteFields.some(
+    (f) =>
+      f.cropId === selection.cropId &&
+      (f.stageId || "") === (selection.stageId || "") &&
+      Math.abs(Number(f.latitude) - Number(selection.latitude)) < 0.001 &&
+      Math.abs(Number(f.longitude) - Number(selection.longitude)) < 0.001
+  );
+
+  const handleClickToggleFav = () => {
+    if (!onToggleFavourite) return;
+    const res = onToggleFavourite(selection);
+    setFavLimitMsg(Boolean(res && !res.ok && res.reason === "limit_reached"));
   };
 
   return (
@@ -240,6 +276,68 @@ export default function CropSetup({
           <section className="step-slide" aria-hidden={step !== 0}>
             <div className="glass-panel">
               <h2 className="panel-title">{t.setup_location_label}</h2>
+
+              {(favouriteFields.length > 0 || recentFields.length > 0) && (
+                <div className="saved-fields-box">
+                  {favouriteFields.length > 0 && (
+                    <div className="saved-fields-group">
+                      <span className="saved-fields-label">
+                        {t.profile_saved_favourites}
+                      </span>
+                      <div className="saved-fields-chips" role="list">
+                        {favouriteFields.map((field) => {
+                          const cropTitle =
+                            t.crop_names?.[field.cropId] || field.cropId;
+                          const stageTitle = field.stageId
+                            ? ` • ${t.stage_names?.[field.stageId] || field.stageId}`
+                            : "";
+                          return (
+                            <button
+                              key={`fav-${field.id}`}
+                              type="button"
+                              role="listitem"
+                              className="saved-field-chip saved-field-chip--fav"
+                              onClick={() => handleSelectSavedField(field)}
+                            >
+                              {field.locationLabel} • {cropTitle}
+                              {stageTitle}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {recentFields.length > 0 && (
+                    <div className="saved-fields-group">
+                      <span className="saved-fields-label">
+                        {t.profile_recent_fields}
+                      </span>
+                      <div className="saved-fields-chips" role="list">
+                        {recentFields.map((field) => {
+                          const cropTitle =
+                            t.crop_names?.[field.cropId] || field.cropId;
+                          const stageTitle = field.stageId
+                            ? ` • ${t.stage_names?.[field.stageId] || field.stageId}`
+                            : "";
+                          return (
+                            <button
+                              key={`rec-${field.id}`}
+                              type="button"
+                              role="listitem"
+                              className="saved-field-chip"
+                              onClick={() => handleSelectSavedField(field)}
+                            >
+                              {field.locationLabel} • {cropTitle}
+                              {stageTitle}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
 
               <button
                 type="button"
@@ -415,6 +513,17 @@ export default function CropSetup({
           <section className="step-slide" aria-hidden={step !== 1}>
             <div className="glass-panel">
               <h2 className="panel-title">{t.setup_crop_label}</h2>
+
+              {savedNotice === "unavailable" && (
+                <p className="status-hint status-hint--warn" role="status">
+                  {t.setup_saved_crop_unavailable}
+                </p>
+              )}
+              {savedNotice === "prefilled" && (
+                <p className="status-hint status-hint--ok" role="status">
+                  {t.profile_prefilled_notice}
+                </p>
+              )}
 
               <div className="crop-search-box">
                 <label className="field-label" htmlFor="setup-crop-search">
@@ -649,6 +758,33 @@ export default function CropSetup({
               )}
 
               <div className="step-nav step-nav--col">
+                {savedNotice === "prefilled" && (
+                  <p className="status-hint status-hint--ok" role="status">
+                    {t.profile_prefilled_notice}
+                  </p>
+                )}
+
+                {selection.cropId && selection.latitude !== null && (
+                  <div className="fav-save-wrap">
+                    <button
+                      type="button"
+                      className="btn btn--glass btn--full"
+                      onClick={handleClickToggleFav}
+                    >
+                      <span>
+                        {isSelectionSavedFav
+                          ? t.profile_remove_favourite
+                          : t.profile_save_favourite}
+                      </span>
+                    </button>
+                    {favLimitMsg && (
+                      <p className="status-hint status-hint--warn" role="status">
+                        {t.profile_favourite_limit}
+                      </p>
+                    )}
+                  </div>
+                )}
+
                 <button
                   type="button"
                   className="btn btn--cyan btn--large"

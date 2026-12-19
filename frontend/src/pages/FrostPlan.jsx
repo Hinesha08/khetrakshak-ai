@@ -27,6 +27,10 @@ export default function FrostPlan({
   onRetrySetup,
   onSwitchToDemo,
   onOpenLesson,
+  canSaveFavourite = false,
+  isFavourite = false,
+  onToggleFavourite,
+  favouriteLimitReached = false,
   t,
 }) {
   if (isLoading) {
@@ -144,6 +148,22 @@ export default function FrostPlan({
             </span>
           )}
         </div>
+        {canSaveFavourite && onToggleFavourite && (
+          <div className="plan-fav-row">
+            <button
+              type="button"
+              className="btn-inline"
+              onClick={onToggleFavourite}
+            >
+              {isFavourite ? t.profile_remove_favourite : t.profile_save_favourite}
+            </button>
+            {favouriteLimitReached && (
+              <span className="status-hint status-hint--warn" role="status">
+                {t.profile_favourite_limit}
+              </span>
+            )}
+          </div>
+        )}
       </header>
 
       <RiskBadge status={status} t={t} />

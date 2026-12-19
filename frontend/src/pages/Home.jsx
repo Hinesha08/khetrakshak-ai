@@ -1,11 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { IconArrowRight, IconHelp } from "../components/Icons";
+import { GUEST_PROFILE_ID } from "../profileStore";
+import { IconArrowRight, IconCheck, IconHelp, IconPlus, IconUser } from "../components/Icons";
 
 export default function Home({
   onCheckCrop,
   onOpenHelp,
   hasAnimatedTemp,
   onFinishTempAnim,
+  activeProfileId,
+  profiles = [],
+  onSelectProfile,
+  onOpenProfileSheet,
   t,
 }) {
   const [heroTemp, setHeroTemp] = useState(() => {
@@ -147,6 +152,56 @@ export default function Home({
 
           <p className="hero-trust">{t.home_how_short}</p>
         </div>
+      </section>
+
+      {/* First-screen guest & profile-on-this-device card */}
+      <section className="glass-panel home-profile-card">
+        <div className="home-profile-card__head">
+          <IconUser size={18} />
+          <h2 className="panel-title">{t.profile_bar_label}</h2>
+        </div>
+
+        <div className="home-profile-pills" role="list">
+          <button
+            type="button"
+            role="listitem"
+            className={`profile-pill ${
+              activeProfileId === GUEST_PROFILE_ID ? "profile-pill--active" : ""
+            }`}
+            onClick={() => onSelectProfile?.(GUEST_PROFILE_ID)}
+          >
+            {activeProfileId === GUEST_PROFILE_ID && <IconCheck size={15} />}
+            <span>{t.profile_continue_guest}</span>
+          </button>
+
+          {profiles.map((p, idx) => {
+            const label = p.name ? p.name : `${t.profile_default_name} ${idx + 1}`;
+            const isActive = activeProfileId === p.id;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                role="listitem"
+                className={`profile-pill ${isActive ? "profile-pill--active" : ""}`}
+                onClick={() => onSelectProfile?.(p.id)}
+              >
+                {isActive && <IconCheck size={15} />}
+                <span>{label}</span>
+              </button>
+            );
+          })}
+
+          <button
+            type="button"
+            className="profile-pill profile-pill--create"
+            onClick={onOpenProfileSheet}
+          >
+            <IconPlus size={15} />
+            <span>{t.profile_create_btn}</span>
+          </button>
+        </div>
+
+        <p className="profile-device-note">{t.profile_device_warning}</p>
       </section>
     </div>
   );

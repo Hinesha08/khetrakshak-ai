@@ -13,7 +13,7 @@ export const ENABLED_CROP_IDS = new Set([
 ]);
 
 export function isCropSelectable(crop) {
-  if (!crop || crop.needs_expert_review) return false;
+  if (!crop || crop.id === "mango" || crop.needs_expert_review) return false;
   return typeof crop.enabled === "boolean"
     ? crop.enabled
     : ENABLED_CROP_IDS.has(crop.id);

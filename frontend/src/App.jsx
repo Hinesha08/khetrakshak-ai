@@ -14,7 +14,22 @@ import {
   IconHelp,
   IconHome,
   IconSprout,
+  IconUser,
 } from "./components/Icons";
+import ProfileSheet from "./components/ProfileSheet";
+import {
+  EMPTY_SELECTION,
+  GUEST_PROFILE_ID,
+  createProfile,
+  deleteAllProfiles,
+  deleteProfile,
+  getFieldsForProfile,
+  listProfiles,
+  loadActiveProfileId,
+  recordRecentField,
+  saveActiveProfileId,
+  toggleFavouriteField,
+} from "./profileStore";
 import About from "./pages/About";
 import CropSetup from "./pages/CropSetup";
 import FrostPlan from "./pages/FrostPlan";
@@ -142,7 +157,25 @@ function pickSampleForSetup(selection) {
 }
 
 export default function App() {
-  const [language, setLanguage] = useState(() => getSavedLanguage() || "en");
+  const [activeProfileId, setActiveProfileId] = useState(() =>
+    loadActiveProfileId()
+  );
+  const [profiles, setProfiles] = useState(() => listProfiles());
+  const [isProfileSheetOpen, setIsProfileSheetOpen] = useState(false);
+  const [profileSwitchSeq, setProfileSwitchSeq] = useState(0);
+  const [fieldsTick, setFieldsTick] = useState(0);
+  const [favLimitBanner, setFavLimitBanner] = useState(false);
+
+  const [language, setLanguage] = useState(() => {
+    const activeId = loadActiveProfileId();
+    if (activeId !== GUEST_PROFILE_ID) {
+      const p = listProfiles().find((item) => item.id === activeId);
+      if (p?.language && TRANSLATIONS[p.language]) {
+        return p.language;
+      }
+    }
+    return getSavedLanguage() || "en";
+  });
   const [page, setPage] = useState("home");
   const [mode, setMode] = useState("live"); // "live" | "demo"
 
@@ -167,6 +200,74 @@ export default function App() {
 
   // NOTE: Hindi and Marathi translations must be reviewed by a native speaker before the demo.
   const t = TRANSLATIONS[language] || TRANSLATIONS.en;
+  const activeProfileFields = getFieldsForProfile(activeProfileId);
+  void fieldsTick;
+
+  const activeProfileIndex = profiles.findIndex((p) => p.id === activeProfileId);
+  const activeProfile = activeProfileIndex >= 0 ? profiles[activeProfileIndex] : null;
+  const activeProfileLabel = activeProfile
+    ? activeProfile.name || `${t.profile_default_name} ${activeProfileIndex + 1}`
+    : t.profile_guest_name;
+
+  const clearOnScreenProfileState = useCallback((nextLang) => {
+    setSelection({ ...EMPTY_SELECTION });
+    setPlanResult(null);
+    setServerError(null);
+    setIsLoading(false);
+    setActiveLessonId(null);
+    setFavLimitBanner(false);
+    setCropsFallbackNotice(false);
+    setProfileSwitchSeq((prev) => prev + 1);
+    setPage((prev) => (prev === "plan" ? "setup" : prev));
+    if (nextLang && TRANSLATIONS[nextLang]) {
+      setLanguage(nextLang);
+    }
+  }, []);
+
+  const handleSelectProfile = (nextId) => {
+    const savedId = saveActiveProfileId(nextId);
+    const updatedList = listProfiles();
+    setProfiles(updatedList);
+    setActiveProfileId(savedId);
+    const matched = updatedList.find((p) => p.id === savedId);
+    clearOnScreenProfileState(
+      savedId === GUEST_PROFILE_ID ? getSavedLanguage() || "en" : matched?.language
+    );
+  };
+
+  const handleCreateProfile = ({ name, language: prefLang }) => {
+    const res = createProfile({ name, language: prefLang });
+    if (res.ok && res.profile) {
+      saveActiveProfileId(res.profile.id);
+      setProfiles(listProfiles());
+      setActiveProfileId(res.profile.id);
+      clearOnScreenProfileState(res.profile.language);
+    }
+    return res;
+  };
+
+  const handleDeleteProfile = (targetId) => {
+    deleteProfile(targetId);
+    const nextId = loadActiveProfileId();
+    setProfiles(listProfiles());
+    setActiveProfileId(nextId);
+    clearOnScreenProfileState(getSavedLanguage() || "en");
+  };
+
+  const handleDeleteAllProfiles = () => {
+    deleteAllProfiles();
+    setProfiles([]);
+    setActiveProfileId(GUEST_PROFILE_ID);
+    clearOnScreenProfileState(getSavedLanguage() || "en");
+  };
+
+  const handleToggleFavourite = (targetSelection = selection) => {
+    const res = toggleFavouriteField(activeProfileId, targetSelection, catalog);
+    setFieldsTick((prev) => prev + 1);
+    setProfiles(listProfiles());
+    setFavLimitBanner(Boolean(res && !res.ok && res.reason === "limit_reached"));
+    return res;
+  };
 
   const loadCrops = useCallback(async () => {
     const { catalog: nextCatalog } = await loadCropsOrFallback(thresholdsData);
@@ -224,6 +325,11 @@ export default function App() {
   };
 
   const handleSubmitSetup = (currentSelection) => {
+    recordRecentField(activeProfileId, currentSelection, catalog);
+    setFieldsTick((prev) => prev + 1);
+    setProfiles(listProfiles());
+    setFavLimitBanner(false);
+
     if (mode === "demo") {
       const picked = pickSampleForSetup(currentSelection);
       setDemoKey(picked.key);
@@ -305,6 +411,17 @@ export default function App() {
         <span className="mode-caption">
           {mode === "live" ? t.mode_live_badge : t.demo_banner}
         </span>
+
+        <button
+          type="button"
+          className="profile-switch-chip"
+          onClick={() => setIsProfileSheetOpen(true)}
+        >
+          <IconUser size={15} />
+          <span>
+            {t.profile_switch_btn}: {activeProfileLabel}
+          </span>
+        </button>
       </div>
 
       <main className="app-main">
@@ -314,12 +431,17 @@ export default function App() {
             onOpenHelp={() => setPage("about")}
             hasAnimatedTemp={hasAnimatedTemp}
             onFinishTempAnim={() => setHasAnimatedTemp(true)}
+            activeProfileId={activeProfileId}
+            profiles={profiles}
+            onSelectProfile={handleSelectProfile}
+            onOpenProfileSheet={() => setIsProfileSheetOpen(true)}
             t={t}
           />
         )}
 
         {page === "setup" && (
           <CropSetup
+            key={`${activeProfileId}-${profileSwitchSeq}`}
             thresholdsData={catalog}
             mode={mode}
             language={language}
@@ -328,6 +450,9 @@ export default function App() {
             onChangeSelection={setSelection}
             onSubmit={handleSubmitSetup}
             onPreviewGrey={handlePreviewGrey}
+            recentFields={activeProfileFields.recentFields}
+            favouriteFields={activeProfileFields.favouriteFields}
+            onToggleFavourite={handleToggleFavourite}
             t={t}
           />
         )}
@@ -348,13 +473,25 @@ export default function App() {
               setActiveLessonId(lessonId);
               setPage("learn");
             }}
+            canSaveFavourite={Boolean(selection.cropId && selection.latitude !== null)}
+            isFavourite={activeProfileFields.favouriteFields.some(
+              (f) =>
+                f.cropId === selection.cropId &&
+                (f.stageId || "") === (selection.stageId || "") &&
+                Math.abs(Number(f.latitude) - Number(selection.latitude)) < 0.001 &&
+                Math.abs(Number(f.longitude) - Number(selection.longitude)) < 0.001
+            )}
+            onToggleFavourite={() => handleToggleFavourite(selection)}
+            favouriteLimitReached={favLimitBanner}
             t={t}
           />
         )}
 
         {page === "learn" && (
           <Learn
+            key={`learn-${activeProfileId}-${profileSwitchSeq}`}
             language={language}
+            profileId={activeProfileId}
             initialLessonId={activeLessonId}
             onClearInitialLesson={() => setActiveLessonId(null)}
             onBackHome={() => setPage("home")}
@@ -370,6 +507,19 @@ export default function App() {
           />
         )}
       </main>
+
+      <ProfileSheet
+        isOpen={isProfileSheetOpen}
+        onClose={() => setIsProfileSheetOpen(false)}
+        activeProfileId={activeProfileId}
+        profiles={profiles}
+        currentLanguage={language}
+        onSelectProfile={handleSelectProfile}
+        onCreateProfile={handleCreateProfile}
+        onDeleteProfile={handleDeleteProfile}
+        onDeleteAllProfiles={handleDeleteAllProfiles}
+        t={t}
+      />
 
       <nav className="bottom-nav" aria-label="Main navigation">
         <button

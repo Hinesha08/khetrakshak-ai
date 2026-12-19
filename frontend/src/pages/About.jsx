@@ -37,9 +37,10 @@ export default function About({ thresholdsData, onBackHome, t }) {
             <tbody>
               {crops.map((crop) => {
                 const active =
-                  typeof crop.enabled === "boolean"
+                  crop.id !== "mango" &&
+                  (typeof crop.enabled === "boolean"
                     ? crop.enabled
-                    : ENABLED_CROP_IDS.has(crop.id);
+                    : ENABLED_CROP_IDS.has(crop.id));
                 return (
                   <tr key={crop.id}>
                     <td>
@@ -54,7 +55,7 @@ export default function About({ thresholdsData, onBackHome, t }) {
                           active ? "status-pill--active" : "status-pill--soon"
                         }`}
                       >
-                        {active ? t.status_active : t.status_soon}
+                        {active ? t.status_active : t.setup_coming_locked_msg}
                       </span>
                     </td>
                   </tr>

@@ -45,7 +45,7 @@ flowchart LR
 ## AWS Usage (Honest Status)
 
 - **What runs with AWS tooling locally**: The backend (`backend/frost_plan/handler.py`) uses the standard AWS Lambda event/response format (API Gateway v1 proxy and Lambda Function URL v2.0), packages cleanly via `backend/build_lambda.py` into `dist/frost_plan_lambda.zip`, and runs locally inside a Python 3.13 Lambda Docker container using **AWS SAM CLI** (`template.yaml` + `LOCAL_AWS_RUN.md`).
-- **Amazon Bedrock status**: `backend/frost_plan/explain.py` implements the Bedrock `converse` API path (`boto3`) with strict grounding, 80-word cap, response caching, and deterministic code fallback. It is **tested with a mocked Bedrock client** (`backend/tests/test_explain.py`) and is **not running live against AWS** because no AWS account was accessible during development (`BEDROCK_MODEL_ID` defaults to `""`, returning `"ai": false`).
+- **Amazon Bedrock status**: `backend/frost_plan/explain.py` implements the Bedrock `converse` API path (`boto3`) with strict grounding, 80-word cap, response caching, and deterministic code fallback. It is **tested with a mocked Bedrock client** (`backend/tests/test_explain.py`) and is **not running live against AWS** because no live AWS credentials were used during development (`BEDROCK_MODEL_ID` defaults to `""`, returning `"ai": false`).
 - **Deployment status**: **Not deployed to the AWS cloud.** Frontend and backend run locally (via Vite, `sam local start-api`, or `backend/local_server.py`).
 
 ---
@@ -60,7 +60,8 @@ flowchart LR
   - **Citrus** (`A-`, duration by plant part; `new_flush`, `fruit_round_orange`, and `tree_wood` enabled, while `flowers` stays locked with `needs_expert_review: true` -> Grey)
   - **Sugarcane** (`A-`, temperature severity ladder)
   - **Potato** (`B+`, ICAR duration rule, no stage needed)
-  - **Grey / Not engine-enabled**: **Mango** (`B` category guidance) and 8 coming-soon crops (`tomato`, `banana`, `mustard`, `chickpea`, `rice`, `jowar`, `pea`, `barley`) return Grey (`not enough validated data yet`).
+  - **Grey / Not engine-enabled**: **Mango** (`B` category guidance) and 8 coming-soon crops (`tomato`, `banana`, `mustard`, `chickpea`, `rice`, `jowar`, `pea`, `barley`) return Grey (`not enough validated data yet`). Mango is locked. Only non-Indian reference guidance exists and it has not been validated for Indian varieties.
+- **Profiles on this device (`frontend/src/profileStore.js`, `ProfileSheet.jsx`)**: Optional profiles are stored only on the device so several farmers can share one phone; this is not an account system. Real sign-in (for example Amazon Cognito) for use across devices is future work. Each profile on this device keeps separate language, Pathshala lesson progress, recent fields (last 5), and saved favourites (up to 3), while Guest preserves pre-existing Pathshala progress.
 - **Frost Plan & Interactive Night Dial (`frontend/src/pages/FrostPlan.jsx`, `NightDial.jsx`)**: 24-hour circular SVG temperature chart with touch/keyboard scrubbing, accessible collapsed hour-by-hour table, risk stamp (word + icon + color + `navigator.vibrate` guard), and **"Why this result?"** box showing minimum temperature, danger hours, threshold, source links, and forecast timestamp.
 - **Always-Visible Forecast Note (`FrostPlan.jsx`, `Learn.jsx`)**: Displays *"This is a forecast, not a guarantee. Grey means not enough data, not safe. Check with your local KVK or IMD advisory."* (`en`/`hi`/`mr`) at the top of both Kisan Pathshala and the Frost Plan screen without touching risk colors.
 - **Demo Mode & Live Mode (`frontend/src/components/DemoSheet.jsx`, `api.js`)**: Instant offline Demo Mode using sample results (`red`, `yellow`, `green`, `grey`), or Live Mode calling the local Python server / SAM API (`10s` client timeout -> Grey `"Can't reach the server"` screen with Retry on error).
@@ -95,6 +96,6 @@ LOCAL_AWS_RUN.md / DEPLOY_NOTES.md   Guides for Windows SAM run and manual Lambd
   ```powershell
   python -m unittest discover -s backend/tests -v
   cd frontend
-  node --test src/api.test.mjs src/costEstimate.test.mjs src/pathshala.test.mjs src/cropSearch.test.mjs src/geocode.test.mjs
+  node --test src/api.test.mjs src/costEstimate.test.mjs src/cropSearch.test.mjs src/dialTime.test.mjs src/geocode.test.mjs src/pathshala.test.mjs src/profileStore.test.mjs
   ```
   Verified counts: **60 backend tests** passing, **16 frontend tests** passing.

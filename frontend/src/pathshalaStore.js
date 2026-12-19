@@ -12,7 +12,10 @@ export function resetMemoryProgress() {
   memoryFallback = { completed: {}, bestScores: {} };
 }
 
-export function loadPathshalaProgress() {
+export function loadPathshalaProgress(profileId = "guest", readerFn = null) {
+  if (typeof readerFn === "function" && profileId !== "guest") {
+    return readerFn(profileId);
+  }
   try {
     if (typeof window !== "undefined" && window.localStorage) {
       const raw = window.localStorage.getItem(PATHSHALA_STORAGE_KEY);
@@ -35,8 +38,17 @@ export function loadPathshalaProgress() {
   };
 }
 
-export function saveQuizProgress(lessonId, score, total) {
-  const current = loadPathshalaProgress();
+export function saveQuizProgress(
+  lessonId,
+  score,
+  total,
+  profileId = "guest",
+  updaterFn = null
+) {
+  if (typeof updaterFn === "function" && profileId !== "guest") {
+    return updaterFn(profileId, lessonId, score, total);
+  }
+  const current = loadPathshalaProgress("guest");
   const prevBest = Number(current.bestScores[lessonId] ?? 0);
   const nextBest = Math.max(prevBest, score);
   const next = {

@@ -23,11 +23,12 @@ KhetRakshak AI is a mobile-first frost-protection advisor for Indian farmers in 
 
 ## Known Limitations
 
-- **Thresholds need Indian agriculture expert review**: Most numeric cutoffs (especially for **wheat**, **citrus**, and **sugarcane**) are reference values pending review and field validation by an Indian agriculture expert; `citrus.flowers` stays locked (`needs_expert_review: true` -> Grey), and `mango` plus 8 coming-soon crops stay Grey.
+- **Thresholds need Indian agriculture expert review**: Most numeric cutoffs (especially for **wheat**, **citrus**, and **sugarcane**) are reference values pending review and field validation by an Indian agriculture expert; `citrus.flowers` stays locked (`needs_expert_review: true` -> Grey), and `mango` plus 8 coming-soon crops stay Grey. Mango is locked. Only non-Indian reference guidance exists and it has not been validated for Indian varieties.
 - **Lessons and glossary unreviewed (`reviewed_by_expert: false`)**: All 7 Kisan Pathshala lessons carry `"reviewed_by_expert": false`, and both lessons and glossary descriptions await expert KVK review.
 - **Non-India sources marked**: Several glossary crop/stage entries are explicitly tagged `"source_region": "non-India"` where Indian stage-wise frost trial numbers were unavailable.
 - **Hindi/Marathi translation review pending**: Hindi and Marathi strings across `hi.json`, `mr.json`, and `pathshala_content.json` need review by a native speaker before field use.
-- **Demo mode uses sample data; AWS not live**: Demo mode displays static sample JSON (`frontend/src/data/sample_results.json`), prevention cost defaults are marked example values, and Amazon Bedrock Converse runs via mocks in tests while local AWS SAM runs return the deterministic **Standard explanation** (`"ai": false`) because no live AWS account was accessible.
+- **Demo mode uses sample data; AWS not live**: Demo mode displays static sample JSON (`frontend/src/data/sample_results.json`), prevention cost defaults are marked example values, and Amazon Bedrock Converse runs via mocks in tests while local AWS SAM runs return the deterministic **Standard explanation** (`"ai": false`) because no live AWS credentials were used.
+- **Shared-phone device storage**: Optional profiles are stored only on the device so several farmers can share one phone; this is not an account system. Real sign-in (for example Amazon Cognito) for use across devices is future work.
 - **Forecast resolution & place search**: Forecast resolution is limited (a weather grid, not the exact field), and place search uses Open-Meteo geocoding.
 
 ---
