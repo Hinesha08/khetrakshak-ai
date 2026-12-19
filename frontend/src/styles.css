@@ -262,6 +262,13 @@ summary:focus-visible,
 }
 
 /* Frosted Glass Panels (Dark & Light) */
+.glass-panel,
+.light-frost-panel {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
 .glass-panel {
   background: var(--glass-bg);
   backdrop-filter: blur(14px);
@@ -315,12 +322,16 @@ summary:focus-visible,
   align-items: center;
   justify-content: center;
   gap: 10px;
+  max-width: 100%;
   min-height: 48px;
   padding: 12px 18px;
   border-radius: 14px;
   border: 1.5px solid transparent;
   font-size: 1.05rem;
   font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
   cursor: pointer;
   transition: transform 0.1s ease, background-color 0.15s ease;
 }
@@ -592,6 +603,8 @@ summary:focus-visible,
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
+  min-width: 0;
+  width: 100%;
   min-height: 60px;
   padding: 10px 12px;
   border-radius: 16px 8px 16px 8px;
@@ -599,6 +612,7 @@ summary:focus-visible,
   background: rgba(232, 246, 255, 0.08);
   color: var(--frost);
   text-align: left;
+  overflow-wrap: break-word;
   cursor: pointer;
   transition: transform 0.1s ease, border-color 0.15s ease;
 }
@@ -657,6 +671,7 @@ summary:focus-visible,
   display: flex;
   flex-direction: column;
   flex: 1;
+  min-width: 0;
 }
 
 .crop-tile__name {
@@ -709,8 +724,10 @@ summary:focus-visible,
 
 .locked-chip {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
+  max-width: 100%;
   min-height: 44px;
   padding: 6px 10px;
   border-radius: 10px;
@@ -718,6 +735,7 @@ summary:focus-visible,
   background: rgba(142, 154, 174, 0.12);
   color: rgba(232, 246, 255, 0.68);
   font-size: 0.88rem;
+  text-align: left;
   cursor: not-allowed;
 }
 
@@ -1301,6 +1319,7 @@ summary:focus-visible,
   display: flex;
   flex-direction: column;
   flex: 1;
+  min-width: 0;
   gap: 2px;
 }
 
@@ -1405,6 +1424,7 @@ summary:focus-visible,
 }
 
 .quiz-opt {
+  width: 100%;
   min-height: 44px;
   padding: 8px 12px;
   text-align: left;
@@ -1414,6 +1434,9 @@ summary:focus-visible,
   color: var(--ink-dark);
   font-size: 0.96rem;
   font-weight: 600;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: break-word;
   cursor: pointer;
 }
 
@@ -1466,6 +1489,9 @@ summary:focus-visible,
 }
 
 .glossary-search-input {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 46px;
   padding: 8px 12px;
   border-radius: 12px;
@@ -1838,6 +1864,9 @@ summary:focus-visible,
 .bottom-sheet {
   width: 100%;
   max-width: 520px;
+  max-height: 85vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: #142247;
   border-top: 1px solid var(--glass-border);
   border-radius: 22px 22px 0 0;
@@ -1859,7 +1888,13 @@ summary:focus-visible,
   gap: 12px;
 }
 
+.bottom-sheet__head > div {
+  min-width: 0;
+  flex: 1;
+}
+
 .btn-inline {
+  flex-shrink: 0;
   min-height: 44px;
   padding: 6px 12px;
   border-radius: 10px;
@@ -1968,19 +2003,31 @@ summary:focus-visible,
 
 /* Narrow phone polish (~360px-420px) */
 @media (max-width: 420px) {
+  .app-main {
+    padding: 12px 10px 92px;
+  }
+
   .top-bar {
     padding: 8px 10px;
     gap: 6px;
   }
 
   .brand-btn {
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     gap: 6px;
     min-width: 0;
+    flex: 1 1 auto;
+    white-space: normal;
+    line-height: 1.15;
+    text-align: left;
+  }
+
+  .lang-chips {
+    flex-shrink: 0;
   }
 
   .lang-chip {
-    min-width: 38px;
+    min-width: 36px;
     padding: 6px 7px;
     font-size: 0.78rem;
   }
@@ -1990,8 +2037,63 @@ summary:focus-visible,
     flex-wrap: wrap;
   }
 
+  .mode-caption {
+    text-align: left;
+  }
+
+  .step-progress {
+    gap: 6px;
+  }
+
+  .step-pill {
+    min-width: 0;
+    padding: 6px;
+    gap: 4px;
+    font-size: 0.82rem;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+  }
+
+  .step-pill__num {
+    flex-shrink: 0;
+  }
+
+  .step-nav--split {
+    grid-template-columns: 1fr;
+  }
+
+  .stage-chip-wrap {
+    max-width: 100%;
+  }
+
+  .stage-chip {
+    max-width: calc(100vw - 110px);
+    white-space: normal;
+    text-align: left;
+    line-height: 1.25;
+  }
+
+  .stage-chip--locked {
+    flex-wrap: wrap;
+  }
+
+  .demo-bar {
+    flex-wrap: wrap;
+  }
+
+  .demo-strip {
+    min-width: 0;
+    flex: 1 1 auto;
+    white-space: normal;
+  }
+
   .hours-list {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hours-list__row {
+    min-width: 0;
+    gap: 4px;
   }
 
   .why-grid,
@@ -2000,8 +2102,19 @@ summary:focus-visible,
   }
 
   .why-grid dd,
-  .why-sources a {
+  .why-sources a,
+  .glossary-modal-src a,
+  .grey-panel__msg {
     overflow-wrap: anywhere;
+  }
+
+  .dial-panel__head > div:first-child {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .dial-readout {
+    flex-shrink: 0;
   }
 
   .dial-wrap {
@@ -2013,6 +2126,23 @@ summary:focus-visible,
     gap: 10px;
   }
 
+  .risk-stamp > div {
+    min-width: 0;
+    flex: 1 1 180px;
+  }
+
+  .explanation-badge {
+    margin-left: 0;
+    max-width: 100%;
+    white-space: normal;
+    text-align: left;
+  }
+
+  .cost-input {
+    width: 100%;
+    min-width: 0;
+  }
+
   .cost-option-card__top,
   .cost-option-card__edit {
     flex-wrap: wrap;
@@ -2021,6 +2151,17 @@ summary:focus-visible,
   .cost-input--rate {
     width: 100%;
     max-width: 132px;
+  }
+
+  .lesson-glossary-chip {
+    max-width: 100%;
+    white-space: normal;
+    text-align: left;
+    line-height: 1.25;
+  }
+
+  .bottom-sheet {
+    padding: 12px 14px 20px;
   }
 }
 
