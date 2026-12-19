@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { DISTRICTS } from "../config";
+import { filterCropsForSetup } from "../cropSearch";
+import { TRANSLATIONS } from "../i18n";
 import pathshalaData from "../data/pathshala_content.json";
 import GlossaryCardBody from "../components/GlossaryCardBody";
 import {
@@ -13,8 +15,6 @@ import {
   IconSprout,
   StageGrowthStrip,
 } from "../components/Icons";
-
-const ENABLED_CROP_IDS = new Set(["wheat", "apple", "potato", "citrus", "sugarcane"]);
 
 function getCropStages(crop) {
   return crop?.stages || crop?.parts || [];
@@ -34,21 +34,26 @@ export default function CropSetup({
   const [step, setStep] = useState(0); // 0 = Location, 1 = Crop, 2 = Stage
   const [gpsStatus, setGpsStatus] = useState("idle");
   const [glossaryTermId, setGlossaryTermId] = useState(null);
+  const [cropQuery, setCropQuery] = useState("");
+  const [showLockedCrops, setShowLockedCrops] = useState(false);
 
   const glossaryEntry = glossaryTermId
     ? (pathshalaData.glossary || []).find((g) => g.id === glossaryTermId) || null
     : null;
 
-  const allCrops = thresholdsData.crops || [];
-  const isCropEnabled = (c) =>
-    typeof c.enabled === "boolean" ? c.enabled : ENABLED_CROP_IDS.has(c.id);
-  const enabledCrops = allCrops.filter(isCropEnabled);
-  const lockedCrops = [
-    ...allCrops.filter((c) => !isCropEnabled(c)),
-    ...(thresholdsData.coming_soon || []),
-  ];
+  const {
+    activeCrops: filteredActiveCrops,
+    lockedCrops: filteredLockedCrops,
+    hasQuery,
+    noMatch,
+  } = filterCropsForSetup(thresholdsData, cropQuery, TRANSLATIONS);
 
-  const selectedCrop = enabledCrops.find((c) => c.id === selection.cropId);
+  const { activeCrops: allEnabledCrops } = filterCropsForSetup(
+    thresholdsData,
+    "",
+    TRANSLATIONS
+  );
+  const selectedCrop = allEnabledCrops.find((c) => c.id === selection.cropId);
   const stages = getCropStages(selectedCrop);
   const unlockedStages = stages.filter((s) => !s.needs_expert_review);
   const needsStage = stages.length > 0;
@@ -238,65 +243,129 @@ export default function CropSetup({
             <div className="glass-panel">
               <h2 className="panel-title">{t.setup_crop_label}</h2>
 
-              <div className="crop-tiles">
-                {enabledCrops.map((crop) => {
-                  const active = selection.cropId === crop.id;
-                  const cropStages = getCropStages(crop);
-                  const unlockedCount = cropStages.filter(
-                    (s) => !s.needs_expert_review
-                  ).length;
-                  const cropLabel =
-                    t.crop_names?.[crop.id] || crop.name || crop.name_en;
-                  return (
+              <div className="crop-search-box">
+                <label className="field-label" htmlFor="setup-crop-search">
+                  {t.setup_crop_search_label}
+                </label>
+                <div className="crop-search-row">
+                  <input
+                    id="setup-crop-search"
+                    type="search"
+                    className="glossary-search-input crop-search-input"
+                    placeholder={t.setup_crop_search_placeholder}
+                    value={cropQuery}
+                    onChange={(e) => setCropQuery(e.target.value)}
+                  />
+                  {hasQuery && (
                     <button
-                      key={crop.id}
                       type="button"
-                      className={`crop-tile ${
-                        active ? "crop-tile--active" : ""
-                      }`}
-                      onClick={() => handlePickCrop(crop)}
+                      className="btn-inline"
+                      onClick={() => setCropQuery("")}
                     >
-                      <CropIcon cropId={crop.id} size={36} />
-                      <div className="crop-tile__text">
-                        <span className="crop-tile__name">{cropLabel}</span>
-                        <span className="crop-tile__hint">
-                          {cropStages.length > 0
-                            ? `${unlockedCount} ${t.stages_word}`
-                            : t.setup_no_stage_needed}
-                        </span>
-                      </div>
-                      <span className="confidence-badge">{crop.confidence}</span>
+                      {t.setup_crop_search_clear}
                     </button>
-                  );
-                })}
+                  )}
+                </div>
               </div>
 
-              <div className="locked-section">
-                <div className="locked-section__title">
-                  <IconLock size={16} />
-                  <span>{t.setup_coming_soon_group}</span>
+              {noMatch ? (
+                <div className="crop-no-match" role="status">
+                  <IconAlert size={18} />
+                  <span>{t.setup_crop_not_found}</span>
                 </div>
-                <div className="locked-chips">
-                  {lockedCrops.map((crop) => (
-                    <button
-                      key={crop.id}
-                      type="button"
-                      className="locked-chip"
-                      disabled
-                    >
-                      <IconLock size={14} />
-                      <span>
-                        {t.crop_names?.[crop.id] ||
-                          crop.name ||
-                          crop.name_en ||
-                          crop.id}
-                      </span>
-                      <span className="locked-chip__note">{t.status_soon}</span>
-                    </button>
-                  ))}
-                </div>
-                <p className="panel-sub">{t.setup_coming_soon_note}</p>
-              </div>
+              ) : (
+                <>
+                  {filteredActiveCrops.length > 0 && (
+                    <div className="crop-tiles">
+                      {filteredActiveCrops.map((crop) => {
+                        const active = selection.cropId === crop.id;
+                        const cropStages = getCropStages(crop);
+                        const unlockedCount = cropStages.filter(
+                          (s) => !s.needs_expert_review
+                        ).length;
+                        const cropLabel =
+                          t.crop_names?.[crop.id] || crop.name || crop.name_en;
+                        return (
+                          <button
+                            key={crop.id}
+                            type="button"
+                            className={`crop-tile ${
+                              active ? "crop-tile--active" : ""
+                            }`}
+                            onClick={() => handlePickCrop(crop)}
+                          >
+                            <CropIcon cropId={crop.id} size={36} />
+                            <div className="crop-tile__text">
+                              <span className="crop-tile__name">{cropLabel}</span>
+                              <span className="crop-tile__hint">
+                                {cropStages.length > 0
+                                  ? `${unlockedCount} ${t.stages_word}`
+                                  : t.setup_no_stage_needed}
+                              </span>
+                            </div>
+                            <span className="confidence-badge">
+                              {crop.confidence}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {filteredLockedCrops.length > 0 && (
+                    <div className="locked-section">
+                      <div className="locked-section__head">
+                        <div className="locked-section__title">
+                          <IconLock size={16} />
+                          <span>
+                            {t.setup_coming_soon_group} (
+                            {filteredLockedCrops.length})
+                          </span>
+                        </div>
+                        {!hasQuery && (
+                          <button
+                            type="button"
+                            className="btn-inline locked-toggle-btn"
+                            aria-expanded={showLockedCrops}
+                            onClick={() => setShowLockedCrops((prev) => !prev)}
+                          >
+                            {showLockedCrops
+                              ? t.setup_coming_hide
+                              : t.setup_coming_show_all}
+                          </button>
+                        )}
+                      </div>
+
+                      {(hasQuery || showLockedCrops) && (
+                        <>
+                          <div className="locked-chips">
+                            {filteredLockedCrops.map((crop) => (
+                              <button
+                                key={crop.id}
+                                type="button"
+                                className="locked-chip"
+                                disabled
+                              >
+                                <IconLock size={14} />
+                                <span className="locked-chip__name">
+                                  {t.crop_names?.[crop.id] ||
+                                    crop.name ||
+                                    crop.name_en ||
+                                    crop.id}
+                                </span>
+                                <span className="locked-chip__note">
+                                  {t.setup_coming_locked_msg}
+                                </span>
+                              </button>
+                            ))}
+                          </div>
+                          <p className="panel-sub">{t.setup_coming_soon_note}</p>
+                        </>
+                      )}
+                    </div>
+                  )}
+                </>
+              )}
 
               <div className="step-nav step-nav--split">
                 <button

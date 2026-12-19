@@ -707,13 +707,62 @@ summary:focus-visible,
   gap: 8px;
 }
 
+.crop-search-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.crop-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.crop-search-input {
+  flex: 1;
+}
+
+.crop-no-match {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(142, 154, 174, 0.45);
+  background: rgba(142, 154, 174, 0.14);
+  color: var(--frost);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.crop-no-match svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--risk-grey);
+}
+
+.locked-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .locked-section__title {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
   font-size: 0.95rem;
   font-weight: 700;
   color: var(--risk-grey);
+}
+
+.locked-toggle-btn {
+  font-size: 0.88rem;
 }
 
 .locked-chips {
