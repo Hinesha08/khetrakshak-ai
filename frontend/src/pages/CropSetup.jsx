@@ -1,6 +1,13 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { DISTRICTS } from "../config";
 import { filterCropsForSetup } from "../cropSearch";
+import {
+  GEOCODE_DEBOUNCE_MS,
+  buildPlaceSelection,
+  loadLastChosenPlace,
+  saveLastChosenPlace,
+  searchPlaces,
+} from "../geocode";
 import { TRANSLATIONS } from "../i18n";
 import pathshalaData from "../data/pathshala_content.json";
 import GlossaryCardBody from "../components/GlossaryCardBody";
@@ -36,6 +43,55 @@ export default function CropSetup({
   const [glossaryTermId, setGlossaryTermId] = useState(null);
   const [cropQuery, setCropQuery] = useState("");
   const [showLockedCrops, setShowLockedCrops] = useState(false);
+
+  // Live-only area/village/town geocoding search
+  const [placeQuery, setPlaceQuery] = useState("");
+  const [placeStatus, setPlaceStatus] = useState("idle"); // "idle" | "loading" | "results" | "empty" | "error" | "timeout"
+  const [placeResults, setPlaceResults] = useState([]);
+  const [lastChosenPlace, setLastChosenPlace] = useState(() =>
+    loadLastChosenPlace()
+  );
+
+  useEffect(() => {
+    if (mode !== "live") {
+      setPlaceResults([]);
+      setPlaceStatus("idle");
+      return;
+    }
+
+    const trimmed = placeQuery.trim();
+    if (trimmed.length < 2) {
+      setPlaceResults([]);
+      setPlaceStatus("idle");
+      return;
+    }
+
+    const controller = new AbortController();
+    const debounceTimer = window.setTimeout(async () => {
+      setPlaceStatus("loading");
+      try {
+        const items = await searchPlaces({
+          query: trimmed,
+          language,
+          mode,
+          signal: controller.signal,
+        });
+        setPlaceResults(items);
+        setPlaceStatus(items.length > 0 ? "results" : "empty");
+      } catch (err) {
+        if (err?.name === "AbortError") {
+          return;
+        }
+        setPlaceResults([]);
+        setPlaceStatus(err?.code === "timeout" ? "timeout" : "error");
+      }
+    }, GEOCODE_DEBOUNCE_MS);
+
+    return () => {
+      window.clearTimeout(debounceTimer);
+      controller.abort();
+    };
+  }, [placeQuery, language, mode]);
 
   const glossaryEntry = glossaryTermId
     ? (pathshalaData.glossary || []).find((g) => g.id === glossaryTermId) || null
@@ -102,6 +158,17 @@ export default function CropSetup({
       longitude: district.lon,
       locationLabel: t[district.nameKey],
     });
+    setStep(1);
+  };
+
+  const handlePickSearchedPlace = (place) => {
+    setGpsStatus("idle");
+    const saved = saveLastChosenPlace(place);
+    if (saved) setLastChosenPlace(saved);
+    onChangeSelection(buildPlaceSelection(place, selection));
+    setPlaceResults([]);
+    setPlaceStatus("idle");
+    setPlaceQuery("");
     setStep(1);
   };
 
@@ -200,6 +267,112 @@ export default function CropSetup({
                 <p className="status-hint status-hint--warn">
                   {t.setup_gps_error}
                 </p>
+              )}
+
+              {mode === "live" && (
+                <div className="place-search-box">
+                  <label className="field-label" htmlFor="setup-place-search">
+                    {t.setup_place_search_label}
+                  </label>
+                  <div className="crop-search-row">
+                    <input
+                      id="setup-place-search"
+                      type="search"
+                      className="glossary-search-input crop-search-input"
+                      placeholder={t.setup_place_search_placeholder}
+                      value={placeQuery}
+                      onChange={(e) => setPlaceQuery(e.target.value)}
+                    />
+                    {placeQuery.length > 0 && (
+                      <button
+                        type="button"
+                        className="btn-inline"
+                        onClick={() => {
+                          setPlaceQuery("");
+                          setPlaceResults([]);
+                          setPlaceStatus("idle");
+                        }}
+                      >
+                        {t.setup_crop_search_clear}
+                      </button>
+                    )}
+                  </div>
+
+                  {placeStatus === "loading" && (
+                    <p className="status-hint status-hint--ok" aria-live="polite">
+                      {t.setup_place_searching}
+                    </p>
+                  )}
+
+                  {placeStatus === "results" && placeResults.length > 0 && (
+                    <div className="place-results-wrap">
+                      <p className="place-results__hint">
+                        {t.setup_place_pick_prompt}
+                      </p>
+                      <div className="place-results-list" role="list">
+                        {placeResults.map((place) => {
+                          const meta = [place.districtOrAdmin, place.state]
+                            .filter(Boolean)
+                            .join(", ");
+                          return (
+                            <button
+                              key={place.id}
+                              type="button"
+                              role="listitem"
+                              className="place-result-item"
+                              onClick={() => handlePickSearchedPlace(place)}
+                            >
+                              <span className="place-result-item__name">
+                                {place.name}
+                              </span>
+                              {meta && (
+                                <span className="place-result-item__meta">
+                                  {meta}
+                                </span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {placeStatus === "empty" && (
+                    <p className="status-hint status-hint--warn" role="status">
+                      {t.setup_place_no_results}
+                    </p>
+                  )}
+
+                  {(placeStatus === "error" || placeStatus === "timeout") && (
+                    <p className="status-hint status-hint--warn" role="status">
+                      {placeStatus === "timeout"
+                        ? t.setup_place_timeout
+                        : t.setup_place_error}
+                    </p>
+                  )}
+
+                  {!selection.districtId && selection.locationLabel && (
+                    <p className="status-hint status-hint--ok">
+                      {t.setup_place_selected}: {selection.locationLabel}
+                    </p>
+                  )}
+
+                  {lastChosenPlace && placeStatus === "idle" && (
+                    <button
+                      type="button"
+                      className="place-recent-btn"
+                      onClick={() => handlePickSearchedPlace(lastChosenPlace)}
+                    >
+                      <IconPin size={14} />
+                      <span>
+                        {t.setup_place_recent}: {lastChosenPlace.name}
+                        {lastChosenPlace.state
+                          ? `, ${lastChosenPlace.state}`
+                          : ""}
+                      </span>
+                    </button>
+                  )}
+                </div>
               )}
 
               <div className="district-grid">

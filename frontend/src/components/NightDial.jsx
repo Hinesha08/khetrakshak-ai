@@ -1,9 +1,15 @@
 import React, { useEffect, useRef, useState } from "react";
+import {
+  formatHourRangeReadout,
+  getColdestReadingIndex,
+  getSelectedHourTag,
+  parseForecastHourParts,
+} from "../dialTime";
 
-function formatHour(isoString) {
-  if (!isoString) return "--:--";
-  const match = String(isoString).match(/T(\d{2}:\d{2})/);
-  return match ? match[1] : String(isoString).slice(0, 5);
+function formatHourTick(isoString) {
+  const parts = parseForecastHourParts(isoString);
+  if (!parts) return "--:--";
+  return `${String(parts.hour).padStart(2, "0")}:00`;
 }
 
 function polarToXY(cx, cy, r, angleDeg) {
@@ -29,14 +35,10 @@ export default function NightDial({
 
   // Default to the coldest hour so the farmer sees the critical moment first.
   useEffect(() => {
-    if (!readings.length) return;
-    let minIdx = 0;
-    for (let i = 1; i < readings.length; i += 1) {
-      if (readings[i].temp_c < readings[minIdx].temp_c) {
-        minIdx = i;
-      }
+    const minIdx = getColdestReadingIndex(readings);
+    if (minIdx >= 0) {
+      setSelectedIdx(minIdx);
     }
-    setSelectedIdx(minIdx);
   }, [readings]);
 
   if (!readings.length) {
@@ -86,6 +88,14 @@ export default function NightDial({
 
   const activeReading = readings[selectedIdx] || readings[0];
   const activePoint = ringPoints[selectedIdx] || ringPoints[0];
+  const { range24, range12 } = formatHourRangeReadout(activeReading.time, t);
+  const hourTag = getSelectedHourTag(readings, selectedIdx);
+  const tagText =
+    hourTag === "now"
+      ? t.dial_tag_now
+      : hourTag === "coldest"
+      ? t.dial_tag_coldest
+      : null;
 
   const scrubFromClientXY = (clientX, clientY) => {
     const svg = svgRef.current;
@@ -116,9 +126,26 @@ export default function NightDial({
           <h2 className="panel-title">{t.dial_title}</h2>
           <p className="panel-sub">{t.dial_subtitle}</p>
         </div>
-        <div className="dial-readout" aria-live="polite">
-          <span className="dial-readout__time">{formatHour(activeReading.time)}</span>
-          <span className="dial-readout__temp">{activeReading.temp_c}°C</span>
+        <div className="dial-readout-wrap">
+          <div className="dial-readout" aria-live="polite">
+            <div className="dial-readout__top">
+              <span className="dial-readout__time">{range24}</span>
+              {tagText && (
+                <span
+                  className={`dial-readout__tag ${
+                    hourTag === "now"
+                      ? "dial-readout__tag--now"
+                      : "dial-readout__tag--coldest"
+                  }`}
+                >
+                  {tagText}
+                </span>
+              )}
+            </div>
+            {range12 && <span className="dial-readout__sub">{range12}</span>}
+            <span className="dial-readout__temp">{activeReading.temp_c}°C</span>
+          </div>
+          <p className="dial-readout__caption">{t.dial_forecast_caption}</p>
         </div>
       </div>
 
@@ -133,7 +160,7 @@ export default function NightDial({
           aria-valuemin={0}
           aria-valuemax={n - 1}
           aria-valuenow={selectedIdx}
-          aria-valuetext={`${formatHour(activeReading.time)} ${activeReading.temp_c}°C`}
+          aria-valuetext={`${range24} (${range12}) ${activeReading.temp_c}°C`}
           onKeyDown={handleKeyDown}
           onPointerDown={(e) => {
             e.currentTarget.setPointerCapture(e.pointerId);
@@ -220,7 +247,7 @@ export default function NightDial({
                   fill="#E8F6FF"
                   opacity="0.82"
                 >
-                  {formatHour(r.time)}
+                  {formatHourTick(r.time)}
                 </text>
               </g>
             );
@@ -339,6 +366,7 @@ export default function NightDial({
         <ul className="hours-list">
           {readings.map((r) => {
             const isDanger = dangerTimeSet.has(r.time);
+            const rowRange = formatHourRangeReadout(r.time, t);
             return (
               <li
                 key={r.time}
@@ -346,7 +374,7 @@ export default function NightDial({
                   isDanger ? "hours-list__row--danger" : ""
                 }`}
               >
-                <span>{formatHour(r.time)}</span>
+                <span>{rowRange.range12 || formatHourTick(r.time)}</span>
                 <span>{r.temp_c}°C</span>
               </li>
             );

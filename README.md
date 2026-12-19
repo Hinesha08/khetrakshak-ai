@@ -53,7 +53,7 @@ flowchart LR
 ## Implemented Features (Verified in Repo)
 
 - **3 Languages (`en` / `hi` / `mr`)**: Language picker and persistent top-bar toggle across UI screens, Night Dial labels, explanations, prevention cost estimator, and Kisan Pathshala (`frontend/src/i18n/en.json`, `hi.json`, `mr.json`).
-- **3-Step Crop Setup (`frontend/src/pages/CropSetup.jsx`)**: District tiles (Pune, Nashik, Nagpur, Shimla, Ludhiana, Lucknow) or browser GPS (`Use my location`), crop picker, growth-stage/plant-part selector (`Potato` and `Sugarcane` skip the stage step), and `"?"` help buttons beside every stage chip (including locked stages).
+- **3-Step Crop Setup (`frontend/src/pages/CropSetup.jsx`)**: District tiles (Pune, Nashik, Nagpur, Shimla, Ludhiana, Lucknow), browser GPS (`Use my location`), Live-only village/town/area search powered by Open-Meteo geocoding (note: forecast resolution is limited to a weather grid rather than the exact field), crop search + picker, growth-stage/plant-part selector (`Potato` and `Sugarcane` skip the stage step), and `"?"` help buttons beside every stage chip (including locked stages).
 - **Crops & Confidence Levels (`data/crop_thresholds.json`)**:
   - **Wheat** (`A`, stage threshold with 2-hour duration)
   - **Apple** (`A`, 10% / 90% bud-kill thresholds + `severe` flag)
@@ -95,6 +95,6 @@ LOCAL_AWS_RUN.md / DEPLOY_NOTES.md   Guides for Windows SAM run and manual Lambd
   ```powershell
   python -m unittest discover -s backend/tests -v
   cd frontend
-  node --test src/api.test.mjs src/costEstimate.test.mjs src/pathshala.test.mjs
+  node --test src/api.test.mjs src/costEstimate.test.mjs src/pathshala.test.mjs src/cropSearch.test.mjs src/geocode.test.mjs
   ```
   Verified counts: **60 backend tests** passing, **16 frontend tests** passing.

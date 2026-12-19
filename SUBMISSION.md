@@ -28,6 +28,7 @@ KhetRakshak AI is a mobile-first frost-protection advisor for Indian farmers in 
 - **Non-India sources marked**: Several glossary crop/stage entries are explicitly tagged `"source_region": "non-India"` where Indian stage-wise frost trial numbers were unavailable.
 - **Hindi/Marathi translation review pending**: Hindi and Marathi strings across `hi.json`, `mr.json`, and `pathshala_content.json` need review by a native speaker before field use.
 - **Demo mode uses sample data; AWS not live**: Demo mode displays static sample JSON (`frontend/src/data/sample_results.json`), prevention cost defaults are marked example values, and Amazon Bedrock Converse runs via mocks in tests while local AWS SAM runs return the deterministic **Standard explanation** (`"ai": false`) because no live AWS account was accessible.
+- **Forecast resolution & place search**: Forecast resolution is limited (a weather grid, not the exact field), and place search uses Open-Meteo geocoding.
 
 ---
 

@@ -598,6 +598,88 @@ summary:focus-visible,
   margin-top: 14px;
 }
 
+.place-search-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(232, 246, 255, 0.14);
+}
+
+.place-results-wrap {
+  margin-top: 4px;
+}
+
+.place-results__hint {
+  margin: 0 0 6px;
+  font-size: 0.86rem;
+  color: rgba(232, 246, 255, 0.85);
+  font-weight: 600;
+}
+
+.place-results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 230px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.place-result-item {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: rgba(123, 216, 255, 0.1);
+  color: var(--frost);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+  overflow-wrap: break-word;
+}
+
+.place-result-item:hover,
+.place-result-item:active {
+  border-color: var(--frost-cyan);
+  background: rgba(123, 216, 255, 0.2);
+}
+
+.place-result-item__name {
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.place-result-item__meta {
+  font-size: 0.84rem;
+  color: rgba(232, 246, 255, 0.82);
+}
+
+.place-recent-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  max-width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(123, 216, 255, 0.4);
+  background: rgba(123, 216, 255, 0.12);
+  color: var(--frost-cyan);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
+}
+
 .district-tile {
   display: flex;
   flex-direction: column;
@@ -1039,33 +1121,85 @@ summary:focus-visible,
 /* The Night Dial */
 .dial-panel__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
+}
+
+.dial-readout-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  max-width: 100%;
 }
 
 .dial-readout {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  padding: 6px 12px;
+  padding: 8px 12px;
   border-radius: 12px;
   background: rgba(123, 216, 255, 0.14);
   border: 1px solid rgba(123, 216, 255, 0.45);
-  min-width: 86px;
+  min-width: 132px;
+  max-width: 100%;
+}
+
+.dial-readout__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
 }
 
 .dial-readout__time {
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   color: var(--frost-cyan);
   font-weight: 700;
 }
 
+.dial-readout__sub {
+  font-size: 0.8rem;
+  color: rgba(232, 246, 255, 0.86);
+  font-weight: 600;
+}
+
+.dial-readout__tag {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.dial-readout__tag--now {
+  background: var(--frost-cyan);
+  color: var(--ink-dark);
+}
+
+.dial-readout__tag--coldest {
+  background: rgba(232, 246, 255, 0.22);
+  border: 1px solid rgba(232, 246, 255, 0.45);
+  color: var(--frost);
+}
+
 .dial-readout__temp {
   font-family: var(--font-heading);
-  font-size: 1.25rem;
+  font-size: 1.32rem;
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.15;
+  margin-top: 2px;
+}
+
+.dial-readout__caption {
+  margin: 0;
+  font-size: 0.78rem;
+  color: rgba(232, 246, 255, 0.8);
+  text-align: right;
 }
 
 .dial-wrap {
@@ -2159,11 +2293,21 @@ summary:focus-visible,
 
   .dial-panel__head > div:first-child {
     min-width: 0;
-    flex: 1;
+    flex: 1 1 170px;
   }
 
+  .dial-readout-wrap,
   .dial-readout {
-    flex-shrink: 0;
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .dial-readout__top {
+    justify-content: flex-start;
+  }
+
+  .dial-readout__caption {
+    text-align: left;
   }
 
   .dial-wrap {
